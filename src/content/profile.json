@@ -1,6 +1,9 @@
 {
   "name": "Misael David Linares Warthon",
-  "shortName": { "first": "Misael", "last": "Linares Warthon" },
+  "shortName": {
+    "first": "Misael",
+    "last": "Linares Warthon"
+  },
   "initials": "ML",
   "role": "AI Infrastructure & LLMOps Engineer",
   "tagline": "AI Infrastructure · LLMOps · CUDA · Enterprise Agents",
@@ -22,7 +25,10 @@
       "id": "years-ai",
       "value": 3,
       "suffix": "+",
-      "label": { "es": "Años en IA aplicada", "en": "Years in applied AI" },
+      "label": {
+        "es": "Años en IA aplicada",
+        "en": "Years in applied AI"
+      },
       "source": "CV: Creditex ago-2023 → Kyndryl actualidad"
     },
     {
@@ -30,32 +36,388 @@
       "value": 40,
       "prefix": "~",
       "suffix": "%",
-      "label": { "es": "Aceleración de inferencia (TensorRT INT8)", "en": "Inference speed-up (TensorRT INT8)" },
+      "label": {
+        "es": "Aceleración de inferencia (TensorRT INT8)",
+        "en": "Inference speed-up (TensorRT INT8)"
+      },
       "source": "CV: Creditex, inspección textil YOLOv8 / RT-DETR"
     },
     {
       "id": "machines",
       "value": 28,
-      "label": { "es": "Máquinas planificadas con algoritmos genéticos", "en": "Machines scheduled with genetic algorithms" },
+      "label": {
+        "es": "Máquinas planificadas con algoritmos genéticos",
+        "en": "Machines scheduled with genetic algorithms"
+      },
       "source": "CV: Creditex, scheduling de hilatura continua"
     },
     {
       "id": "shoulder-rom",
       "value": 70,
       "suffix": "%",
-      "label": { "es": "Del rango del hombro con robótica paralela", "en": "Of shoulder range of motion via parallel robotics" },
+      "label": {
+        "es": "Del rango del hombro con robótica paralela",
+        "en": "Of shoulder range of motion via parallel robotics"
+      },
       "source": "Tesis PUCP 2024, conclusiones"
     }
   ],
   "sections": [
-    { "id": "skills", "label": { "es": "Skills", "en": "Skills" } },
-    { "id": "experience", "label": { "es": "Experiencia", "en": "Experience" } },
-    { "id": "projects", "label": { "es": "Proyectos", "en": "Projects" } },
-    { "id": "education", "label": { "es": "Formación", "en": "Education" } },
-    { "id": "contact", "label": { "es": "Contacto", "en": "Contact" } }
+    {
+      "id": "skills",
+      "label": {
+        "es": "Skills",
+        "en": "Skills"
+      }
+    },
+    {
+      "id": "experience",
+      "label": {
+        "es": "Experiencia",
+        "en": "Experience"
+      }
+    },
+    {
+      "id": "projects",
+      "label": {
+        "es": "Proyectos",
+        "en": "Projects"
+      }
+    },
+    {
+      "id": "education",
+      "label": {
+        "es": "Formación",
+        "en": "Education"
+      }
+    },
+    {
+      "id": "contact",
+      "label": {
+        "es": "Contacto",
+        "en": "Contact"
+      }
+    }
   ],
   "contact": {
     "email": "linareswarthonm@gmail.com",
-    "github": "https://github.com/Misael777"
-  }
+    "github": "https://github.com/Misael777",
+    "location": {
+      "en": "Lima, Peru · open to international remote roles",
+      "es": "Lima, Perú · abierto a roles remotos internacionales"
+    }
+  },
+  "skills": [
+    {
+      "id": "llmops",
+      "icon": "spark",
+      "title": {
+        "en": "LLMs & LLMOps",
+        "es": "LLMs y LLMOps"
+      },
+      "items": [
+        "End-to-end RAG (embeddings, vector DBs, retrieval, generation)",
+        "Enterprise AI agents & agentic workflows",
+        "Local LLM inference (Phi-3 Mini, llama.cpp, Q4)",
+        "Transformer architectures",
+        "Tool calling & MCP servers"
+      ],
+      "source": "CV · Core Technical Skills + repos (SysInicial agent, ConstruniERP MCP server)"
+    },
+    {
+      "id": "gpu",
+      "icon": "chip",
+      "title": {
+        "en": "GPU Computing",
+        "es": "Cómputo en GPU"
+      },
+      "items": [
+        "CUDA programming",
+        "NVIDIA GPUs",
+        "TensorRT & INT8 optimization",
+        "GPU-accelerated computer vision",
+        "Hardware-aware inference"
+      ],
+      "source": "CV · GPU Computing"
+    },
+    {
+      "id": "ml",
+      "icon": "network",
+      "title": {
+        "en": "Machine Learning & Vision",
+        "es": "Machine Learning y visión"
+      },
+      "items": [
+        "Python",
+        "YOLOv8 & RT-DETR",
+        "Deep Q-Learning / Reinforcement Learning",
+        "Genetic algorithms",
+        "Predictive modeling",
+        "On-device ONNX models"
+      ],
+      "source": "CV · Machine Learning + repo teleios/ml"
+    },
+    {
+      "id": "cloud",
+      "icon": "cloud",
+      "title": {
+        "en": "Cloud & Infrastructure",
+        "es": "Cloud e infraestructura"
+      },
+      "items": [
+        "Microsoft Azure",
+        "AWS (Lambda, S3, RDS)",
+        "Terraform / IaC",
+        "Red Hat Enterprise Linux",
+        "Podman & Docker",
+        "Cost & governance controls"
+      ],
+      "source": "CV · Cloud & Infra + repos (docker-compose)"
+    },
+    {
+      "id": "data",
+      "icon": "database",
+      "title": {
+        "en": "Data & Enterprise",
+        "es": "Datos y sistemas empresariales"
+      },
+      "items": [
+        "SQL Server",
+        "PostgreSQL & Supabase",
+        "IBM AS/400 / iSeries",
+        "Control-M",
+        "CA Service Desk Manager",
+        "Mainframe environments",
+        "ODBC / industrial databases"
+      ],
+      "source": "CV · Data & Enterprise + repo ConstruniERP"
+    },
+    {
+      "id": "software",
+      "icon": "code",
+      "title": {
+        "en": "Software Engineering",
+        "es": "Ingeniería de software"
+      },
+      "items": [
+        "Python backends & APIs",
+        "TypeScript · SvelteKit · Next.js",
+        "Rust · Tauri",
+        "Flutter · Android",
+        "Dash & Grafana",
+        "ERP & enterprise integrations"
+      ],
+      "source": "CV · Software + repos (ConstruniERP, teleios, SysInicial)"
+    },
+    {
+      "id": "mechatronics",
+      "icon": "gear",
+      "title": {
+        "en": "Mechatronics & Robotics",
+        "es": "Mecatrónica y robótica"
+      },
+      "items": [
+        "Parallel robotics (Stewart platform)",
+        "Inverse kinematics & Jacobians",
+        "MATLAB · Simulink · Simscape Multibody",
+        "BLDC motor control · PID",
+        "Autodesk Inventor CAD",
+        "Embedded (Arduino) & PCB design"
+      ],
+      "source": "Tesis PUCP 2024 + CV Research + repo CREDITEX/Duplicador de senal"
+    }
+  ],
+  "experience": [
+    {
+      "id": "kyndryl",
+      "role": {
+        "en": "Innovation & Automation Specialist",
+        "es": "Especialista en Innovación y Automatización"
+      },
+      "org": "Kyndryl — Interbank Account (via CINTE)",
+      "period": {
+        "en": "Jan 2026 – Present",
+        "es": "ene 2026 – actualidad"
+      },
+      "start": "2026-01",
+      "location": "Peru",
+      "highlights": [
+        {
+          "en": "Contribute to NOVA (Next-gen Operation Visibility & AI-driven Automation), an enterprise AI-agent ecosystem for banking operations focused on intelligent automation, knowledge retrieval and operational visibility.",
+          "es": "Contribuyo a NOVA (Next-gen Operation Visibility & AI-driven Automation), un ecosistema de agentes de IA para operaciones bancarias enfocado en automatización inteligente, recuperación de conocimiento y visibilidad operativa."
+        },
+        {
+          "en": "Design and integrate knowledge-driven AI agents for incident analysis, batch operations, infrastructure processes and technical knowledge access.",
+          "es": "Diseño e integro agentes de IA basados en conocimiento para análisis de incidentes, operaciones batch, procesos de infraestructura y acceso a conocimiento técnico."
+        },
+        {
+          "en": "Implement end-to-end RAG pipelines: embedding generation, vector database integration, semantic retrieval and contextual generation.",
+          "es": "Implemento pipelines RAG de punta a punta: generación de embeddings, integración con bases vectoriales, recuperación semántica y generación contextual."
+        },
+        {
+          "en": "Experiment with local LLM inference using Phi-3 Mini quantized models, llama.cpp and Podman on Red Hat Enterprise Linux.",
+          "es": "Experimento con inferencia local de LLMs usando Phi-3 Mini cuantizado, llama.cpp y Podman sobre Red Hat Enterprise Linux."
+        },
+        {
+          "en": "Support Azure deployment architecture and Terraform-based Infrastructure as Code with security, governance, scalability and cost controls.",
+          "es": "Apoyo la arquitectura de despliegue en Azure e Infraestructura como Código con Terraform, con controles de seguridad, gobierno, escalabilidad y costo."
+        },
+        {
+          "en": "Integrate with enterprise operational platforms including Control-M, CA Service Desk Manager and Mainframe-related processes.",
+          "es": "Integro con plataformas operativas empresariales como Control-M, CA Service Desk Manager y procesos de Mainframe."
+        },
+        {
+          "en": "Contribute to MOCA, an operations management and visibility application for monitoring, standardization and Batch tower processes.",
+          "es": "Contribuyo a MOCA, una aplicación de gestión y visibilidad de operaciones para monitoreo, estandarización y procesos de la torre Batch."
+        },
+        {
+          "en": "Prepare and deliver technical demonstrations to banking stakeholders, technology teams and commercial representatives.",
+          "es": "Preparo y presento demostraciones técnicas a stakeholders bancarios, equipos de tecnología y representantes comerciales."
+        }
+      ],
+      "tags": [
+        "RAG",
+        "AI agents",
+        "Phi-3",
+        "llama.cpp",
+        "Azure",
+        "Terraform",
+        "Control-M"
+      ],
+      "source": "CV · Professional Experience"
+    },
+    {
+      "id": "creditex",
+      "role": {
+        "en": "Data Analyst — Industrial AI & Automation",
+        "es": "Analista de Datos — IA Industrial y Automatización"
+      },
+      "org": "Creditex S.A.A.",
+      "period": {
+        "en": "Aug 2023 – Dec 2025",
+        "es": "ago 2023 – dic 2025"
+      },
+      "start": "2023-08",
+      "location": "Peru",
+      "highlights": [
+        {
+          "en": "Developed data-driven and AI-powered solutions for textile manufacturing, combining computer vision, GPU programming, industrial optimization and production analytics.",
+          "es": "Desarrollé soluciones basadas en datos e IA para manufactura textil, combinando visión por computadora, programación en GPU, optimización industrial y analítica de producción."
+        },
+        {
+          "en": "Programmed with CUDA and NVIDIA GPUs to accelerate AI workloads for industrial computer vision.",
+          "es": "Programé con CUDA y GPUs NVIDIA para acelerar cargas de IA en visión industrial."
+        },
+        {
+          "en": "Built and optimized textile inspection with YOLOv8 and RT-DETR using TensorRT INT8 inference, achieving ~40% faster inference.",
+          "es": "Construí y optimicé la inspección textil con YOLOv8 y RT-DETR usando inferencia TensorRT INT8, logrando ~40 % más velocidad de inferencia."
+        },
+        {
+          "en": "Designed genetic-algorithm-based production scheduling for 28 continuous spinning machines, modeling interconnected stages and operational constraints.",
+          "es": "Diseñé la planificación de producción con algoritmos genéticos para 28 máquinas de hilatura continua, modelando etapas interconectadas y restricciones operativas."
+        },
+        {
+          "en": "Built industrial data processing and visualization with Python, Dash, SQL Server, PostgreSQL, Grafana and an AWS Lambda ETL.",
+          "es": "Construí procesamiento y visualización de datos industriales con Python, Dash, SQL Server, PostgreSQL, Grafana y un ETL en AWS Lambda."
+        },
+        {
+          "en": "Explored Deep Q-Learning for dyeing-process simulation and built predictive models for yarn quality.",
+          "es": "Exploré Deep Q-Learning para simular el proceso de teñido y construí modelos predictivos de calidad de hilo."
+        }
+      ],
+      "tags": [
+        "YOLOv8",
+        "RT-DETR",
+        "TensorRT INT8",
+        "CUDA",
+        "Genetic algorithms",
+        "Dash",
+        "AWS"
+      ],
+      "source": "CV · Professional Experience + repo CREDITEX"
+    }
+  ],
+  "education": [
+    {
+      "id": "pucp",
+      "kind": "degree",
+      "title": {
+        "en": "B.Sc. Mechatronics Engineering",
+        "es": "Ingeniería Mecatrónica"
+      },
+      "org": "Pontificia Universidad Católica del Perú (PUCP)",
+      "period": {
+        "en": "Mar 2017 – Mar 2024",
+        "es": "mar 2017 – mar 2024"
+      },
+      "highlights": [
+        {
+          "en": "Upper Third academic standing (Tercio Superior)",
+          "es": "Tercio Superior"
+        },
+        {
+          "en": "PRONABEC scholarship recipient",
+          "es": "Becario PRONABEC"
+        }
+      ],
+      "source": "CV · Education"
+    },
+    {
+      "id": "thesis",
+      "kind": "thesis",
+      "title": {
+        "en": "Thesis — Prosthetic shoulder joint based on parallel robotics",
+        "es": "Tesis — Articulación protésica de hombro basada en robótica paralela"
+      },
+      "org": "PUCP · advisor: Dante Elías Giordano",
+      "period": {
+        "en": "Oct 2024",
+        "es": "oct 2024"
+      },
+      "highlights": [
+        {
+          "en": "Highest grade / outstanding distinction",
+          "es": "Nota máxima / distinción sobresaliente"
+        },
+        {
+          "en": "Stewart-platform joint reaching 70% of the biological shoulder range of motion",
+          "es": "Articulación tipo plataforma Stewart que alcanza el 70 % del rango de movimiento del hombro biológico"
+        },
+        {
+          "en": "Electromechanical actuation: BLDC motors + per-actuator PID, response < 1 s with 1 mm steady-state error",
+          "es": "Actuación electromecánica: motores BLDC + PID por actuador, respuesta < 1 s con 1 mm de error en estado estable"
+        },
+        {
+          "en": "Inverse kinematics with homogeneous transforms, simulated in Simscape Multibody",
+          "es": "Cinemática inversa con transformaciones homogéneas, simulada en Simscape Multibody"
+        }
+      ],
+      "link": "https://github.com/Misael777/PROTESIS_SHOULDER",
+      "source": "Tesis PUCP 2024 (resumen y conclusiones) + CV"
+    },
+    {
+      "id": "girab",
+      "kind": "research",
+      "title": {
+        "en": "Research / Engineering Contributor",
+        "es": "Investigador / Contribuidor de ingeniería"
+      },
+      "org": "GIRAB — Applied Robotics & Biomechanics Research Group",
+      "period": {
+        "en": "Jan 2022 – Jan 2024",
+        "es": "ene 2022 – ene 2024"
+      },
+      "highlights": [
+        {
+          "en": "Applied robotics and biomechanics research: robotic mechanisms, kinematic modeling, inverse kinematics, mechanical design and mechatronic integration.",
+          "es": "Investigación en robótica aplicada y biomecánica: mecanismos robóticos, modelado cinemático, cinemática inversa, diseño mecánico e integración mecatrónica."
+        },
+        {
+          "en": "Key contributor to the PROTESIS_SHOULDER robotic prosthesis project.",
+          "es": "Contribuidor clave del proyecto de prótesis robótica PROTESIS_SHOULDER."
+        }
+      ],
+      "source": "CV · Research Experience"
+    }
+  ]
 }
