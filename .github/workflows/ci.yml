@@ -22,6 +22,16 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+      - name: Browser smoke test (Chrome del runner)
+        run: |
+          npx next start -p 3000 &
+          npx --yes wait-on@8 -t 60000 http://localhost:3000
+          npm run smoke -- http://localhost:3000 smoke-out
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-screenshots
+          path: smoke-out/
       - name: Guard — no secrets or private files tracked
         run: |
           if git ls-files | grep -iP '(^|/)(private/|\.env(?!\.example$)|credenciales|credentials|token\.pickle)|\.zip$'; then
