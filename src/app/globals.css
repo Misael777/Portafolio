@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/* Design tokens — tomados de legacy/prototype.html */
+:root {
+  --bg: #05070d;
+  --bg-card: #0d1220;
+  --border: rgba(56, 189, 248, 0.14);
+  --border-hi: rgba(56, 189, 248, 0.4);
+  --text: #e6edf7;
+  --muted: #8b99ae; /* aclarado desde #7c8aa0 para contraste AA (≥4.5:1 sobre --bg) */
+  --dim: #4a5568;
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --accent-3: #34d399;
+  --pink: #f472b6;
+  --amber: #fbbf24;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--bg-card);
+  --color-line: var(--border);
+  --color-line-hi: var(--border-hi);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-dim: var(--dim);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
+  --color-pink: var(--pink);
+  --color-amber: var(--amber);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
+  --radius-card: 16px;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
