@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "sprint-*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Guard — no secrets or private files tracked
+        run: |
+          if git ls-files | grep -iP '(^|/)(private/|\.env(?!\.example$)|credenciales|credentials|token\.pickle)|\.zip$'; then
+            echo "::error::Archivos privados o secretos en el repo"; exit 1
+          fi
