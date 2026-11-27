@@ -22,6 +22,41 @@ const Section = z.object({
   label: Localized,
 });
 
+const Id = z.string().regex(/^[a-z0-9-]+$/);
+
+export const SKILL_ICONS = ["spark", "chip", "network", "cloud", "database", "code", "gear"] as const;
+
+const SkillGroup = z.object({
+  id: Id, // también es el argumento de la tool show_skill(category) del agente (Sprint 6)
+  icon: z.enum(SKILL_ICONS),
+  title: Localized,
+  items: z.array(z.string().min(1)).min(1),
+  source: z.string().min(1),
+});
+
+const Experience = z.object({
+  id: Id,
+  role: Localized,
+  org: z.string().min(1),
+  period: Localized,
+  start: z.string().regex(/^\d{4}-\d{2}$/),
+  location: z.string().min(1),
+  highlights: z.array(Localized).min(1),
+  tags: z.array(z.string()).default([]),
+  source: z.string().min(1),
+});
+
+const Education = z.object({
+  id: Id,
+  kind: z.enum(["degree", "thesis", "research"]),
+  title: Localized,
+  org: z.string().min(1),
+  period: Localized,
+  highlights: z.array(Localized).default([]),
+  link: z.url().optional(),
+  source: z.string().min(1),
+});
+
 export const ProfileSchema = z.object({
   name: z.string().min(1),
   shortName: z.object({ first: z.string().min(1), last: z.string().min(1) }),
@@ -34,15 +69,30 @@ export const ProfileSchema = z.object({
   heroSummary: Localized,
   stats: z.array(Stat).min(1).max(6),
   sections: z.array(Section).min(1),
+  skills: z.array(SkillGroup).min(1),
+  experience: z.array(Experience).min(1),
+  education: z.array(Education).min(1),
   contact: z.object({
     email: z.email(),
     github: z.url(),
     linkedin: z.url().optional(),
+    location: Localized,
   }),
+}).superRefine((p, ctx) => {
+  // Los ids son destinos de las tools del agente (Sprint 6): deben ser únicos por colección.
+  for (const key of ["stats", "sections", "skills", "experience", "education"] as const) {
+    const seen = new Set<string>();
+    for (const item of p[key]) {
+      if (seen.has(item.id)) ctx.addIssue({ code: "custom", path: [key], message: `id duplicado: ${item.id}` });
+      seen.add(item.id);
+    }
+  }
 });
 
 export type Profile = z.infer<typeof ProfileSchema>;
 export type Stat = z.infer<typeof Stat>;
+export type SkillGroup = z.infer<typeof SkillGroup>;
+export type SkillIcon = (typeof SKILL_ICONS)[number];
 export type Locale = keyof z.infer<typeof Localized>;
 
 export const profile: Profile = ProfileSchema.parse(raw);

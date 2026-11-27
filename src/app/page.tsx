@@ -1,13 +1,15 @@
+import { Contact, Footer } from "@/components/sections/Contact";
 import { Cover } from "@/components/sections/Cover";
+import { Education } from "@/components/sections/Education";
+import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
 import { SectionStub } from "@/components/sections/SectionStub";
+import { Skills } from "@/components/sections/Skills";
 import { Cursor } from "@/components/ui/Cursor";
+import { Effects } from "@/components/ui/Effects";
 import { EntryProvider, SiteShell } from "@/components/ui/EntryProvider";
 import { Nav } from "@/components/ui/Nav";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
-import { locale, profile } from "@/lib/profile";
-
-const SPRINT_FOR: Record<string, number> = { skills: 2, experience: 2, projects: 3, education: 2, contact: 2 };
 
 export default function Home() {
   return (
@@ -21,12 +23,16 @@ export default function Home() {
         <Nav />
         <main id="main">
           <Hero />
-          {profile.sections.map((s) => (
-            <SectionStub key={s.id} id={s.id} title={s.label[locale]} sprint={SPRINT_FOR[s.id] ?? 2} />
-          ))}
+          <Skills />
+          <Experience />
+          <SectionStub id="projects" title="Projects" sprint={3} />
+          <Education />
+          <Contact />
         </main>
+        <Footer />
       </SiteShell>
       <Cursor />
+      <Effects />
     </EntryProvider>
   );
 }
