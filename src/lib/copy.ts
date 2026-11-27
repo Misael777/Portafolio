@@ -29,6 +29,28 @@ const COPY = {
     research: { en: "Research", es: "Investigación" },
   },
   builtWith: { en: "Built with Next.js · deployed on Vercel", es: "Hecho con Next.js · desplegado en Vercel" },
+  projectsLabel: { en: "Selected work", es: "Trabajo seleccionado" },
+  projectsTitle: { en: "Projects", es: "Proyectos" },
+  projectsIntro: {
+    en: "Each one told as problem → solution → result, with the evidence behind every number.",
+    es: "Cada uno contado como problema → solución → resultado, con la evidencia detrás de cada cifra.",
+  },
+  moreProjects: { en: "More projects", es: "Más proyectos" },
+  problem: { en: "Problem", es: "Problema" },
+  solution: { en: "Solution", es: "Solución" },
+  results: { en: "Results", es: "Resultados" },
+  stack: { en: "Stack", es: "Stack" },
+  openCase: { en: "Open case study", es: "Ver caso completo" },
+  details: { en: "Details", es: "Detalles" },
+  close: { en: "Close", es: "Cerrar" },
+  gallery: { en: "Media gallery", es: "Galería" },
+  previous: { en: "Previous", es: "Anterior" },
+  next: { en: "Next", es: "Siguiente" },
+  video: { en: "Video", es: "Video" },
+  nda: { en: "Under NDA", es: "Bajo NDA" },
+  confidential: { en: "Confidential", es: "Confidencial" },
+  source: { en: "Source", es: "Fuente" },
+  noMedia: { en: "Visuals coming soon", es: "Material visual en camino" },
 } as const;
 
 type Leaf = { en: string; es: string };
