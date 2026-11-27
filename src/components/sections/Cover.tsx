@@ -9,17 +9,20 @@ import { profile } from "@/lib/profile";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Cover() {
-  const { entered, enter } = useEntry();
+  const { entered, restored, enter } = useEntry();
   const reduce = useReducedMotion();
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   // Mientras el cover está abierto: sin scroll, foco en ENTER, y Enter/Escape entran.
   useEffect(() => {
-    if (entered) return;
     const root = document.documentElement;
+    // En la hidratación de una recarga el cover se monta un instante (valor del servidor) aunque
+    // ya esté oculto por CSS: no bloquear scroll ni robar el foco en ese caso.
+    if (entered || root.dataset.entered === "1") return;
     root.style.overflow = "hidden";
     buttonRef.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
+      if (root.dataset.entered === "1") return;
       if (e.key === "Escape" || (e.key === "Enter" && e.target === document.body)) enter();
     };
     window.addEventListener("keydown", onKey);
@@ -28,6 +31,9 @@ export function Cover() {
       window.removeEventListener("keydown", onKey);
     };
   }, [entered, enter]);
+
+  // Recarga con la entrada ya hecha: fuera del árbol sin animación de salida (y sin onExitComplete).
+  if (restored) return null;
 
   const handleExitComplete = () => {
     window.scrollTo({ top: 0, behavior: "instant" });

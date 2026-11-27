@@ -9,7 +9,11 @@ import { ENTRY_KEY } from "@/lib/entry";
  * - `ENTRY_BOOT_SCRIPT` (lib/entry.ts) corre antes del primer pintado y marca <html data-entered>,
  *   así el CSS oculta el cover sin parpadeo; aquí solo leemos esa marca.
  */
-type EntryState = { entered: boolean; enter: () => void };
+/**
+ * `restored`: la entrada viene de la sesión (recarga), no de un clic. El cover debe desaparecer
+ * sin animación ni efectos (scroll arriba / mover foco), o la recarga perdería la posición del lector.
+ */
+type EntryState = { entered: boolean; restored: boolean; enter: () => void };
 const EntryContext = createContext<EntryState | null>(null);
 
 const noopSubscribe = () => () => {};
@@ -28,7 +32,10 @@ export function EntryProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  const value = useMemo(() => ({ entered: enteredBefore || clicked, enter }), [enteredBefore, clicked, enter]);
+  const value = useMemo(
+    () => ({ entered: enteredBefore || clicked, restored: enteredBefore && !clicked, enter }),
+    [enteredBefore, clicked, enter],
+  );
   return <EntryContext.Provider value={value}>{children}</EntryContext.Provider>;
 }
 
