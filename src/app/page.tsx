@@ -1,18 +1,32 @@
-import { profile } from "@/lib/profile";
+import { Cover } from "@/components/sections/Cover";
+import { Hero } from "@/components/sections/Hero";
+import { SectionStub } from "@/components/sections/SectionStub";
+import { Cursor } from "@/components/ui/Cursor";
+import { EntryProvider, SiteShell } from "@/components/ui/EntryProvider";
+import { Nav } from "@/components/ui/Nav";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { locale, profile } from "@/lib/profile";
 
-// Sprint 0 — placeholder. Cover, Hero y secciones llegan en los Sprints 1–3.
+const SPRINT_FOR: Record<string, number> = { skills: 2, experience: 2, projects: 3, education: 2, contact: 2 };
+
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-6 px-6 text-center">
-      <p className="font-mono text-xs tracking-[0.3em] text-accent uppercase">Sprint 0 · en construcción</p>
-      <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">{profile.name}</h1>
-      <p className="max-w-xl text-lg text-muted">{profile.role}</p>
-      <a
-        href={profile.contact.github}
-        className="rounded-full border border-line-hi px-5 py-2 font-mono text-sm text-fg transition-colors hover:bg-accent/10"
-      >
-        GitHub ↗
-      </a>
-    </main>
+    <EntryProvider>
+      <Cover />
+      <SiteShell>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <ScrollProgress />
+        <Nav />
+        <main id="main">
+          <Hero />
+          {profile.sections.map((s) => (
+            <SectionStub key={s.id} id={s.id} title={s.label[locale]} sprint={SPRINT_FOR[s.id] ?? 2} />
+          ))}
+        </main>
+      </SiteShell>
+      <Cursor />
+    </EntryProvider>
   );
 }

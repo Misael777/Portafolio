@@ -1,11 +1,59 @@
 {
   "name": "Misael David Linares Warthon",
+  "shortName": { "first": "Misael", "last": "Linares Warthon" },
+  "initials": "ML",
   "role": "AI Infrastructure & LLMOps Engineer",
+  "tagline": "AI Infrastructure · LLMOps · CUDA · Enterprise Agents",
   "location": "Lima, Perú · remoto internacional",
+  "availability": {
+    "es": "Disponible · roles remotos internacionales",
+    "en": "Available · open to international remote roles"
+  },
   "summary": {
     "es": "Ingeniero Mecatrónico (PUCP) especializado en IA aplicada, cómputo acelerado por GPU y agentes de IA empresariales.",
     "en": "Mechatronics Engineer (PUCP) specialized in applied AI, GPU-accelerated computing and enterprise AI agents."
   },
+  "heroSummary": {
+    "es": "Ingeniero mecatrónico que construye infraestructura de IA empresarial: pipelines RAG, flujos agénticos e inferencia acelerada por GPU. Hoy desarrollo NOVA, una plataforma gobernada de agentes de IA para operaciones bancarias.",
+    "en": "Mechatronics engineer building enterprise AI infrastructure — RAG pipelines, agentic workflows and GPU-accelerated inference. Currently building NOVA, a governed AI-agent platform for banking operations."
+  },
+  "stats": [
+    {
+      "id": "years-ai",
+      "value": 3,
+      "suffix": "+",
+      "label": { "es": "Años en IA aplicada", "en": "Years in applied AI" },
+      "source": "CV: Creditex ago-2023 → Kyndryl actualidad"
+    },
+    {
+      "id": "inference-speedup",
+      "value": 40,
+      "prefix": "~",
+      "suffix": "%",
+      "label": { "es": "Aceleración de inferencia (TensorRT INT8)", "en": "Inference speed-up (TensorRT INT8)" },
+      "source": "CV: Creditex, inspección textil YOLOv8 / RT-DETR"
+    },
+    {
+      "id": "machines",
+      "value": 28,
+      "label": { "es": "Máquinas planificadas con algoritmos genéticos", "en": "Machines scheduled with genetic algorithms" },
+      "source": "CV: Creditex, scheduling de hilatura continua"
+    },
+    {
+      "id": "shoulder-rom",
+      "value": 70,
+      "suffix": "%",
+      "label": { "es": "Del rango del hombro con robótica paralela", "en": "Of shoulder range of motion via parallel robotics" },
+      "source": "Tesis PUCP 2024, conclusiones"
+    }
+  ],
+  "sections": [
+    { "id": "skills", "label": { "es": "Skills", "en": "Skills" } },
+    { "id": "experience", "label": { "es": "Experiencia", "en": "Experience" } },
+    { "id": "projects", "label": { "es": "Proyectos", "en": "Projects" } },
+    { "id": "education", "label": { "es": "Formación", "en": "Education" } },
+    { "id": "contact", "label": { "es": "Contacto", "en": "Contact" } }
+  ],
   "contact": {
     "email": "linareswarthonm@gmail.com",
     "github": "https://github.com/Misael777"

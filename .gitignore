@@ -53,3 +53,6 @@ next-env.d.ts
 
 # prototipo original: menciona cliente/stack bajo NDA — solo local hasta confirmar
 /legacy/
+
+# salida del smoke test
+/smoke-out/
