@@ -1,17 +1,37 @@
-# Media del portafolio — dónde dejar tus capturas y videos
+# Media del portafolio: cómo agregar tus capturas y videos
 
-Deja los **originales** en `public/media/raw/<proyecto>/` (esa carpeta NO se sube a git).
-En el Sprint 3, `npm run media` (script `scripts/optimize-media.mjs`) los convierte a WebP/AVIF y MP4/WebM livianos
-y los copia aquí, en `public/media/<proyecto>/`, que sí se publica.
+1. Crea `public/media/raw/<id-del-proyecto>/` y deja ahí los **originales**: PNG, JPG, WebP o GIF para imágenes, y MP4, MOV, WebM o MKV para videos.
+   Esa carpeta `raw/` **no se sube a git**.
+2. (Recomendado) Agrega `captions.json` en la misma carpeta con el texto alternativo en EN/ES:
+   ```json
+   {
+     "01-dashboard.png": { "en": "Finance dashboard with test data", "es": "Panel de finanzas con datos de prueba" },
+     "02-demo.mp4":      { "en": "Approval flow demo", "es": "Demo del flujo de aprobaciones" }
+   }
+   ```
+3. Ejecuta `npm run media`. El script:
+   - convierte las imágenes a WebP (1600 y 800 px) y los videos a MP4 H.264 ≤ 1280 px con póster;
+   - escribe las versiones web en `public/media/<id>/` (estas sí se publican);
+   - genera `src/content/media.json`.
+4. Haz commit de `public/media/<id>/` y `src/content/media.json`.
 
-| Carpeta `raw/<proyecto>/` | Qué se espera | Notas |
+**Orden:** alfabético. Usa los prefijos `01-`, `02-`… La **primera** imagen o video es la portada de la tarjeta.
+**Videos:** menos de 2 min. Si duran más, el script avisa; súbelos a YouTube.
+
+## IDs de proyecto (carpetas válidas)
+
+| Carpeta `raw/<id>/` | Proyecto | Notas |
 |---|---|---|
-| `prosthesis/` | Demo1.mp4, figuras de `Imagenes/`, planos exportados a PNG | Ya identificados en AUDIT.md §4 |
-| `construni-erp/` | Capturas y video de uso **con datos de prueba** | Nada de `Documentacion/Cliente/` |
-| `teleios/` | Clips de `docs/presentacion/videos/`, logo | |
-| `etextile/` | Solo renders del polo (aspecto exterior) | ⚠️ Invención sin patente: nada de esquemas, parámetros, hilo resonante ni paper |
-| `creditex/` | Capturas del dashboard o de inspección | Sin datos de producción |
-| `agents/` | Capturas de SysInicial y de la plataforma RAG | ⚠️ Sin nombres de alumnos |
-| `nova/` | (vacío) | ⚠️ Material bajo NDA: no se publica media de NOVA |
+| `prosthesis` | Prótesis de hombro | Imágenes de `Imagenes/`, `Demo1.mp4`, planos exportados a PNG |
+| `construction-erp` | ERP para constructora | ⚠️ Solo capturas con **datos de prueba**; nada de `Documentacion/Cliente/` |
+| `teleios` | TELEIOS | Clips de `docs/presentacion/videos/`, logo |
+| `etextile` | Prenda inteligente | ⚠️ Invención sin patente: solo el aspecto exterior del polo. Sin esquemas, parámetros, hilo ni paper |
+| `creditex-vision` | Visión industrial | Sin datos de producción ni códigos de lote |
+| `creditex-scheduling` | Scheduling con algoritmos genéticos | Gantt o curva de fitness |
+| `llm-agents` | Agentes LLM | ⚠️ Sin nombres de alumnos |
+| `pos-accounting-integration` | Integración POS → contabilidad | Sin datos ni nombre del cliente |
+| `cvat-agents` | Agentes para CVAT | |
+| `trading-research` | Bot de trading | |
+| `nova` | NOVA | ⛔ **Bajo NDA: el script se niega a procesarla.** No se publica media de NOVA |
 
-Nombres de archivo: minúsculas y guiones (`dashboard-finanzas.png`). Videos < 2 min.
+Las carpetas que no coinciden con un id de `src/content/profile.json` se ignoran con un aviso.
