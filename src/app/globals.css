@@ -736,6 +736,224 @@ html[data-entered] [data-cover] {
   color: var(--text);
 }
 
+/* ---------- proyectos ---------- */
+.project-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.project-cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: #070b14;
+}
+.project-cover img {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.project-card:hover .project-cover img {
+  transform: scale(1.04);
+}
+.media-count {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(5, 7, 13, 0.75);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 0.7rem;
+  color: var(--text);
+}
+.play-badge {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  color: #05070d;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 10px 40px -8px rgba(56, 189, 248, 0.7);
+}
+/* portada generada cuando aún no hay media */
+.generated-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  height: 100%;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(var(--rgb), 0.35), transparent 55%),
+    radial-gradient(circle at 10% 110%, rgba(var(--rgb), 0.2), transparent 50%),
+    linear-gradient(160deg, #0b1120, #05070d);
+}
+.generated-cover-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(var(--rgb), 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--rgb), 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(180deg, black, transparent 85%);
+}
+.generated-cover-label {
+  position: relative;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgb(var(--rgb));
+}
+.generated-cover-title {
+  position: relative;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--text);
+  max-width: 85%;
+}
+.ps-label {
+  margin-bottom: 0.3rem;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+.result-line {
+  position: relative;
+  padding-left: 1.6rem;
+  color: var(--text);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+.result-line::before {
+  content: "↗";
+  position: absolute;
+  left: 0;
+  color: var(--accent-3);
+  font-weight: 700;
+}
+.chip-warn {
+  border-color: rgba(251, 191, 36, 0.3);
+  background: rgba(251, 191, 36, 0.07);
+  color: var(--amber);
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 0.72rem;
+}
+
+/* modal de proyecto (<dialog> nativo en la top layer) */
+.project-dialog {
+  width: min(1000px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-hi);
+  border-radius: 20px;
+  background: #0a0f1c;
+  color: var(--text);
+  box-shadow: 0 40px 120px -20px rgba(0, 0, 0, 0.8);
+}
+.project-dialog::backdrop {
+  background: rgba(3, 5, 10, 0.78);
+  backdrop-filter: blur(6px);
+}
+.project-dialog[open] {
+  animation: dialogIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+html:has(.project-dialog[open]) {
+  overflow: hidden;
+}
+.project-dialog-panel {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+.dialog-close {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-hi);
+  color: var(--text);
+  transition: background 0.2s;
+}
+.dialog-close:hover {
+  background: rgba(56, 189, 248, 0.1);
+}
+.gallery-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: #04060b;
+}
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--text);
+  background: rgba(5, 7, 13, 0.7);
+  border: 1px solid var(--border-hi);
+}
+.gallery-thumb {
+  position: relative;
+  display: block;
+  width: 96px;
+  height: 56px;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  opacity: 0.6;
+  transition:
+    opacity 0.2s,
+    border-color 0.2s;
+}
+.gallery-thumb[aria-pressed="true"],
+.gallery-thumb:hover {
+  opacity: 1;
+  border-color: var(--accent);
+}
+.thumb-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  color: #fff;
+  text-shadow: 0 1px 4px #000;
+}
+/* el cursor custom vive debajo de la top layer: dentro del modal se usa el del sistema */
+html.custom-cursor .project-dialog[open],
+html.custom-cursor .project-dialog[open] * {
+  cursor: auto !important;
+}
+html.custom-cursor .project-dialog[open] :is(a, button) {
+  cursor: pointer !important;
+}
+
 /* ---------- cursor ---------- */
 html.custom-cursor,
 html.custom-cursor * {
