@@ -10,9 +10,18 @@
     "typecheck": "next typegen && tsc --noEmit",
     "smoke": "node scripts/smoke.mjs",
     "media": "node scripts/optimize-media.mjs",
-    "cad": "node scripts/cad/build.mjs"
+    "cad": "node scripts/cad/build.mjs",
+    "index": "node scripts/build-index.mjs",
+    "prebuild": "node scripts/build-index.mjs",
+    "predev": "node scripts/build-index.mjs",
+    "eval": "node scripts/agent-eval.mjs"
   },
   "dependencies": {
+    "@ai-sdk/react": "^4.0.189",
+    "@openrouter/ai-sdk-provider": "^3.1.0",
+    "@upstash/ratelimit": "^2.2.3",
+    "@upstash/redis": "^1.41.1",
+    "ai": "^7.0.184",
     "framer-motion": "^14.14.0",
     "next": "16.4.6",
     "react": "19.3.0",
