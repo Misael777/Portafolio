@@ -119,7 +119,8 @@ export type Stat = z.infer<typeof Stat>;
 export type SkillGroup = z.infer<typeof SkillGroup>;
 export type SkillIcon = (typeof SKILL_ICONS)[number];
 export type Project = z.infer<typeof Project>;
-export type Locale = keyof z.infer<typeof Localized>;
+export type Localized = z.infer<typeof Localized>;
+export type Locale = keyof Localized;
 
 export const profile: Profile = ProfileSchema.parse(raw);
 

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "portfolio-site-1",
+    "title": "About this portfolio and its AI assistant",
+    "target": "hero",
+    "text": "This portfolio is a single-page site built by Misael with Next.js 16 (App Router), React 19, Tailwind CSS 4, framer-motion and three.js, deployed on Vercel's free tier. Everything runs on free tiers."
+  },
+  {
+    "id": "portfolio-site-2",
+    "title": "About this portfolio and its AI assistant",
+    "target": "hero",
+    "text": "The 3D model of the shoulder prosthesis was converted from the original CAD files: FreeCAD tessellates the STEP parts, Blender rebuilds the 48-part assembly from the Simscape Multibody export, and gltf-transform compresses it to about 326 KB."
+  },
+  {
+    "id": "portfolio-site-3",
+    "title": "About this portfolio and its AI assistant",
+    "target": "hero",
+    "text": "The assistant (this chat) answers only from the portfolio content using keyword retrieval (BM25) over the profile and project notes, and a free open-weight model served through OpenRouter. It has a small daily quota; when it runs out, visitors can email Misael directly."
+  },
+  {
+    "id": "portfolio-site-4",
+    "title": "About this portfolio and its AI assistant",
+    "target": "hero",
+    "text": "Este portafolio es una página única hecha por Misael con Next.js 16, React 19, Tailwind CSS 4, framer-motion y three.js, desplegada en el plan gratuito de Vercel. El asistente responde solo con el contenido del portafolio (recuperación BM25) usando un modelo gratuito vía OpenRouter."
+  },
+  {
+    "id": "prosthesis-thesis-1",
+    "title": "Shoulder prosthesis thesis — details (PUCP, 2024)",
+    "target": "prosthesis",
+    "text": "Thesis: conceptual design of a shoulder prosthetic joint based on parallel robotics, developed with the VDI design methodology at PUCP (Pontificia Universidad Católica del Perú). Advisor: Dante Elías Giordano. Completed October 2024, highest grade."
+  },
+  {
+    "id": "prosthesis-thesis-2",
+    "title": "Shoulder prosthesis thesis — details (PUCP, 2024)",
+    "target": "prosthesis",
+    "text": "Actuation: the parallel mechanism uses telescopic pistons as actuators, driven by an electromechanical system. Each actuator is powered by a brushless (BLDC) motor with a transmission-ratio scaling mechanism."
+  },
+  {
+    "id": "prosthesis-thesis-3",
+    "title": "Shoulder prosthesis thesis — details (PUCP, 2024)",
+    "target": "prosthesis",
+    "text": "Control: one PID controller per actuator. Feedback comes from an infrared light sensor that measures the length of each actuator and a current sensor on each motor. The electromechanical system responds in under 1 second with a 1 mm steady-state error."
+  },
+  {
+    "id": "prosthesis-thesis-4",
+    "title": "Shoulder prosthesis thesis — details (PUCP, 2024)",
+    "target": "prosthesis",
+    "text": "Design requirements were set from ergonomics, cost, angular velocity, load capacity, weight, power supply, autonomy, manufacturing, range of motion, materials and assembly."
+  },
+  {
+    "id": "prosthesis-thesis-5",
+    "title": "Shoulder prosthesis thesis — details (PUCP, 2024)",
+    "target": "prosthesis",
+    "text": "Modelling: a mathematical model built in MATLAB with homogeneous transformation matrices, based on the inverse kinematics of the mechanism. Trajectories that emulate shoulder movements were simulated on it. From an anthropometric and kinematic analysis of the shoulder, a geometric configuration was searched to optimise the range of motion. The prosthetic joint reaches 70% of the range of motion of the biological shoulder."
+  },
+  {
+    "id": "prosthesis-thesis-6",
+    "title": "Shoulder prosthesis thesis — details (PUCP, 2024)",
+    "target": "prosthesis",
+    "text": "Deliverables: CAD models of the parallel mechanism (Autodesk Inventor; the assembly has five telescopic actuators, five spherical joints, a moving platform and the arm), simulation in Simscape Multibody, and mechanical and electronic drawings for a possible implementation. Total cost, including manufacturing and design, was estimated at S/ 35,400 (Peruvian soles)."
+  },
+  {
+    "id": "prosthesis-thesis-7",
+    "title": "Shoulder prosthesis thesis — details (PUCP, 2024)",
+    "target": "prosthesis",
+    "text": "Conclusion: parallel mechanisms are an alternative to increase the performance of prostheses, compared with the serial designs that dominate the field."
+  },
+  {
+    "id": "prosthesis-thesis-8",
+    "title": "Shoulder prosthesis thesis — details (PUCP, 2024)",
+    "target": "prosthesis",
+    "text": "The portfolio shows an interactive 3D model of the assembly (rotate, zoom, exploded view)."
+  },
+  {
+    "id": "prosthesis-thesis-9",
+    "title": "Shoulder prosthesis thesis — details (PUCP, 2024)",
+    "target": "prosthesis",
+    "text": "Tesis (resumen en español): diseño conceptual de una articulación protésica de hombro basada en robótica paralela, con metodología VDI. Pistones telescópicos accionados por motores brushless, un PID por actuador con sensor infrarrojo de longitud y sensor de corriente; respuesta menor a 1 s con 1 mm de error en estado estable; 70 % del rango de movimiento del hombro biológico; costo estimado S/ 35,400. Asesor: Dante Elías Giordano."
+  }
+]
