@@ -28,4 +28,4 @@ CHAT_EVAL_TOKEN=cualquier-texto node scripts/agent-eval.mjs http://localhost:300
 ## Resultados
 | Fecha | Modelo | Automáticas | Revisión manual | Notas |
 |---|---|---|---|---|
-| — | — | pendiente | pendiente | falta la API key de OpenRouter |
+| 2026-11-28 | gemma-4-31b-it:free (+ respaldos gratuitos) | 20/20 | 19/20 → 20/20 | La #5 decía "validado en un prototipo" (no existe). Se corrigió la ficha de la tesis ("no se construyó prototipo físico") y el prompt prohíbe agregar calificativos; en la nueva corrida responde bien. Las #15–20 de la primera corrida fallaron por el límite de ~20 peticiones/min de OpenRouter, no por contenido: el script ahora espera 4 s entre preguntas. |

@@ -1,6 +1,6 @@
 # Acciones del agente sobre la página (Sprint 6)
 
-El agente puede mover la página con 5 acciones. No tienen `execute` en el servidor: la llamada llega al navegador, que valida los IDs contra una lista blanca generada desde `profile.json` y la ejecuta (`src/components/agent/toolbus.ts`). El resultado **no** se reenvía al modelo, así que cada pregunta sigue costando una sola petición de la cuota.
+El agente puede mover la página con 5 acciones. No tienen `execute` en el servidor: la llamada llega al navegador, que valida los IDs contra una lista blanca generada desde `profile.json` y la ejecuta (`src/components/agent/toolbus.ts`). Las tools solo se ofrecen cuando la pregunta pide ver, abrir o ir a algo. En ese caso el servidor devuelve un resultado trivial ("mostrado") y el modelo escribe su respuesta en un segundo paso: sin eso, los modelos gratuitos llamaban a la tool y terminaban sin texto. Las preguntas informativas van sin tools: una petición y siempre con texto.
 
 | Acción | Qué hace |
 |---|---|
@@ -37,4 +37,4 @@ Corren con `node scripts/agent-eval.mjs <url> --tools` contra el modelo real (ga
 ## Resultados con el modelo real
 | Fecha | Modelo | Resultado | Notas |
 |---|---|---|---|
-| — | — | pendiente | falta la API key de OpenRouter |
+| 2026-11-28 | gemma-4-31b-it:free (+ respaldos gratuitos) | 10/10 | Todas con texto además de la acción. Corrida con un modelo principal inexistente a propósito: las 12 peticiones reintentaron solas con el siguiente modelo gratuito. |

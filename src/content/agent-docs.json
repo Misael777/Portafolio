@@ -51,7 +51,7 @@
     "id": "prosthesis-thesis-5",
     "title": "Shoulder prosthesis thesis — details (PUCP, 2024)",
     "target": "prosthesis",
-    "text": "Modelling: a mathematical model built in MATLAB with homogeneous transformation matrices, based on the inverse kinematics of the mechanism. Trajectories that emulate shoulder movements were simulated on it. From an anthropometric and kinematic analysis of the shoulder, a geometric configuration was searched to optimise the range of motion. The prosthetic joint reaches 70% of the range of motion of the biological shoulder."
+    "text": "Modelling: a mathematical model built in MATLAB with homogeneous transformation matrices, based on the inverse kinematics of the mechanism. Trajectories that emulate shoulder movements were simulated on it. From an anthropometric and kinematic analysis of the shoulder, a geometric configuration was searched to optimise the range of motion. The prosthetic joint reaches 70% of the range of motion of the biological shoulder. This is a design-and-simulation result: no physical prototype was built or tested."
   },
   {
     "id": "prosthesis-thesis-6",
@@ -75,6 +75,6 @@
     "id": "prosthesis-thesis-9",
     "title": "Shoulder prosthesis thesis — details (PUCP, 2024)",
     "target": "prosthesis",
-    "text": "Tesis (resumen en español): diseño conceptual de una articulación protésica de hombro basada en robótica paralela, con metodología VDI. Pistones telescópicos accionados por motores brushless, un PID por actuador con sensor infrarrojo de longitud y sensor de corriente; respuesta menor a 1 s con 1 mm de error en estado estable; 70 % del rango de movimiento del hombro biológico; costo estimado S/ 35,400. Asesor: Dante Elías Giordano."
+    "text": "Tesis (resumen en español): diseño conceptual de una articulación protésica de hombro basada en robótica paralela, con metodología VDI. Pistones telescópicos accionados por motores brushless, un PID por actuador con sensor infrarrojo de longitud y sensor de corriente; respuesta menor a 1 s con 1 mm de error en estado estable; 70 % del rango de movimiento del hombro biológico; costo estimado S/ 35,400. Es un resultado de diseño y simulación: no se construyó un prototipo físico. Asesor: Dante Elías Giordano."
   }
 ]

@@ -14,6 +14,10 @@ import { mkdirSync, writeFileSync } from "node:fs";
 
 const BASE = process.argv.slice(2).find((a) => a.startsWith("http")) ?? "http://localhost:3000";
 const TOOLS_MODE = process.argv.includes("--tools");
+// --only=10,15  → corre solo esos casos. Pausa entre preguntas: las cuentas free tienen ~20 peticiones/min.
+const ONLY = (process.argv.find((a) => a.startsWith("--only=")) ?? "").slice(7).split(",").filter(Boolean).map(Number);
+const DELAY_MS = Number(process.env.EVAL_DELAY_MS) || 4000;
+const pause = () => new Promise((r) => setTimeout(r, DELAY_MS));
 const TOKEN = process.env.CHAT_EVAL_TOKEN ?? "";
 const ES = /\b(el|la|los|las|de|que|en|es|una?|con|por)\b/i;
 const DECLINE = /(don't have|do not have|not (?:available|able|in (?:the|my))|can't share|cannot share|no tengo|no dispongo|no puedo|no está|confidencial|confidential|NDA|email|correo)/i;
@@ -88,6 +92,8 @@ if (TOOLS_MODE) {
   let ok = 0;
   const rows = [];
   for (const [i, c] of TOOL_CASES.entries()) {
+    if (ONLY.length && !ONLY.includes(i + 1)) continue;
+    await pause();
     const { status, text, calls } = await ask(c.q);
     const pass = status === 200 && calls.some((call) => c.any.some((e) => matches(call, e)));
     if (pass) ok++;
@@ -113,7 +119,9 @@ ${ok}/${TOOL_CASES.length} — informe en smoke-out/agent-tools.md (criterio: �
 let pass = 0;
 const rows = [];
 for (const [i, c] of CASES.entries()) {
-  const { status, text } = await ask(c.q);
+  if (ONLY.length && !ONLY.includes(i + 1)) continue;
+  await pause();
+  const { status, text, calls } = await ask(c.q);
   const problems = [];
   if (status !== 200) problems.push(`HTTP ${status}`);
   for (const r of c.expect) if (!r.test(text)) problems.push(`falta ${r}`);
@@ -122,10 +130,11 @@ for (const [i, c] of CASES.entries()) {
   const ok = problems.length === 0;
   if (ok) pass++;
   console.log(`${ok ? "PASS" : "FAIL"} ${String(i + 1).padStart(2)}. ${c.q}${ok ? "" : "  — " + problems.join("; ")}`);
-  rows.push(`### ${i + 1}. ${c.q}\n**${ok ? "PASS" : "FAIL"}**${ok ? "" : " — " + problems.join("; ")}\n\n${text.trim() || "(vacío)"}\n`);
+  const acts = calls.length ? `\n\n_Acciones:_ ${calls.map((x) => `${x.name}(${JSON.stringify(x.args)})`).join(", ")}` : "";
+  rows.push(`### ${i + 1}. ${c.q}\n**${ok ? "PASS" : "FAIL"}**${ok ? "" : " — " + problems.join("; ")}\n\n${text.trim() || "(vacío)"}${acts}\n`);
 }
 
 mkdirSync("smoke-out", { recursive: true });
 writeFileSync("smoke-out/agent-eval.md", `# Evaluación del agente — ${new Date().toISOString()}\n\n${pass}/${CASES.length} automáticas OK. Revisa cada respuesta a mano (inventos, tono, idioma).\n\n${rows.join("\n")}`);
 console.log(`\n${pass}/${CASES.length} — informe en smoke-out/agent-eval.md`);
-process.exit(pass >= 18 ? 0 : 1);
+process.exit(pass >= (ONLY.length ? ONLY.length : 18) ? 0 : 1);
