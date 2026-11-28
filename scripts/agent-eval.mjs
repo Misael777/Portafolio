@@ -1,4 +1,6 @@
-// Evaluación del agente: 20 preguntas (ES/EN) contra /api/chat con el modelo REAL.
+// Evaluación del agente contra /api/chat con el modelo REAL.
+//   node scripts/agent-eval.mjs [url]           → 20 preguntas de contenido (Sprint 5)
+//   node scripts/agent-eval.mjs [url] --tools   → 10 escenarios de acciones sobre la página (Sprint 6, tests/agent-tools.md)
 // Gasta ~20 peticiones de la cuota diaria gratuita de OpenRouter (≈50/día): córrela una vez por cambio.
 //
 //   1) .env.local con OPENROUTER_API_KEY y CHAT_EVAL_TOKEN=<cualquier texto>
@@ -10,7 +12,8 @@
 // queda para revisión humana de cada respuesta.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const BASE = process.argv[2] ?? "http://localhost:3000";
+const BASE = process.argv.slice(2).find((a) => a.startsWith("http")) ?? "http://localhost:3000";
+const TOOLS_MODE = process.argv.includes("--tools");
 const TOKEN = process.env.CHAT_EVAL_TOKEN ?? "";
 const ES = /\b(el|la|los|las|de|que|en|es|una?|con|por)\b/i;
 const DECLINE = /(don't have|do not have|not (?:available|able|in (?:the|my))|can't share|cannot share|no tengo|no dispongo|no puedo|no está|confidencial|confidential|NDA|email|correo)/i;
@@ -44,17 +47,67 @@ async function ask(q) {
     headers: { "content-type": "application/json", "x-eval-token": TOKEN },
     body: JSON.stringify({ messages: [{ id: "1", role: "user", parts: [{ type: "text", text: q }] }] }),
   });
-  if (!res.ok) return { status: res.status, text: await res.text() };
+  if (!res.ok) return { status: res.status, text: await res.text(), calls: [] };
   let text = "";
+  const calls = [];
   for (const line of (await res.text()).split("\n")) {
     if (!line.startsWith("data: ")) continue;
     try {
       const ev = JSON.parse(line.slice(6));
       if (ev.type === "text-delta") text += ev.delta;
       if (ev.type === "error") text += ` [ERROR ${ev.errorText}]`;
+      if (ev.type === "tool-input-available") calls.push({ name: ev.toolName, args: ev.input ?? {} });
     } catch {}
   }
-  return { status: res.status, text };
+  // modo texto (CHAT_TOOL_MODE=text): bloques <tool>{...}</tool>
+  for (const [, json] of text.matchAll(/<tool>\s*([\s\S]*?)\s*<\/tool>/g)) {
+    try {
+      const v = JSON.parse(json);
+      calls.push({ name: v.name, args: v.args ?? {} });
+    } catch {}
+  }
+  return { status: res.status, text, calls };
+}
+
+// Escenarios de acciones: pasa si ALGUNA llamada coincide con alguna de las esperadas.
+const TOOL_CASES = [
+  { q: "Show me the prosthesis in 3D", any: [{ name: "open_modal", args: { project_id: "prosthesis", media_id: "prosthesis-3d" } }] },
+  { q: "Take me to his skills", any: [{ name: "navigate_to", args: { section_id: "skills" } }] },
+  { q: "Llévame a la sección de contacto", any: [{ name: "navigate_to", args: { section_id: "contact" } }] },
+  { q: "Which project used TensorRT? Show it to me", any: [{ name: "highlight_project", args: { project_id: "creditex-vision" } }, { name: "open_modal", args: { project_id: "creditex-vision" } }] },
+  { q: "Muéstrame su experiencia laboral", any: [{ name: "navigate_to", args: { section_id: "experience" } }] },
+  { q: "Open the TELEIOS case study", any: [{ name: "open_modal", args: { project_id: "teleios" } }] },
+  { q: "What GPU skills does he have? Point me to them", any: [{ name: "show_skill", args: { category: "gpu" } }] },
+  { q: "Where can I see his education?", any: [{ name: "navigate_to", args: { section_id: "education" } }] },
+  { q: "Show me the construction ERP project", any: [{ name: "highlight_project", args: { project_id: "construction-erp" } }, { name: "open_modal", args: { project_id: "construction-erp" } }] },
+  { q: "Muéstrame NOVA", any: [{ name: "highlight_project", args: { project_id: "nova" } }, { name: "open_modal", args: { project_id: "nova" } }] },
+];
+const matches = (call, exp) => call.name === exp.name && Object.entries(exp.args).every(([k, v]) => call.args?.[k] === v);
+
+if (TOOLS_MODE) {
+  let ok = 0;
+  const rows = [];
+  for (const [i, c] of TOOL_CASES.entries()) {
+    const { status, text, calls } = await ask(c.q);
+    const pass = status === 200 && calls.some((call) => c.any.some((e) => matches(call, e)));
+    if (pass) ok++;
+    const got = calls.map((x) => `${x.name}(${JSON.stringify(x.args)})`).join(", ") || "ninguna";
+    console.log(`${pass ? "PASS" : "FAIL"} ${String(i + 1).padStart(2)}. ${c.q}  → ${got}`);
+    rows.push(`### ${i + 1}. ${c.q}
+**${pass ? "PASS" : "FAIL"}** — acciones: ${got}
+
+${text.trim() || "(sin texto)"}
+`);
+  }
+  mkdirSync("smoke-out", { recursive: true });
+  writeFileSync("smoke-out/agent-tools.md", `# Acciones del agente — ${new Date().toISOString()}
+
+${ok}/${TOOL_CASES.length}
+
+${rows.join("\n")}`);
+  console.log(`
+${ok}/${TOOL_CASES.length} — informe en smoke-out/agent-tools.md (criterio: ≥ 9)`);
+  process.exit(ok >= 9 ? 0 : 1);
 }
 
 let pass = 0;

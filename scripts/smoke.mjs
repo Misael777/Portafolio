@@ -1,5 +1,6 @@
 // Smoke test en navegador real (Chrome instalado, sin descargar navegadores).
 // Uso: npm run build && npm start (en otra terminal)  →  node scripts/smoke.mjs [url] [outDir]
+// Con chat: el límite por IP (10 msgs/h, en memoria) hace fallar una 2.ª corrida contra el MISMO servidor: reinícialo entre corridas.
 import { chromium } from "playwright-core";
 import { mkdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -191,11 +192,32 @@ await run("desktop", { viewport: { width: 1440, height: 900 } }, async (page) =>
   await page.waitForFunction(() => !document.querySelector(".chat-send")?.textContent?.match(/Stop|Detener/));
   check("[chat] respuesta en caché con datos del perfil", ((await page.locator(".chat-msg-ai").nth(1).textContent()) ?? "").includes("Mechatronics engineer"));
   if (process.env.CHAT_MOCK === "1" || process.argv.includes("--mock")) {
+    await page.waitForFunction(() => document.querySelector(".chat-send")?.textContent?.trim() === "Send");
     await page.locator("#chat-input").fill("Did he use TensorRT for textile inspection?");
     await page.keyboard.press("Enter");
     await page.locator(".chat-msg-ai").nth(2).waitFor({ timeout: 10000 });
     await page.waitForFunction(() => document.querySelectorAll(".chat-msg-ai")[2]?.textContent?.includes("."));
     check("[chat] recuperación BM25 trae el proyecto correcto", ((await page.locator(".chat-msg-ai").nth(2).textContent()) ?? "").includes("Textile Defect Inspection"));
+    // --- Sprint 6: el agente guía la página (tool call simulada) ---
+    await page.waitForFunction(() => document.querySelector(".chat-send")?.textContent?.trim() === "Send");
+    await page.locator("#chat-input").fill("show me the prosthesis in 3D");
+    await page.keyboard.press("Enter");
+    const toolDialog = await page.locator("dialog[open] .model-host").waitFor({ timeout: 10000 }).then(() => true).catch(() => false);
+    check("[tools] open_modal del agente abre el visor 3D", toolDialog);
+    await page.keyboard.press("Escape");
+    await page.locator("dialog[open]").waitFor({ state: "detached" }).catch(() => {});
+    check("[tools] chip para repetir la acción", (await page.locator(".chat-actions button").count()) >= 1);
+    const warns = [];
+    page.on("console", (m) => m.type() === "warning" && m.text().includes("[agent]") && warns.push(m.text()));
+    await page.waitForFunction(() => document.querySelector(".chat-send")?.textContent?.trim() === "Send");
+    const before = await page.locator(".chat-msg-ai").count();
+    await page.locator("#chat-input").fill("invalid id test");
+    await page.keyboard.press("Enter");
+    await page.waitForFunction((n) => document.querySelectorAll(".chat-msg-ai").length > n, before);
+    await page.waitForFunction(() => document.querySelector(".chat-send")?.textContent?.trim() === "Send");
+    await page.waitForTimeout(400);
+    const lastText = (await page.locator(".chat-msg-ai").last().textContent()) ?? "";
+    check("[tools] ID inválido se ignora y se registra (sin romper la UI)", warns.length === 1 && (await page.locator(".is-highlighted").count()) === 0 && lastText.includes("[mock]") && !lastText.includes("<tool>"), `warns=${warns.length}`);
   }
   await page.screenshot({ path: `${OUT}/14-chat.png` });
   await page.addScriptTag({ path: AXE_PATH });
@@ -209,6 +231,21 @@ await run("desktop", { viewport: { width: 1440, height: 900 } }, async (page) =>
   const api = (text, headers = {}) => page.request.post(`${URL}/api/chat`, { headers, data: { messages: [{ id: "1", role: "user", parts: [{ type: "text", text }] }] } });
   check("[chat] API rechaza mensajes > 500 caracteres", (await api("a".repeat(600))).status() === 400);
   check("[chat] API rechaza otros orígenes", (await api("hi", { origin: "https://evil.example" })).status() === 403);
+
+  // tour guiado (sin modelo)
+  await orb.click();
+  await page.locator(".chat-tour").click().catch(() => {});
+  if (!(await page.locator(".guide-bar.is-tour").count())) await page.evaluate(() => window.dispatchEvent(new Event("portfolio:start-tour")));
+  const tourBar = page.locator(".guide-bar.is-tour");
+  await tourBar.waitFor();
+  const stops = [];
+  for (let i = 0; i < 5; i++) {
+    await page.waitForTimeout(700);
+    stops.push(await page.evaluate(() => document.querySelector(".is-highlighted")?.id ?? ""));
+    await tourBar.locator("button.chat-send").click();
+  }
+  check("[tour] 5 paradas, resalta skills y la prótesis", stops[1] === "skill-llmops" && stops[3] === "project-prosthesis", stops.join(","));
+  check("[tour] al terminar se cierra y el foco vuelve al botón", (await tourBar.count()) === 0 && (await page.evaluate(() => document.activeElement?.classList.contains("chat-orb"))));
 
   // --- Accesibilidad: axe-core, reglas WCAG 2.x A/AA ---
   await page.addScriptTag({ path: AXE_PATH });
@@ -266,6 +303,15 @@ await run("reduced", { viewport: { width: 1280, height: 800 }, reducedMotion: "r
   await page.locator("[data-cover]").waitFor({ state: "detached", timeout: 2000 });
   const stats = await page.locator(".stat-num").allTextContents();
   check("[reduced] stats en valor final sin animar", stats.join(",") === "3+,~40%,28,70%", stats.join(","));
+
+  // acciones del agente con scroll instantáneo
+  await page.evaluate(() => window.dispatchEvent(new Event("portfolio:start-tour")));
+  await page.locator(".guide-bar.is-tour button.chat-send").click();
+  const yNow = await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => r(scrollY))));
+  await page.waitForTimeout(600);
+  check("[reduced] el tour hace scroll instantáneo", yNow > 300 && Math.abs((await page.evaluate(() => scrollY)) - yNow) < 2, `${yNow}`);
+  await page.locator(".guide-bar.is-tour").getByRole("button", { name: "Stop" }).click();
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
 
   // visor 3D sin autorrotación; el usuario sigue pudiendo rotar con mouse y teclado
   await page.locator('[data-media="prosthesis-3d"]').click();
