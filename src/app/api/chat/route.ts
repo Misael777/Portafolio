@@ -3,16 +3,20 @@ import {
   convertToModelMessages,
   createUIMessageStream,
   createUIMessageStreamResponse,
+  isStepCount,
   streamText,
   toUIMessageStream,
   type LanguageModel,
+  type ModelMessage,
   type UIMessage,
+  type UIMessageChunk,
 } from "ai";
 import { z } from "zod";
 import { cachedAnswer } from "@/lib/agent/faq";
 import { search } from "@/lib/agent/knowledge";
 import { systemPrompt, type ToolMode } from "@/lib/agent/prompt";
-import { TOOLS } from "@/lib/agent/tools";
+import { FREE_ONLY_ROUTING, freeModels } from "@/lib/agent/models";
+import { pageTools } from "@/lib/agent/tools";
 import { allowDaily, allowIp, clientIp } from "@/lib/agent/ratelimit";
 
 /**
@@ -40,19 +44,17 @@ const Body = z.object({
 
 const fail = (status: number, code: string) => Response.json({ code }, { status });
 
-function model(): LanguageModel | null {
-  if (process.env.CHAT_MOCK === "1") return null; // ver mockModel()
+/** Modelos gratuitos en orden de preferencia (ver lib/agent/models.ts). null = sin API key. */
+function freeModelChain(): { id: string; model: LanguageModel }[] | null {
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) return null;
-  const primary = process.env.OPENROUTER_MODEL || "google/gemma-4-31b-it:free";
-  const fallbacks = (process.env.OPENROUTER_FALLBACK_MODELS ?? "")
-    .split(",")
-    .map((m) => m.trim())
-    .filter((m) => m && m !== primary);
   const openrouter = createOpenRouter({ apiKey, appName: "Portfolio assistant" });
-  // `models`: OpenRouter prueba el siguiente si el principal no está disponible (en la misma petición)
-  return openrouter(primary, fallbacks.length ? { extraBody: { models: [primary, ...fallbacks] } } : undefined);
+  return freeModels().map((id) => ({ id, model: openrouter(id, { extraBody: FREE_ONLY_ROUTING }) }));
 }
+
+// Preguntas que piden ver / abrir / ir a algo: solo entonces se ofrecen las tools (las demás siempre traen texto).
+const NAV_INTENT =
+  /\b(show|open|take me|go to|where|point|see|display|navigate|highlight|tour|3d|mu[eé]str|ens[eé][ñn]a|abr[ei]|ll[eé]v|ir a|d[oó]nde|ver |resalta|señal)/i;
 
 /** Modelo simulado para pruebas (CHAT_MOCK=1): responde con los títulos recuperados, sin gastar cuota. */
 async function mockModel(titles: string[], question: string): Promise<LanguageModel> {
@@ -133,8 +135,9 @@ export async function POST(req: Request) {
   const cached = cachedAnswer(question);
   if (cached) return streamCached(cached);
 
-  const real = model();
-  if (!real && process.env.CHAT_MOCK !== "1") return fail(503, "not_configured");
+  const mock = process.env.CHAT_MOCK === "1";
+  const chain = mock ? null : freeModelChain();
+  if (!mock && !chain) return fail(503, "not_configured");
   if (!(await allowDaily())) return fail(429, "daily_quota");
 
   // recuperación: la pregunta actual + la anterior del usuario (para preguntas de seguimiento)
@@ -142,23 +145,76 @@ export async function POST(req: Request) {
   const chunks = search(`${question} ${question} ${previous}`, 6);
 
   const mode: ToolMode = process.env.CHAT_TOOL_MODE === "text" ? "text" : "tools";
-  const result = streamText({
-    model: real ?? (await mockModel(chunks.map((c) => c.title), question)),
-    system: systemPrompt(chunks, mode),
-    // sin `execute`: la tool call llega al navegador y el stream termina ahí (no hay segunda vuelta = sin cuota extra)
-    ...(mode === "tools" ? { tools: TOOLS } : {}),
-    messages: await convertToModelMessages(messages),
-    temperature: 0.2,
-    maxOutputTokens: 500,
-    abortSignal: req.signal,
-  });
-  return createUIMessageStreamResponse({
-    stream: toUIMessageStream({
-      stream: result.stream,
+  const wantsTools = mode === "tools" && NAV_INTENT.test(question);
+  const modelMessages = await convertToModelMessages(messages);
+  const attempts = mock ? [{ id: "mock", model: await mockModel(chunks.map((c) => c.title), question) }] : chain!;
+
+  const run = (model: LanguageModel) =>
+    toUIMessageStream({
+      stream: streamText({
+        model,
+        system: systemPrompt(chunks, wantsTools || mode === "text" ? mode : "none"),
+        // con modelo real: execute trivial + 2 pasos (acción y luego el texto). Simulado: 1 paso.
+        ...(wantsTools ? { tools: pageTools(!mock), stopWhen: isStepCount(mock ? 1 : 2) } : {}),
+        messages: modelMessages as ModelMessage[],
+        temperature: 0.2,
+        maxOutputTokens: 600,
+        maxRetries: 0, // los reintentos son con OTRO modelo gratuito (abajo), no con el mismo
+        abortSignal: req.signal,
+      }).stream,
+      sendReasoning: false, // el razonamiento interno del modelo no se muestra
       onError: (error) => {
-        console.error("[chat]", error instanceof Error ? error.message : error);
+        console.error("[chat]", error instanceof Error ? error.message.slice(0, 300) : error);
         return "upstream_error";
       },
-    }),
-  });
+    });
+
+  return createUIMessageStreamResponse({ stream: await firstWorkingStream(attempts, run, req.signal) });
+}
+
+/**
+ * Reintentos con distintos modelos gratuitos: lee cada stream hasta su primer contenido útil.
+ * Si antes de eso llega un error (429 del modelo, proveedor caído…), lo descarta y prueba el
+ * siguiente. Una vez que empezó a responder, el stream se entrega tal cual al visitante.
+ */
+async function firstWorkingStream(
+  attempts: { id: string; model: LanguageModel }[],
+  run: (m: LanguageModel) => ReadableStream<UIMessageChunk>,
+  signal: AbortSignal,
+): Promise<ReadableStream<UIMessageChunk>> {
+  for (const [i, { id, model }] of attempts.entries()) {
+    const reader = run(model).getReader();
+    const buffered: UIMessageChunk[] = [];
+    let failed = false;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffered.push(value);
+      if (value.type === "error") {
+        failed = true;
+        break;
+      }
+      if (value.type === "text-delta" || value.type === "tool-input-available") break;
+    }
+    const last = i === attempts.length - 1;
+    if (failed && !last && !signal.aborted) {
+      console.warn(`[chat] ${id} falló; pruebo el siguiente modelo gratuito`);
+      void reader.cancel().catch(() => {});
+      await new Promise((r) => setTimeout(r, 600 * (i + 1)));
+      continue;
+    }
+    return new ReadableStream<UIMessageChunk>({
+      start(controller) {
+        for (const c of buffered) controller.enqueue(c);
+        if (failed) controller.close();
+      },
+      async pull(controller) {
+        const { done, value } = await reader.read();
+        if (done) controller.close();
+        else controller.enqueue(value);
+      },
+      cancel: () => reader.cancel(),
+    });
+  }
+  throw new Error("sin modelos");
 }
