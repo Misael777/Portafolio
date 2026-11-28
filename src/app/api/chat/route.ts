@@ -11,7 +11,8 @@ import {
 import { z } from "zod";
 import { cachedAnswer } from "@/lib/agent/faq";
 import { search } from "@/lib/agent/knowledge";
-import { systemPrompt } from "@/lib/agent/prompt";
+import { systemPrompt, type ToolMode } from "@/lib/agent/prompt";
+import { TOOLS } from "@/lib/agent/tools";
 import { allowDaily, allowIp, clientIp } from "@/lib/agent/ratelimit";
 
 /**
@@ -54,10 +55,12 @@ function model(): LanguageModel | null {
 }
 
 /** Modelo simulado para pruebas (CHAT_MOCK=1): responde con los títulos recuperados, sin gastar cuota. */
-async function mockModel(titles: string[]): Promise<LanguageModel> {
+async function mockModel(titles: string[], question: string): Promise<LanguageModel> {
   const { MockLanguageModelV4 } = await import("ai/test");
   const { simulateReadableStream } = await import("ai");
-  const text = `[mock] Context: ${titles.join(" | ") || "none"}.`;
+  let text = `[mock] Context: ${titles.join(" | ") || "none"}.`;
+  // "invalid" -> bloque <tool> con un ID inexistente: el navegador debe ignorarlo sin romperse
+  if (/\binvalid\b/i.test(question)) text += ' <tool>{"name":"highlight_project","args":{"project_id":"does-not-exist"}}</tool>';
   return new MockLanguageModelV4({
     doStream: async () => ({
       stream: simulateReadableStream({
@@ -66,6 +69,10 @@ async function mockModel(titles: string[]): Promise<LanguageModel> {
           { type: "text-start", id: "t" },
           ...text.split(/(?<= )/).map((delta) => ({ type: "text-delta" as const, id: "t", delta })),
           { type: "text-end", id: "t" },
+          // "muéstrame / show / 3D" -> una tool call, para probar el ejecutor del navegador en CI
+          ...(/\b(show|muestra|mu[eé]strame|3d)\b/i.test(question)
+            ? [{ type: "tool-call" as const, toolCallId: "mock-1", toolName: "open_modal", input: JSON.stringify({ project_id: "prosthesis", media_id: "prosthesis-3d" }) }]
+            : []),
           {
             type: "finish",
             finishReason: { unified: "stop", raw: undefined },
@@ -134,9 +141,12 @@ export async function POST(req: Request) {
   const previous = messages.filter((m) => m.role === "user").at(-2)?.parts.map((p) => p.text).join(" ") ?? "";
   const chunks = search(`${question} ${question} ${previous}`, 6);
 
+  const mode: ToolMode = process.env.CHAT_TOOL_MODE === "text" ? "text" : "tools";
   const result = streamText({
-    model: real ?? (await mockModel(chunks.map((c) => c.title))),
-    system: systemPrompt(chunks),
+    model: real ?? (await mockModel(chunks.map((c) => c.title), question)),
+    system: systemPrompt(chunks, mode),
+    // sin `execute`: la tool call llega al navegador y el stream termina ahí (no hay segunda vuelta = sin cuota extra)
+    ...(mode === "tools" ? { tools: TOOLS } : {}),
     messages: await convertToModelMessages(messages),
     temperature: 0.2,
     maxOutputTokens: 500,
