@@ -51,6 +51,21 @@ const COPY = {
   confidential: { en: "Confidential", es: "Confidencial" },
   source: { en: "Source", es: "Fuente" },
   noMedia: { en: "Visuals coming soon", es: "Material visual en camino" },
+  explore3d: { en: "Explore in 3D", es: "Explorar en 3D" },
+  model3d: { en: "3D model", es: "Modelo 3D" },
+  viewerHint: {
+    en: "Drag to rotate, scroll or pinch to zoom. Keyboard: arrows rotate, + and − zoom, 0 resets.",
+    es: "Arrastra para rotar; rueda o pellizco para el zoom. Teclado: flechas rotan, + y − hacen zoom, 0 reinicia.",
+  },
+  exploded: { en: "Exploded view", es: "Vista explosionada" },
+  showTorso: { en: "Torso", es: "Torso" },
+  resetView: { en: "Reset view", es: "Reiniciar vista" },
+  parts: { en: "Parts", es: "Piezas" },
+  loading3d: { en: "Loading 3D model…", es: "Cargando modelo 3D…" },
+  error3d: {
+    en: "The 3D viewer is not available on this device. Showing a render instead.",
+    es: "El visor 3D no está disponible en este dispositivo. Se muestra un render.",
+  },
 } as const;
 
 type Leaf = { en: string; es: string };

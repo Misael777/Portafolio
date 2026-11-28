@@ -29,6 +29,7 @@ function OpenButton({ project, label, className }: { project: Project; label: st
 
 function FeaturedCard({ project, index }: { project: Project; index: number }) {
   const media = mediaFor(project);
+  const model = media.find((m) => m.type === "model");
   return (
     <article id={`project-${project.id}`} data-project={project.id} aria-labelledby={`project-${project.id}-title`} className="card spotlight reveal project-card !p-0">
       <div className="project-cover">
@@ -72,6 +73,12 @@ function FeaturedCard({ project, index }: { project: Project; index: number }) {
 
         <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
           <OpenButton project={project} label={t(COPY.openCase)} className="btn btn-primary !px-5 !py-2.5 text-sm" />
+          {model && (
+            <button type="button" data-open-project={project.id} data-media={model.id} aria-haspopup="dialog" className="btn btn-ghost !px-5 !py-2.5 text-sm">
+              {t(COPY.explore3d)}
+              <span className="sr-only">: {project.title[locale]}</span>
+            </button>
+          )}
           {project.repo && (
             <a href={project.repo} target="_blank" rel="noopener noreferrer" className="link-arrow text-sm">
               GitHub ↗<span className="sr-only"> (opens in a new tab)</span>
@@ -143,6 +150,16 @@ export function Projects() {
           previous: t(COPY.previous),
           next: t(COPY.next),
           video: t(COPY.video),
+          model: t(COPY.model3d),
+          viewer: {
+            hint: t(COPY.viewerHint),
+            exploded: t(COPY.exploded),
+            torso: t(COPY.showTorso),
+            reset: t(COPY.resetView),
+            parts: t(COPY.parts),
+            loading: t(COPY.loading3d),
+            error: t(COPY.error3d),
+          },
           nda: t(COPY.nda),
           confidential: t(COPY.confidential),
         }}

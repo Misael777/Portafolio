@@ -1,0 +1,51 @@
+{
+  "prosthesis": [
+    {
+      "id": "prosthesis-3d",
+      "type": "model",
+      "src": "/models/prosthesis.glb",
+      "width": 1600,
+      "height": 1000,
+      "srcSet": [
+        { "src": "/models/prosthesis-poster-1600.webp", "width": 1600 },
+        { "src": "/models/prosthesis-poster-800.webp", "width": 800 }
+      ],
+      "alt": {
+        "en": "Interactive 3D model of the shoulder prosthesis assembly: Stewart-type parallel mechanism with five telescopic actuators, mounted on a torso",
+        "es": "Modelo 3D interactivo del ensamble de la prótesis de hombro: mecanismo paralelo tipo Stewart con cinco actuadores telescópicos, montado sobre un torso"
+      },
+      "parts": [
+        {
+          "category": "platform",
+          "label": { "en": "Moving platform", "es": "Plataforma móvil" },
+          "detail": { "en": "Carries the arm. Its pose comes from the lengths of the five actuators (inverse kinematics).", "es": "Lleva el brazo. Su pose sale de las longitudes de los cinco actuadores (cinemática inversa)." }
+        },
+        {
+          "category": "actuator",
+          "label": { "en": "Telescopic actuators ×5", "es": "Actuadores telescópicos ×5" },
+          "detail": { "en": "Driven by brushless motors, with one PID loop per actuator.", "es": "Movidos por motores brushless, con un PID por actuador." }
+        },
+        {
+          "category": "rod",
+          "label": { "en": "Rods", "es": "Vástagos" },
+          "detail": { "en": "The extending stage of each actuator.", "es": "La etapa que se extiende en cada actuador." }
+        },
+        {
+          "category": "joint",
+          "label": { "en": "Spherical joints ×5", "es": "Encajes esféricos ×5" },
+          "detail": { "en": "Ball joints between each rod and the moving platform.", "es": "Rótulas entre cada vástago y la plataforma móvil." }
+        },
+        {
+          "category": "base",
+          "label": { "en": "Anchors and swivel bases", "es": "Anclajes y bases giratorias" },
+          "detail": { "en": "Fix each actuator to the torso while letting it pivot.", "es": "Fijan cada actuador al torso y le permiten pivotar." }
+        },
+        {
+          "category": "arm",
+          "label": { "en": "Arm", "es": "Brazo" },
+          "detail": { "en": "Upper arm and forearm mounted on the platform.", "es": "Brazo y antebrazo montados sobre la plataforma." }
+        }
+      ]
+    }
+  ]
+}
