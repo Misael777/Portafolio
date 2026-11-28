@@ -366,7 +366,10 @@ await run("reduced", { viewport: { width: 1280, height: 800 }, reducedMotion: "r
     );
   }
   const fps = Math.max(...samples);
-  check("[perf] fog cloud ≥ 50 fps (headless)", fps >= 50, `${fps.toFixed(1)} fps (muestras ${samples.map((x) => x.toFixed(0)).join("/")})`);
+  // SMOKE_MIN_FPS: 50 por defecto (con GPU local da ~120). La CI usa 40: los runners de GitHub no
+  // tienen GPU y, con el MISMO código, midieron entre 46 y 60 fps según la máquina asignada.
+  const minFps = Number(process.env.SMOKE_MIN_FPS) || 50;
+  check(`[perf] fog cloud ≥ ${minFps} fps (headless)`, fps >= minFps, `${fps.toFixed(1)} fps (muestras ${samples.map((x) => x.toFixed(0)).join("/")})`);
   await ctx.close();
 }
 
