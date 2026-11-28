@@ -19,6 +19,8 @@ npm install
 cp .env.example .env.local   # completar si se usa el agente
 npm run dev                  # http://localhost:3000
 npm run lint && npm run typecheck && npm run build
+npm run media                # capturas y videos: public/media/raw/<id>/ -> WebP/MP4 (ver public/media/README.md)
+npm run cad                  # prótesis: STEP -> GLB con FreeCAD + Blender + gltf-transform (local, no en CI)
 ```
 
 ## Estructura
