@@ -72,15 +72,21 @@ export default function ChatWindow({ open, onClose, onTour, suggestions, labels,
       }),
     [],
   );
-  const { messages, sendMessage, status, stop, error, regenerate, clearError, addToolOutput } = useChat({
-    transport,
-    // tools sin execute en el servidor: se ejecutan aquí. No se reenvía el resultado al modelo (ahorra cuota).
-    onToolCall: ({ toolCall }) => {
-      const { toolName, toolCallId, input } = toolCall as { toolName: string; toolCallId: string; input: unknown };
-      const output = act({ name: toolName, args: (input ?? {}) as Record<string, unknown> });
-      void addToolOutput({ tool: toolName as never, toolCallId, output: output as never });
-    },
-  });
+  const { messages, sendMessage, status, stop, error, regenerate, clearError } = useChat({ transport });
+
+  // acciones del agente: cada tool call que llega en la respuesta se ejecuta una sola vez
+  const ranCalls = useRef(new Set<string>());
+  useEffect(() => {
+    const m = messages.at(-1);
+    if (!m || m.role !== "assistant") return;
+    for (const p of m.parts) {
+      if (!p.type.startsWith("tool-") || !("toolCallId" in p) || !("input" in p) || !p.input) continue;
+      if (p.state === "input-streaming" || ranCalls.current.has(p.toolCallId)) continue;
+      ranCalls.current.add(p.toolCallId);
+      act({ name: p.type.slice(5), args: p.input as Record<string, unknown> });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- act depende de props estables
+  }, [messages]);
   // modo texto: bloques <tool> en la respuesta terminada (una sola vez por mensaje)
   const ranTags = useRef(new Set<string>());
   useEffect(() => {

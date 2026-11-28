@@ -4,8 +4,10 @@ import { mediaFor } from "@/lib/media";
 import { profile, type Locale } from "@/lib/profile";
 
 /**
- * Tools con las que el agente guía la página. No tienen `execute`: la llamada viaja al navegador,
- * que la valida contra la lista blanca y la ejecuta (components/agent/toolbus.ts).
+ * Tools con las que el agente guía la página. La acción la ejecuta SIEMPRE el navegador, que valida
+ * los IDs contra la lista blanca (components/agent/toolbus.ts). En el servidor, `pageTools(true)`
+ * agrega un `execute` trivial ("mostrado") para que el modelo pueda escribir su respuesta en un
+ * segundo paso: muchos modelos llaman a la tool y terminan sin texto si no reciben resultado.
  * Los enums salen de profile.json / media, así que el modelo no puede inventar IDs.
  */
 const sections = ["hero", ...profile.sections.map((s) => s.id)] as [string, ...string[]];
@@ -15,7 +17,7 @@ const media = profile.projects.flatMap((p) => mediaFor(p).map((m) => ({ ...m, pr
 const mediaIds = [...new Set(media.map((m) => m.id))];
 const videoIds = media.filter((m) => m.type === "video").map((m) => m.id);
 
-export const TOOLS = {
+const DEFS = {
   navigate_to: tool({
     description: "Scroll the page to a section.",
     inputSchema: z.object({ section_id: z.enum(sections) }),
@@ -44,6 +46,14 @@ export const TOOLS = {
       }
     : {}),
 };
+
+type Defs = typeof DEFS;
+export function pageTools(withExecute: boolean): Defs {
+  if (!withExecute) return DEFS;
+  return Object.fromEntries(
+    Object.entries(DEFS).map(([name, def]) => [name, { ...def, execute: async () => ({ shown: true, note: "Done in the visitor's browser. Now answer in text." }) }]),
+  ) as unknown as Defs;
+}
 
 /** Lista de IDs válidos para el prompt. */
 export const TOOL_GUIDE = [
