@@ -3,6 +3,8 @@
 import { useChat } from "@ai-sdk/react";
 import { APICallError, DefaultChatTransport, type UIMessage } from "ai";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import type { ToolTargets } from "@/lib/agent/tools";
+import { parseToolTags, runTool, stripToolTags, type ToolCall } from "./toolbus";
 
 export type ChatLabels = Record<
   | "open"
@@ -25,7 +27,10 @@ export type ChatLabels = Record<
   | "errLong"
   | "errBusy"
   | "errGeneric"
-  | "email",
+  | "email"
+  | "showing"
+  | "tour"
+  | "again",
   string
 > & { mailto: string };
 
@@ -49,7 +54,15 @@ function classify(error: Error | undefined): ErrKind | null {
   return error.message === "upstream_error" ? "busy" : "generic";
 }
 
-export default function ChatWindow({ open, onClose, suggestions, labels }: { open: boolean; onClose: () => void; suggestions: string[]; labels: ChatLabels }) {
+type Props = { open: boolean; onClose: () => void; onTour: () => void; suggestions: string[]; labels: ChatLabels; targets: ToolTargets };
+
+export default function ChatWindow({ open, onClose, onTour, suggestions, labels, targets }: Props) {
+  // en móvil el panel tapa la página: tras una acción se cierra para que se vea (el chat queda guardado)
+  const act = (call: ToolCall) => {
+    const r = runTool(call, targets, { showing: labels.showing });
+    if (r.ok && window.matchMedia("(max-width: 639px)").matches) onClose();
+    return r;
+  };
   const transport = useMemo(
     () =>
       new DefaultChatTransport({
@@ -59,7 +72,26 @@ export default function ChatWindow({ open, onClose, suggestions, labels }: { ope
       }),
     [],
   );
-  const { messages, sendMessage, status, stop, error, regenerate, clearError } = useChat({ transport });
+  const { messages, sendMessage, status, stop, error, regenerate, clearError, addToolOutput } = useChat({
+    transport,
+    // tools sin execute en el servidor: se ejecutan aquí. No se reenvía el resultado al modelo (ahorra cuota).
+    onToolCall: ({ toolCall }) => {
+      const { toolName, toolCallId, input } = toolCall as { toolName: string; toolCallId: string; input: unknown };
+      const output = act({ name: toolName, args: (input ?? {}) as Record<string, unknown> });
+      void addToolOutput({ tool: toolName as never, toolCallId, output: output as never });
+    },
+  });
+  // modo texto: bloques <tool> en la respuesta terminada (una sola vez por mensaje)
+  const ranTags = useRef(new Set<string>());
+  useEffect(() => {
+    if (status !== "ready") return;
+    const m = messages.at(-1);
+    if (!m || m.role !== "assistant" || ranTags.current.has(m.id)) return;
+    ranTags.current.add(m.id);
+    const text = m.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
+    for (const call of parseToolTags(text)) act(call);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- act depende de props estables
+  }, [status, messages]);
   const [input, setInput] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
@@ -126,6 +158,11 @@ export default function ChatWindow({ open, onClose, suggestions, labels }: { ope
           <p>{labels.greeting}</p>
         </div>
         {messages.length === 0 && (
+          <button type="button" className="chat-tour" onClick={onTour}>
+            <span aria-hidden="true">▶</span> {labels.tour}
+          </button>
+        )}
+        {messages.length === 0 && (
           <ul className="chat-suggestions" aria-label="Suggestions">
             {suggestions.map((s) => (
               <li key={s}>
@@ -137,7 +174,7 @@ export default function ChatWindow({ open, onClose, suggestions, labels }: { ope
           </ul>
         )}
         {messages.map((m) => (
-          <Message key={m.id} message={m} labels={labels} />
+          <Message key={m.id} message={m} labels={labels} targets={targets} act={act} />
         ))}
         {status === "submitted" && (
           <div className="chat-msg chat-msg-ai" aria-label={labels.thinking}>
@@ -215,16 +252,53 @@ export default function ChatWindow({ open, onClose, suggestions, labels }: { ope
   );
 }
 
-function Message({ message, labels }: { message: UIMessage; labels: ChatLabels }) {
-  const text = message.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
-  if (!text) return null;
+function Message({ message, labels, targets, act }: { message: UIMessage; labels: ChatLabels; targets: ToolTargets; act: (c: ToolCall) => unknown }) {
+  const raw = message.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
   const mine = message.role === "user";
+  const text = mine ? raw : stripToolTags(raw);
+  // acciones de la respuesta (tool calls nativas o bloques <tool>): chips para repetirlas
+  const calls: ToolCall[] = mine
+    ? []
+    : [
+        ...message.parts.flatMap((p) =>
+          p.type.startsWith("tool-") && "input" in p && p.input ? [{ name: p.type.slice(5), args: p.input as Record<string, unknown> }] : [],
+        ),
+        ...parseToolTags(raw),
+      ];
+  const actions = calls.map((c) => ({ call: c, label: describe(c, targets) })).filter((a) => a.label);
+  if (!text && !actions.length) return null;
   return (
     <div className={mine ? "chat-msg chat-msg-me" : "chat-msg chat-msg-ai"}>
       <span className="sr-only">{mine ? labels.you : labels.assistant}: </span>
-      {mine ? <p>{text}</p> : <Markdown text={text} />}
+      {mine ? <p>{text}</p> : text && <Markdown text={text} />}
+      {actions.length > 0 && (
+        <ul className="chat-actions">
+          {actions.map((a, i) => (
+            <li key={i}>
+              <button type="button" className="chip model-chip" onClick={() => act(a.call)} aria-label={`${labels.again}: ${a.label}`}>
+                ↳ {a.label}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
+}
+
+/** Rótulo legible de una acción, o null si los IDs no son válidos (no se muestra). */
+function describe({ name, args }: ToolCall, t: ToolTargets): string | null {
+  const v = (k: string) => (typeof args[k] === "string" ? (args[k] as string) : "");
+  if (name === "navigate_to") return t.sections[v("section_id")] ?? null;
+  if (name === "highlight_project") return t.projects[v("project_id")] ?? null;
+  if (name === "show_skill") return t.skills[v("category")] ?? null;
+  if (name === "open_modal") {
+    const p = t.projects[v("project_id")];
+    const m = t.media[v("media_id")];
+    return p ? (m?.type === "model" ? `${p} · 3D` : p) : null;
+  }
+  if (name === "play_video") return t.media[v("video_id")]?.label.split(":")[0] ?? null;
+  return null;
 }
 
 /** Markdown mínimo y seguro (sin HTML): párrafos, viñetas, **negrita**, [enlaces](url), URLs y correos. */

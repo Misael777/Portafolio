@@ -1316,6 +1316,84 @@ html.custom-cursor * {
   color: var(--muted);
 }
 
+/* barra de acciones del asistente y tour guiado (GuideBar.tsx) */
+.guide-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 105;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: max-content;
+  max-width: min(560px, calc(100vw - 7rem));
+  padding: 0.55rem 0.6rem 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(7, 10, 18, 0.95);
+  box-shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.9);
+}
+.guide-bar.is-tour {
+  align-items: flex-end;
+  gap: 1rem;
+  width: min(640px, calc(100vw - 2rem));
+  max-width: none;
+  padding: 1rem 1.1rem;
+  border-radius: 18px;
+}
+@media (max-width: 639px) {
+  .guide-bar {
+    left: 0.75rem;
+    right: 4.5rem;
+    transform: none;
+    width: auto;
+    max-width: none;
+  }
+  .guide-bar.is-tour {
+    right: 0.5rem;
+    left: 0.5rem;
+    bottom: 4.75rem;
+    width: auto;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+.guide-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+}
+.chat-tour {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #05070d;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  cursor: pointer;
+}
+.chat-msg .chat-actions {
+  padding: 0;
+  list-style: none;
+}
+.chat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+.is-highlighted {
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .chat-dots i {
     animation: none;

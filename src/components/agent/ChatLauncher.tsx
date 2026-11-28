@@ -1,14 +1,19 @@
 "use client";
 
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import type { ToolTargets } from "@/lib/agent/tools";
 import type { ChatLabels } from "./ChatWindow";
+import { GuideBar, type GuideLabels, type TourStop } from "./GuideBar";
 
 // El SDK del chat se descarga recién al abrirlo (o al pasar el mouse por el botón).
 const loadWindow = () => import("./ChatWindow");
 const ChatWindow = lazy(loadWindow);
 
-export function ChatLauncher({ suggestions, labels }: { suggestions: string[]; labels: ChatLabels }) {
+type Props = { suggestions: string[]; labels: ChatLabels; targets: ToolTargets; tour: TourStop[]; guideLabels: GuideLabels };
+
+export function ChatLauncher({ suggestions, labels, targets, tour, guideLabels }: Props) {
   const [open, setOpen] = useState(false);
+  const [touring, setTouring] = useState(false);
   const [mounted, setMounted] = useState(false); // tras abrir una vez queda montado: la conversación se conserva
   const orb = useRef<HTMLButtonElement>(null);
 
@@ -21,14 +26,28 @@ export function ChatLauncher({ suggestions, labels }: { suggestions: string[]; l
     orb.current?.focus();
   }, []);
 
-  // otras partes de la página (y el agente en el Sprint 6) pueden abrir el chat
+  const startTour = useCallback(() => {
+    setOpen(false);
+    setTouring(true);
+  }, []);
+  const endTour = useCallback(() => {
+    setTouring(false);
+    orb.current?.focus({ preventScroll: true });
+  }, []);
+
+  // otras partes de la página pueden abrir el chat o iniciar el tour
   useEffect(() => {
     window.addEventListener("portfolio:open-chat", show);
-    return () => window.removeEventListener("portfolio:open-chat", show);
-  }, [show]);
+    window.addEventListener("portfolio:start-tour", startTour);
+    return () => {
+      window.removeEventListener("portfolio:open-chat", show);
+      window.removeEventListener("portfolio:start-tour", startTour);
+    };
+  }, [show, startTour]);
 
   return (
     <>
+      <GuideBar targets={targets} tour={tour} touring={touring} onEndTour={endTour} labels={guideLabels} />
       <button
         ref={orb}
         type="button"
@@ -55,7 +74,7 @@ export function ChatLauncher({ suggestions, labels }: { suggestions: string[]; l
             </div>
           }
         >
-          <ChatWindow open={open} onClose={hide} suggestions={suggestions} labels={labels} />
+          <ChatWindow open={open} onClose={hide} onTour={startTour} suggestions={suggestions} labels={labels} targets={targets} />
         </Suspense>
       )}
     </>
