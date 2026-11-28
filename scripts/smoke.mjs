@@ -10,7 +10,8 @@ const URL = process.argv[2] ?? "http://localhost:3000";
 const OUT = process.argv[3] ?? "smoke-out";
 mkdirSync(OUT, { recursive: true });
 
-const browser = await chromium.launch({ channel: "chrome", headless: true });
+// Permite WebGL por software (SwiftShader) cuando no hay GPU, como en CI; con GPU no cambia nada.
+const browser = await chromium.launch({ channel: "chrome", headless: true, args: ["--enable-unsafe-swiftshader"] });
 const results = [];
 const check = (name, ok, extra = "") => results.push(`${ok ? "PASS" : "FAIL"}  ${name}${extra ? "  — " + extra : ""}`);
 
@@ -27,11 +28,12 @@ async function run(label, ctxOpts, fn) {
 }
 
 const manifest = JSON.parse(readFileSync(`${import.meta.dirname}/../src/content/media.json`, "utf8"));
+const models = JSON.parse(readFileSync(`${import.meta.dirname}/../src/content/models.json`, "utf8"));
 const mediaRequests = [];
 
 // 1) Escritorio, movimiento normal
 await run("desktop", { viewport: { width: 1440, height: 900 } }, async (page) => {
-  page.on("request", (r) => r.url().includes("/media/") && mediaRequests.push(r.url()));
+  page.on("request", (r) => (r.url().includes("/media/") || r.url().includes("/models/")) && mediaRequests.push(r.url()));
   const cover = page.locator("[data-cover]");
   check("[desktop] cover visible", await cover.isVisible());
   check("[desktop] foco inicial en ENTER", await page.evaluate(() => document.activeElement?.textContent?.includes("Enter portfolio")));
@@ -100,7 +102,9 @@ await run("desktop", { viewport: { width: 1440, height: 900 } }, async (page) =>
   // --- Sprint 3: proyectos ---
   check("[projects] 11 proyectos (6 destacados)", (await page.locator("[data-project]").count()) === 11 && (await page.locator("#projects .project-card").count()) === 6);
   check("[projects] ningún .mp4 descargado antes de abrir un modal", !mediaRequests.some((u) => u.endsWith(".mp4")), mediaRequests.filter((u) => u.endsWith(".mp4")).join(","));
-  const opener = page.locator('#project-prosthesis [data-open-project="prosthesis"]');
+  check("[3d] ningún .glb descargado antes de abrir el visor", !mediaRequests.some((u) => u.endsWith(".glb")));
+  check("[3d] la tarjeta de la prótesis usa el póster del modelo", (await page.locator("#project-prosthesis .project-cover img").getAttribute("src"))?.includes("/models/prosthesis-poster"));
+  const opener = page.locator('#project-prosthesis [data-open-project="prosthesis"]:not([data-media])');
   await opener.scrollIntoViewIfNeeded();
   await opener.click();
   const dialog = page.locator("dialog.project-dialog");
@@ -108,13 +112,14 @@ await run("desktop", { viewport: { width: 1440, height: 900 } }, async (page) =>
   check("[projects] modal abre con el título del proyecto", (await dialog.locator("#project-dialog-title").textContent())?.includes("Shoulder"));
   check("[projects] foco dentro del modal", await page.evaluate(() => !!document.activeElement?.closest("dialog[open]")));
   const thumbs = await dialog.locator(".gallery-thumb").count();
-  const prosthesisMedia = manifest.prosthesis?.length ?? 0;
+  const prosthesisMedia = (manifest.prosthesis?.length ?? 0) + (models.prosthesis?.length ?? 0);
   check("[projects] galería con toda la media del proyecto", thumbs === (prosthesisMedia > 1 ? prosthesisMedia : 0), `${thumbs} thumbs / ${prosthesisMedia} en media.json`);
   if (prosthesisMedia > 1) {
     await dialog.locator(".gallery-stage").focus().catch(() => {});
+    await dialog.locator(".gallery-thumb").first().click();
     await dialog.locator(".gallery-nav").last().click();
     check("[projects] botón siguiente cambia el ítem", (await dialog.locator('.gallery-thumb[aria-pressed="true"]').count()) === 1 && (await dialog.locator(".gallery-thumb").nth(1).getAttribute("aria-pressed")) === "true");
-    const vIdx = manifest.prosthesis.findIndex((m) => m.type === "video");
+    const vIdx = [...(models.prosthesis ?? []), ...(manifest.prosthesis ?? [])].findIndex((m) => m.type === "video");
     if (vIdx >= 0) {
       await dialog.locator(".gallery-thumb").nth(vIdx).click();
       check("[projects] video con preload=metadata y póster", (await dialog.locator("video").getAttribute("preload")) === "metadata" && !!(await dialog.locator("video").getAttribute("poster")));
@@ -136,6 +141,40 @@ await run("desktop", { viewport: { width: 1440, height: 900 } }, async (page) =>
   check("[projects] NOVA (NDA) sin galería y con aviso", (await dialog.locator(".gallery-stage").count()) === 0 && (await dialog.getByText("Under NDA").count()) > 0);
   await page.keyboard.press("Escape");
   check("[projects] ninguna petición a /media/nova/", !mediaRequests.some((u) => u.includes("/media/nova/")));
+
+  // --- Sprint 4: visor 3D ---
+  const explore = page.locator('[data-media="prosthesis-3d"]');
+  await explore.scrollIntoViewIfNeeded();
+  await explore.click();
+  await dialog.waitFor({ state: "visible" });
+  const host = dialog.locator(".model-host");
+  const ready = await host
+    .and(page.locator('[data-status="ready"]'))
+    .waitFor({ timeout: 20000 })
+    .then(() => true)
+    .catch(() => false);
+  check("[3d] «Explore in 3D» abre el visor y carga el GLB", ready, `estado: ${await host.getAttribute("data-status")}`);
+  check("[3d] el GLB se pide recién al abrir", mediaRequests.some((u) => u.endsWith("/models/prosthesis.glb")));
+  await page.locator(".model-range").fill("100");
+  await page.locator(".model-chip", { hasText: "Moving platform" }).click();
+  check("[3d] botón de pieza con aria-pressed y descripción", (await page.locator(".model-chip", { hasText: "Moving platform" }).getAttribute("aria-pressed")) === "true" && ((await dialog.locator(".model-toolbar [aria-live=polite]").textContent()) ?? "").length > 10);
+  await page.waitForTimeout(900);
+  await page.screenshot({ path: `${OUT}/12-model-viewer.png` });
+  await page.addScriptTag({ path: AXE_PATH });
+  const axe3d = await page.evaluate(async () => {
+    const r = await window.axe.run(document.querySelector("dialog[open]"), { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa"] } });
+    return r.violations.map((v) => `${v.id}(${v.nodes.length})`);
+  });
+  check("[a11y] axe WCAG AA en el visor 3D", axe3d.length === 0, axe3d.join(" | "));
+  await page.keyboard.press("Escape");
+  await dialog.waitFor({ state: "hidden" });
+  check("[3d] Escape cierra y el foco vuelve a «Explore in 3D»", await page.evaluate(() => document.activeElement?.getAttribute("data-media") === "prosthesis-3d"));
+  const freed = await page
+    .locator("canvas.model-canvas")
+    .waitFor({ state: "detached", timeout: 3000 })
+    .then(() => true)
+    .catch(() => false);
+  check("[3d] al cerrar se libera el canvas WebGL", freed);
   await page.locator("#projects").scrollIntoViewIfNeeded();
   await page.screenshot({ path: `${OUT}/11-projects.png` });
 
@@ -172,6 +211,18 @@ await run("mobile", { viewport: { width: 390, height: 844 }, isMobile: true, has
   check("[mobile] menú abre (aria-expanded)", (await page.getAttribute('button[aria-controls="nav-links"]', "aria-expanded")) === "true");
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   check("[mobile] sin scroll horizontal", !overflow);
+  await page.tap('button[aria-controls="nav-links"]');
+  const explore = page.locator('[data-media="prosthesis-3d"]');
+  await explore.scrollIntoViewIfNeeded();
+  await explore.tap();
+  await page.locator('.model-host[data-status="ready"]').waitFor({ timeout: 25000 });
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: `${OUT}/13-model-viewer-mobile.png` });
+  const fits = await page.evaluate(() => {
+    const r = document.querySelector(".model-host").getBoundingClientRect();
+    return r.left >= 0 && r.right <= innerWidth + 1;
+  });
+  check("[mobile] visor 3D cabe en la pantalla", fits);
 });
 
 // 3) prefers-reduced-motion
@@ -183,6 +234,35 @@ await run("reduced", { viewport: { width: 1280, height: 800 }, reducedMotion: "r
   await page.locator("[data-cover]").waitFor({ state: "detached", timeout: 2000 });
   const stats = await page.locator(".stat-num").allTextContents();
   check("[reduced] stats en valor final sin animar", stats.join(",") === "3+,~40%,28,70%", stats.join(","));
+
+  // visor 3D sin autorrotación; el usuario sigue pudiendo rotar con mouse y teclado
+  await page.locator('[data-media="prosthesis-3d"]').click();
+  const host = page.locator('.model-host[data-status="ready"]');
+  await host.waitFor({ timeout: 20000 });
+  await page.waitForTimeout(400);
+  const shot = async () => page.screenshot({ clip: await host.boundingBox() });
+  const a = await shot();
+  await page.waitForTimeout(700);
+  const b = await shot();
+  check("[reduced] visor 3D sin autorrotación", a.equals(b));
+  const box = await host.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 + 160, box.y + box.height / 2 + 30, { steps: 8 });
+  await page.mouse.up();
+  await page.waitForTimeout(200);
+  const c = await shot();
+  check("[reduced] arrastrar rota el modelo", !c.equals(b));
+  await host.focus();
+  await page.keyboard.press("ArrowRight");
+  await page.waitForTimeout(200);
+  const d = await shot();
+  check("[reduced] flechas del teclado rotan el modelo", !d.equals(c));
+  await page.keyboard.press("0");
+  await page.locator(".model-range").fill("100");
+  await page.waitForTimeout(200);
+  check("[reduced] vista explosionada cambia el render", !(await shot()).equals(d));
+  await page.keyboard.press("Escape");
 });
 
 // 4) FPS aproximados del fog cloud (escritorio)

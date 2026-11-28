@@ -997,6 +997,108 @@ html.custom-cursor * {
   background: rgba(244, 114, 182, 0.08);
 }
 
+/* visor 3D (ModelViewer.tsx) */
+.badge-3d {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #05070d;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+.gallery-stage.is-model {
+  aspect-ratio: auto;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+.gallery-stage.is-model .gallery-nav {
+  top: 35%;
+}
+.model-host {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: radial-gradient(ellipse at 65% 35%, rgba(56, 189, 248, 0.12), transparent 60%), #04060b;
+  cursor: grab;
+  touch-action: none;
+}
+.model-host:active {
+  cursor: grabbing;
+}
+@media (min-width: 768px) {
+  .model-host {
+    aspect-ratio: 16 / 10;
+  }
+}
+.model-host:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.model-poster,
+.model-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.5s ease;
+}
+.model-poster {
+  object-fit: cover;
+}
+.model-canvas {
+  opacity: 0;
+}
+.model-host[data-status="ready"] .model-canvas {
+  opacity: 1;
+}
+.model-host[data-status="ready"] .model-poster {
+  opacity: 0;
+}
+.model-status {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--fg);
+  background: rgba(5, 7, 13, 0.78);
+  border: 1px solid var(--border);
+}
+.model-toolbar {
+  display: grid;
+  gap: 1rem;
+  margin-top: 0.9rem;
+}
+.model-range {
+  width: 9rem;
+  accent-color: var(--accent);
+}
+.model-chip {
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.model-chip:hover:not(:disabled) {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+.model-chip[aria-pressed="true"] {
+  border-color: rgba(56, 189, 248, 0.6);
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--fg);
+}
+.model-chip:disabled,
+.model-range:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

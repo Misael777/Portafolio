@@ -5,14 +5,14 @@ import { locale, type Project } from "@/lib/profile";
 
 const ACCENTS = ["56,189,248", "129,140,248", "244,114,182", "52,211,153", "251,191,36"];
 
-/** Portada de la tarjeta: primera imagen/póster del proyecto, o una portada generada si aún no hay media. */
+/** Portada de la tarjeta: primera imagen o póster (video / modelo 3D) del proyecto, o una portada generada si aún no hay media. */
 export function ProjectCover({ project, media, index, sizes }: { project: Project; media: MediaItem[]; index: number; sizes: string }) {
   const first = media[0];
 
-  if (first?.type === "image") {
-    return (
+  if (first?.type === "image" || first?.type === "model") {
+    const img = (
       <img
-        src={first.src}
+        src={first.srcSet[0].src}
         srcSet={srcSetOf(first)}
         sizes={sizes}
         width={first.width}
@@ -22,6 +22,15 @@ export function ProjectCover({ project, media, index, sizes }: { project: Projec
         decoding="async"
         className="h-full w-full object-cover"
       />
+    );
+    if (first.type === "image") return img;
+    return (
+      <div className="relative h-full w-full bg-[radial-gradient(ellipse_at_70%_30%,rgba(56,189,248,0.16),transparent_65%)]">
+        {img}
+        <span className="badge-3d" aria-hidden="true">
+          3D
+        </span>
+      </div>
     );
   }
   if (first?.type === "video") {

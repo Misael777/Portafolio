@@ -1,12 +1,18 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- media pre-optimizada (ver ProjectCover.tsx) */
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import type { MediaItem } from "@/lib/media";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { srcSetOf, type MediaItem, type ModelItem } from "@/lib/media";
 import type { Locale, Project } from "@/lib/profile";
+import type { ModelLabels } from "./ModelViewer";
+
+// three.js + el visor van en un chunk aparte: solo se descargan al mostrar un modelo 3D.
+const ModelViewer = lazy(() => import("./ModelViewer"));
 
 export type DialogProject = { project: Project; media: MediaItem[] };
-type Labels = Record<"close" | "problem" | "solution" | "results" | "stack" | "gallery" | "previous" | "next" | "video" | "nda" | "confidential", string>;
+type Labels = Record<"close" | "problem" | "solution" | "results" | "stack" | "gallery" | "previous" | "next" | "video" | "model" | "nda" | "confidential", string> & {
+  viewer: ModelLabels;
+};
 
 /** Evento para abrir un proyecto desde fuera (lo usará el agente en el Sprint 6). */
 export const OPEN_PROJECT_EVENT = "portfolio:open-project";
@@ -36,7 +42,7 @@ export function ProjectDialog({ items, locale, labels }: { items: DialogProject[
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const btn = (e.target as Element | null)?.closest?.<HTMLElement>("[data-open-project]");
-      if (btn?.dataset.openProject) open(btn.dataset.openProject);
+      if (btn?.dataset.openProject) open(btn.dataset.openProject, btn.dataset.media);
     };
     const onEvent = (e: Event) => {
       const { id, mediaId } = (e as CustomEvent<OpenProjectDetail>).detail ?? {};
@@ -97,8 +103,8 @@ export function ProjectDialog({ items, locale, labels }: { items: DialogProject[
                 if (e.key === "ArrowLeft") go(-1);
               }}
             >
-              <div className="gallery-stage">
-                <MediaView key={media[index].id} item={media[index]} locale={locale} />
+              <div className={media[index].type === "model" ? "gallery-stage is-model" : "gallery-stage"}>
+                <MediaView key={media[index].id} item={media[index]} locale={locale} labels={labels} />
                 {media.length > 1 && (
                   <>
                     <button type="button" className="gallery-nav left-3" onClick={() => go(-1)}>
@@ -110,7 +116,8 @@ export function ProjectDialog({ items, locale, labels }: { items: DialogProject[
                   </>
                 )}
               </div>
-              <p className="mt-2 text-sm text-muted" aria-live="polite">
+              {/* el visor 3D ya lleva su descripción como etiqueta accesible */}
+              <p className={media[index].type === "model" ? "sr-only" : "mt-2 text-sm text-muted"} aria-live="polite">
                 {media[index].alt[locale]}
                 {media.length > 1 && <span className="font-mono text-xs"> · {index + 1}/{media.length}</span>}
               </p>
@@ -121,12 +128,13 @@ export function ProjectDialog({ items, locale, labels }: { items: DialogProject[
                       <button
                         type="button"
                         aria-pressed={i === index}
-                        aria-label={`${m.type === "video" ? labels.video + ": " : ""}${m.alt[locale]}`}
+                        aria-label={`${m.type === "video" ? labels.video + ": " : m.type === "model" ? labels.model + ": " : ""}${m.alt[locale]}`}
                         onClick={() => setIndex(i)}
                         className="gallery-thumb"
                       >
-                        <img src={m.type === "image" ? m.srcSet[m.srcSet.length - 1].src : m.poster} alt="" loading="lazy" className="h-full w-full object-cover" />
+                        <img src={m.type === "video" ? m.poster : m.srcSet[m.srcSet.length - 1].src} alt="" loading="lazy" className="h-full w-full object-cover" />
                         {m.type === "video" && <span className="thumb-play" aria-hidden="true">▶</span>}
+                        {m.type === "model" && <span className="thumb-play font-mono font-bold" aria-hidden="true">3D</span>}
                       </button>
                     </li>
                   ))}
@@ -183,7 +191,39 @@ export function ProjectDialog({ items, locale, labels }: { items: DialogProject[
   );
 }
 
-function MediaView({ item, locale }: { item: MediaItem; locale: Locale }) {
+function ModelPoster({ item }: { item: ModelItem }) {
+  return (
+    <img
+      src={item.srcSet[0].src}
+      srcSet={srcSetOf(item)}
+      sizes="(min-width: 1024px) 960px, 100vw"
+      width={item.width}
+      height={item.height}
+      alt=""
+      decoding="async"
+      className="model-poster"
+    />
+  );
+}
+
+function MediaView({ item, locale, labels }: { item: MediaItem; locale: Locale; labels: Labels }) {
+  if (item.type === "model") {
+    const poster = <ModelPoster item={item} />;
+    return (
+      <Suspense
+        fallback={
+          <div className="model-viewer">
+            <div className="model-host" data-status="loading" role="img" aria-label={item.alt[locale]}>
+              {poster}
+              <p className="model-status">{labels.viewer.loading}</p>
+            </div>
+          </div>
+        }
+      >
+        <ModelViewer item={item} locale={locale} labels={labels.viewer} poster={poster} />
+      </Suspense>
+    );
+  }
   if (item.type === "video") {
     return (
       <video controls playsInline preload="metadata" poster={item.poster} width={item.width} height={item.height} className="h-full w-full bg-black object-contain" aria-label={item.alt[locale]}>
@@ -194,7 +234,7 @@ function MediaView({ item, locale }: { item: MediaItem; locale: Locale }) {
   return (
     <img
       src={item.src}
-      srcSet={item.srcSet.map((s) => `${s.src} ${s.width}w`).join(", ")}
+      srcSet={srcSetOf(item)}
       sizes="(min-width: 1024px) 960px, 100vw"
       width={item.width}
       height={item.height}
