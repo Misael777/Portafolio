@@ -1,7 +1,7 @@
 // Smoke test en navegador real (Chrome instalado, sin descargar navegadores).
 // Uso: npm run build && npm start (en otra terminal)  →  node scripts/smoke.mjs [url] [outDir]
 import { chromium } from "playwright-core";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 
 const AXE_PATH = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
@@ -26,8 +26,12 @@ async function run(label, ctxOpts, fn) {
   await ctx.close();
 }
 
+const manifest = JSON.parse(readFileSync(`${import.meta.dirname}/../src/content/media.json`, "utf8"));
+const mediaRequests = [];
+
 // 1) Escritorio, movimiento normal
 await run("desktop", { viewport: { width: 1440, height: 900 } }, async (page) => {
+  page.on("request", (r) => r.url().includes("/media/") && mediaRequests.push(r.url()));
   const cover = page.locator("[data-cover]");
   check("[desktop] cover visible", await cover.isVisible());
   check("[desktop] foco inicial en ENTER", await page.evaluate(() => document.activeElement?.textContent?.includes("Enter portfolio")));
@@ -92,6 +96,48 @@ await run("desktop", { viewport: { width: 1440, height: 900 } }, async (page) =>
   await page.locator("#contact").scrollIntoViewIfNeeded();
   await page.waitForTimeout(500);
   await page.screenshot({ path: `${OUT}/9-contact-desktop.png` });
+
+  // --- Sprint 3: proyectos ---
+  check("[projects] 11 proyectos (6 destacados)", (await page.locator("[data-project]").count()) === 11 && (await page.locator("#projects .project-card").count()) === 6);
+  check("[projects] ningún .mp4 descargado antes de abrir un modal", !mediaRequests.some((u) => u.endsWith(".mp4")), mediaRequests.filter((u) => u.endsWith(".mp4")).join(","));
+  const opener = page.locator('#project-prosthesis [data-open-project="prosthesis"]');
+  await opener.scrollIntoViewIfNeeded();
+  await opener.click();
+  const dialog = page.locator("dialog.project-dialog");
+  await dialog.waitFor({ state: "visible" });
+  check("[projects] modal abre con el título del proyecto", (await dialog.locator("#project-dialog-title").textContent())?.includes("Shoulder"));
+  check("[projects] foco dentro del modal", await page.evaluate(() => !!document.activeElement?.closest("dialog[open]")));
+  const thumbs = await dialog.locator(".gallery-thumb").count();
+  const prosthesisMedia = manifest.prosthesis?.length ?? 0;
+  check("[projects] galería con toda la media del proyecto", thumbs === (prosthesisMedia > 1 ? prosthesisMedia : 0), `${thumbs} thumbs / ${prosthesisMedia} en media.json`);
+  if (prosthesisMedia > 1) {
+    await dialog.locator(".gallery-stage").focus().catch(() => {});
+    await dialog.locator(".gallery-nav").last().click();
+    check("[projects] botón siguiente cambia el ítem", (await dialog.locator('.gallery-thumb[aria-pressed="true"]').count()) === 1 && (await dialog.locator(".gallery-thumb").nth(1).getAttribute("aria-pressed")) === "true");
+    const vIdx = manifest.prosthesis.findIndex((m) => m.type === "video");
+    if (vIdx >= 0) {
+      await dialog.locator(".gallery-thumb").nth(vIdx).click();
+      check("[projects] video con preload=metadata y póster", (await dialog.locator("video").getAttribute("preload")) === "metadata" && !!(await dialog.locator("video").getAttribute("poster")));
+    }
+  }
+  await page.screenshot({ path: `${OUT}/10-project-dialog.png` });
+  await page.addScriptTag({ path: AXE_PATH });
+  const axeDialog = await page.evaluate(async () => {
+    const r = await window.axe.run(document.querySelector("dialog[open]"), { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa"] } });
+    return r.violations.map((v) => `${v.id}(${v.nodes.length})`);
+  });
+  check("[a11y] axe WCAG AA en el modal", axeDialog.length === 0, axeDialog.join(" | "));
+  await page.keyboard.press("Escape");
+  await dialog.waitFor({ state: "hidden" });
+  check("[projects] Escape cierra y el foco vuelve al botón", await page.evaluate(() => document.activeElement?.getAttribute("data-open-project") === "prosthesis"));
+
+  await page.locator('[data-open-project="nova"]').click();
+  await dialog.waitFor({ state: "visible" });
+  check("[projects] NOVA (NDA) sin galería y con aviso", (await dialog.locator(".gallery-stage").count()) === 0 && (await dialog.getByText("Under NDA").count()) > 0);
+  await page.keyboard.press("Escape");
+  check("[projects] ninguna petición a /media/nova/", !mediaRequests.some((u) => u.includes("/media/nova/")));
+  await page.locator("#projects").scrollIntoViewIfNeeded();
+  await page.screenshot({ path: `${OUT}/11-projects.png` });
 
   // --- Accesibilidad: axe-core, reglas WCAG 2.x A/AA ---
   await page.addScriptTag({ path: AXE_PATH });

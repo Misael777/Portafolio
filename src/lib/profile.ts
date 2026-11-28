@@ -57,6 +57,26 @@ const Education = z.object({
   source: z.string().min(1),
 });
 
+const Project = z.object({
+  id: Id, // carpeta de media (public/media/raw/<id>) y argumento de highlight_project (Sprint 6)
+  featured: z.boolean(),
+  title: Localized,
+  org: z.string().min(1),
+  period: Localized,
+  category: Localized,
+  status: Localized,
+  problem: Localized,
+  solution: Localized,
+  results: z.array(z.object({ text: Localized, source: z.string().min(1) })),
+  stack: z.array(z.string().min(1)).min(1),
+  repo: z.url().optional(),
+  /** Bajo NDA: nunca se muestra media aunque exista en la carpeta. */
+  nda: z.boolean().optional(),
+  /** Invención sin patente / reservado: muestra la nota y no enlaza repos. */
+  confidential: z.boolean().optional(),
+  note: Localized.optional(),
+});
+
 export const ProfileSchema = z.object({
   name: z.string().min(1),
   shortName: z.object({ first: z.string().min(1), last: z.string().min(1) }),
@@ -72,6 +92,7 @@ export const ProfileSchema = z.object({
   skills: z.array(SkillGroup).min(1),
   experience: z.array(Experience).min(1),
   education: z.array(Education).min(1),
+  projects: z.array(Project).min(1),
   contact: z.object({
     email: z.email(),
     github: z.url(),
@@ -80,7 +101,11 @@ export const ProfileSchema = z.object({
   }),
 }).superRefine((p, ctx) => {
   // Los ids son destinos de las tools del agente (Sprint 6): deben ser únicos por colección.
-  for (const key of ["stats", "sections", "skills", "experience", "education"] as const) {
+  for (const p2 of p.projects) {
+    if ((p2.nda || p2.confidential) && p2.repo)
+      ctx.addIssue({ code: "custom", path: ["projects"], message: `${p2.id}: un proyecto NDA/confidencial no puede enlazar un repo` });
+  }
+  for (const key of ["stats", "sections", "skills", "experience", "education", "projects"] as const) {
     const seen = new Set<string>();
     for (const item of p[key]) {
       if (seen.has(item.id)) ctx.addIssue({ code: "custom", path: [key], message: `id duplicado: ${item.id}` });
@@ -93,6 +118,7 @@ export type Profile = z.infer<typeof ProfileSchema>;
 export type Stat = z.infer<typeof Stat>;
 export type SkillGroup = z.infer<typeof SkillGroup>;
 export type SkillIcon = (typeof SKILL_ICONS)[number];
+export type Project = z.infer<typeof Project>;
 export type Locale = keyof z.infer<typeof Localized>;
 
 export const profile: Profile = ProfileSchema.parse(raw);

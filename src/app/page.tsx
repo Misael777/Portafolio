@@ -3,7 +3,7 @@ import { Cover } from "@/components/sections/Cover";
 import { Education } from "@/components/sections/Education";
 import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
-import { SectionStub } from "@/components/sections/SectionStub";
+import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 import { Cursor } from "@/components/ui/Cursor";
 import { Effects } from "@/components/ui/Effects";
@@ -25,7 +25,7 @@ export default function Home() {
           <Hero />
           <Skills />
           <Experience />
-          <SectionStub id="projects" title="Projects" sprint={3} />
+          <Projects />
           <Education />
           <Contact />
         </main>

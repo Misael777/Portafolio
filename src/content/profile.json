@@ -419,5 +419,543 @@
       ],
       "source": "CV · Research Experience"
     }
+  ],
+  "projects": [
+    {
+      "id": "prosthesis",
+      "featured": true,
+      "title": {
+        "en": "Robotic Shoulder Prosthesis — Parallel Mechanism",
+        "es": "Prótesis robótica de hombro — mecanismo paralelo"
+      },
+      "org": "PUCP · GIRAB",
+      "period": {
+        "en": "2022 – 2024",
+        "es": "2022 – 2024"
+      },
+      "category": {
+        "en": "Robotics · Mechatronics",
+        "es": "Robótica · Mecatrónica"
+      },
+      "status": {
+        "en": "Thesis — highest grade",
+        "es": "Tesis — nota máxima"
+      },
+      "problem": {
+        "en": "Shoulder-disarticulation prostheses are dominated by serial mechanisms, and most of them are static — limiting the strength and speed available to the user.",
+        "es": "Las prótesis para desarticulación de hombro están dominadas por mecanismos seriales y la mayoría son estáticas, lo que limita la fuerza y la velocidad para el usuario."
+      },
+      "solution": {
+        "en": "A shoulder joint built on a Stewart parallel platform: telescopic actuators driven by brushless motors with a PID loop per actuator. Designed with the VDI methodology, modelled with inverse kinematics (homogeneous transforms, Jacobians) and simulated in MATLAB / Simscape Multibody.",
+        "es": "Una articulación de hombro sobre una plataforma paralela tipo Stewart: actuadores telescópicos movidos por motores brushless con un PID por actuador. Diseñada con la metodología VDI, modelada con cinemática inversa (transformaciones homogéneas, Jacobianos) y simulada en MATLAB / Simscape Multibody."
+      },
+      "results": [
+        {
+          "text": {
+            "en": "Reaches 70% of the biological shoulder range of motion",
+            "es": "Alcanza el 70 % del rango de movimiento del hombro biológico"
+          },
+          "source": "Tesis PUCP 2024, conclusiones"
+        },
+        {
+          "text": {
+            "en": "Response under 1 s with 1 mm steady-state error",
+            "es": "Respuesta menor a 1 s con 1 mm de error en estado estable"
+          },
+          "source": "Tesis PUCP 2024, resumen"
+        },
+        {
+          "text": {
+            "en": "Full CAD assembly and 16 manufacturing drawings",
+            "es": "Ensamble CAD completo y 16 planos de fabricación"
+          },
+          "source": "repo PROTESIS_SHOULDER/Planos/PDFs"
+        }
+      ],
+      "stack": [
+        "MATLAB",
+        "Simulink",
+        "Simscape Multibody",
+        "Simscape Electrical",
+        "Autodesk Inventor",
+        "Inverse kinematics",
+        "BLDC control",
+        "PID"
+      ],
+      "repo": "https://github.com/Misael777/PROTESIS_SHOULDER"
+    },
+    {
+      "id": "nova",
+      "featured": true,
+      "nda": true,
+      "title": {
+        "en": "NOVA — Enterprise AI-Agent Platform",
+        "es": "NOVA — Plataforma empresarial de agentes de IA"
+      },
+      "org": "Kyndryl — Interbank Account (via CINTE)",
+      "period": {
+        "en": "2026 – present",
+        "es": "2026 – actualidad"
+      },
+      "category": {
+        "en": "LLM · Agents · LLMOps",
+        "es": "LLM · Agentes · LLMOps"
+      },
+      "status": {
+        "en": "In progress",
+        "es": "En curso"
+      },
+      "problem": {
+        "en": "Banking operations teams need AI agents for incident analysis, batch operations and technical knowledge — without every team building its own ungoverned AI stack.",
+        "es": "Los equipos de operaciones de un banco necesitan agentes de IA para análisis de incidentes, operaciones batch y conocimiento técnico, sin que cada equipo arme su propio stack de IA sin gobierno."
+      },
+      "solution": {
+        "en": "An enterprise AI-agent ecosystem: knowledge-driven agents with end-to-end RAG (embeddings, vector DB, semantic retrieval, contextual generation), local LLM inference experiments with Phi-3 Mini + llama.cpp on RHEL/Podman, and Azure + Terraform deployment with security, governance and cost controls — integrated with Control-M, CA Service Desk Manager and Mainframe processes.",
+        "es": "Un ecosistema empresarial de agentes de IA: agentes basados en conocimiento con RAG de punta a punta (embeddings, base vectorial, recuperación semántica, generación contextual), experimentos de inferencia local con Phi-3 Mini + llama.cpp sobre RHEL/Podman, y despliegue en Azure + Terraform con controles de seguridad, gobierno y costo, integrado con Control-M, CA Service Desk Manager y procesos de Mainframe."
+      },
+      "results": [],
+      "note": {
+        "en": "Architecture, metrics and visuals are under NDA.",
+        "es": "La arquitectura, las métricas y las capturas están bajo NDA."
+      },
+      "stack": [
+        "RAG",
+        "Vector DBs",
+        "Phi-3 Mini",
+        "llama.cpp",
+        "Podman",
+        "RHEL",
+        "Azure",
+        "Terraform",
+        "Control-M"
+      ]
+    },
+    {
+      "id": "creditex-vision",
+      "featured": true,
+      "title": {
+        "en": "Industrial Vision — Textile Defect Inspection",
+        "es": "Visión industrial — inspección de defectos textiles"
+      },
+      "org": "Creditex S.A.A.",
+      "period": {
+        "en": "2023 – 2025",
+        "es": "2023 – 2025"
+      },
+      "category": {
+        "en": "Computer Vision · GPU",
+        "es": "Visión por computadora · GPU"
+      },
+      "status": {
+        "en": "Industrial deployment",
+        "es": "Despliegue industrial"
+      },
+      "problem": {
+        "en": "Visual defect inspection on textile production lines is slow and inconsistent when it depends on the human eye.",
+        "es": "La inspección visual de defectos en líneas de producción textil es lenta e inconsistente cuando depende del ojo humano."
+      },
+      "solution": {
+        "en": "YOLOv8 and RT-DETR detectors for automated textile defect inspection, optimized for real-time inference on NVIDIA GPUs with CUDA and TensorRT INT8 quantization, plus confidence analysis of the inference results.",
+        "es": "Detectores YOLOv8 y RT-DETR para inspección automática de defectos textiles, optimizados para inferencia en tiempo real en GPUs NVIDIA con CUDA y cuantización TensorRT INT8, más análisis de confianza de los resultados de inferencia."
+      },
+      "results": [
+        {
+          "text": {
+            "en": "~40% faster inference with TensorRT INT8",
+            "es": "~40 % más velocidad de inferencia con TensorRT INT8"
+          },
+          "source": "CV · Creditex"
+        }
+      ],
+      "stack": [
+        "PyTorch",
+        "YOLOv8",
+        "RT-DETR",
+        "CUDA",
+        "TensorRT INT8",
+        "Python"
+      ]
+    },
+    {
+      "id": "construction-erp",
+      "featured": true,
+      "title": {
+        "en": "Construction ERP — Desktop & Web, in Production",
+        "es": "ERP para constructora — escritorio y web, en producción"
+      },
+      "org": "Freelance · construction company",
+      "period": {
+        "en": "2026",
+        "es": "2026"
+      },
+      "category": {
+        "en": "Full-stack · Rust · AI tooling",
+        "es": "Full-stack · Rust · herramientas de IA"
+      },
+      "status": {
+        "en": "In production",
+        "es": "En producción"
+      },
+      "problem": {
+        "en": "A construction company ran projects, cash flow, payables, tax control and staff attendance across scattered spreadsheets.",
+        "es": "Una empresa constructora gestionaba proyectos, caja, cuentas por pagar, control tributario y asistencia del personal en hojas de cálculo dispersas."
+      },
+      "solution": {
+        "en": "A modular ERP in SvelteKit + Svelte 5, packaged as a native Windows app with Tauri (Rust), on Supabase/PostgreSQL with role-based row-level security, audit triggers, real-time approval flows, Gantt planning and biometric attendance integration — plus an MCP server so AI agents can operate it under strict Dev/Prod rules.",
+        "es": "Un ERP modular en SvelteKit + Svelte 5, empaquetado como app nativa de Windows con Tauri (Rust), sobre Supabase/PostgreSQL con seguridad por filas según rol, triggers de auditoría, flujos de aprobación en tiempo real, planificación Gantt e integración con huelleros biométricos, más un servidor MCP para que agentes de IA lo operen con reglas estrictas Dev/Prod."
+      },
+      "results": [
+        {
+          "text": {
+            "en": "In daily use by a real client",
+            "es": "En uso diario por un cliente real"
+          },
+          "source": "repo ConstruniERP (base de Producción, GuiaAgente.md)"
+        },
+        {
+          "text": {
+            "en": "390+ commits and ~110 SQL migrations in six months",
+            "es": "Más de 390 commits y ~110 migraciones SQL en seis meses"
+          },
+          "source": "git log ConstruniERP (may–nov 2026)"
+        },
+        {
+          "text": {
+            "en": "Business-rule test suite and CI/CD release pipeline",
+            "es": "Suite de tests de reglas de negocio y pipeline de releases CI/CD"
+          },
+          "source": "repo ConstruniERP/Documentacion"
+        }
+      ],
+      "stack": [
+        "SvelteKit",
+        "Svelte 5",
+        "TypeScript",
+        "Tauri",
+        "Rust",
+        "Supabase",
+        "PostgreSQL",
+        "MCP",
+        "Vitest"
+      ]
+    },
+    {
+      "id": "teleios",
+      "featured": true,
+      "title": {
+        "en": "TELEIOS — Private, On-Device AI App",
+        "es": "TELEIOS — App con IA privada en el dispositivo"
+      },
+      "org": "Personal project",
+      "period": {
+        "en": "2026",
+        "es": "2026"
+      },
+      "category": {
+        "en": "Flutter · On-device ML",
+        "es": "Flutter · ML en el dispositivo"
+      },
+      "status": {
+        "en": "Release 0.2",
+        "es": "Release 0.2"
+      },
+      "problem": {
+        "en": "Reflective journaling and study apps either send intimate data to cloud LLMs or offer no real analysis at all.",
+        "es": "Las apps de diario reflexivo y estudio o envían datos íntimos a LLMs en la nube o no ofrecen ningún análisis real."
+      },
+      "solution": {
+        "en": "A local-first, encrypted Flutter app (mobile, desktop, web) that classifies cognitive and emotional entries with typed primitives (Choice / Score / Noul). A multi-head \"System One\" model, trained in the project's own ML lab and shipped as ONNX int8, runs on the phone — $0 AI infrastructure and private data never leaves the device.",
+        "es": "Una app Flutter local-first y cifrada (móvil, escritorio, web) que clasifica entradas cognitivas y emocionales con primitivas tipadas (Choice / Score / Noul). Un modelo multi-cabeza \"System One\", entrenado en el laboratorio de ML del propio proyecto y exportado a ONNX int8, corre en el teléfono: $0 en infraestructura de IA y los datos privados nunca salen del dispositivo."
+      },
+      "results": [
+        {
+          "text": {
+            "en": "Minimal-pair triplet accuracy 0.34 → 0.69 with contrastive embeddings",
+            "es": "Precisión en tripletas de pares mínimos 0.34 → 0.69 con embeddings contrastivos"
+          },
+          "source": "teleios/ml/out/s13_report.json"
+        },
+        {
+          "text": {
+            "en": "7/7 antagonist pairs found, 0 opposite violations, ARI stability 0.88",
+            "es": "7/7 pares antagónicos encontrados, 0 violaciones de opuestos, estabilidad ARI 0.88"
+          },
+          "source": "teleios/ml/out/s15_report.json"
+        },
+        {
+          "text": {
+            "en": "151 automated tests passing",
+            "es": "151 tests automáticos en verde"
+          },
+          "source": "teleios/README.md (Release 0.2)"
+        }
+      ],
+      "stack": [
+        "Flutter",
+        "Riverpod",
+        "Drift · SQLite3MC",
+        "AES-256-GCM",
+        "ONNX Runtime",
+        "PyTorch",
+        "mDeBERTa-v3",
+        "Supabase"
+      ],
+      "repo": "https://github.com/Misael777/teleios"
+    },
+    {
+      "id": "etextile",
+      "featured": true,
+      "confidential": true,
+      "title": {
+        "en": "Smart Garment — Posture-Sensing Shirt",
+        "es": "Prenda inteligente — polo que sensa la postura"
+      },
+      "org": "Personal R&D · own invention",
+      "period": {
+        "en": "2026",
+        "es": "2026"
+      },
+      "category": {
+        "en": "Wearables · Simulation",
+        "es": "Wearables · Simulación"
+      },
+      "status": {
+        "en": "Early-stage invention",
+        "es": "Invención en etapa temprana"
+      },
+      "problem": {
+        "en": "Tracking posture and movement usually requires cameras or rigid wearables that people don't want to wear every day.",
+        "es": "Medir la postura y el movimiento suele requerir cámaras o wearables rígidos que la gente no quiere usar a diario."
+      },
+      "solution": {
+        "en": "A shirt that looks like a normal garment but senses body posture through sensor yarns integrated into the fabric. The concept was developed end-to-end in simulation — from material behaviour to a 3D reconstruction of the wearer's shape rendered in Blender.",
+        "es": "Un polo que parece una prenda normal pero sensa la postura del cuerpo mediante hilos sensores integrados en la tela. El concepto se desarrolló de punta a punta en simulación: desde el comportamiento del material hasta la reconstrucción 3D de la forma del usuario renderizada en Blender."
+      },
+      "results": [
+        {
+          "text": {
+            "en": "Concept validated in simulation; hardware validation pending",
+            "es": "Concepto validado en simulación; validación en hardware pendiente"
+          },
+          "source": "ETextile/smart_textile_sim/README.md"
+        }
+      ],
+      "note": {
+        "en": "Early-stage invention — technical details are intentionally withheld.",
+        "es": "Invención en etapa temprana: los detalles técnicos se reservan a propósito."
+      },
+      "stack": [
+        "Python",
+        "Scientific computing",
+        "Physics simulation",
+        "Blender"
+      ]
+    },
+    {
+      "id": "creditex-scheduling",
+      "featured": false,
+      "title": {
+        "en": "Genetic-Algorithm Production Scheduling",
+        "es": "Planificación de producción con algoritmos genéticos"
+      },
+      "org": "Creditex S.A.A.",
+      "period": {
+        "en": "2024 – 2025",
+        "es": "2024 – 2025"
+      },
+      "category": {
+        "en": "Optimization",
+        "es": "Optimización"
+      },
+      "status": {
+        "en": "Industrial",
+        "es": "Industrial"
+      },
+      "problem": {
+        "en": "Scheduling 28 continuous spinning machines with interconnected stages and setup constraints by hand.",
+        "es": "Programar a mano 28 máquinas de hilatura continua con etapas interconectadas y restricciones de setup."
+      },
+      "solution": {
+        "en": "A genetic-algorithm scheduler on top of a job-shop simulator (dispatch rules, setups, operators, WIP and machine metrics), with Gantt and fitness-per-generation dashboards.",
+        "es": "Un planificador con algoritmos genéticos sobre un simulador job-shop (reglas de despacho, setups, operarios, métricas de WIP y máquinas), con dashboards de Gantt y fitness por generación."
+      },
+      "results": [
+        {
+          "text": {
+            "en": "28 machines and their stage constraints modelled",
+            "es": "28 máquinas y sus restricciones de etapas modeladas"
+          },
+          "source": "CV · Creditex"
+        }
+      ],
+      "stack": [
+        "Python",
+        "pandas",
+        "Genetic algorithms",
+        "Flask",
+        "Dash",
+        "Django"
+      ]
+    },
+    {
+      "id": "llm-agents",
+      "featured": false,
+      "title": {
+        "en": "Applied LLM Agents — RAG Platform & School Assistant",
+        "es": "Agentes LLM aplicados — plataforma RAG y asistente escolar"
+      },
+      "org": "Freelance & personal",
+      "period": {
+        "en": "2025 – 2026",
+        "es": "2025 – 2026"
+      },
+      "category": {
+        "en": "LLM · RAG · Tool calling",
+        "es": "LLM · RAG · Tool calling"
+      },
+      "status": {
+        "en": "Prototypes",
+        "es": "Prototipos"
+      },
+      "problem": {
+        "en": "Small organizations need assistants that answer from their own documents — or act on their own systems — safely.",
+        "es": "Las organizaciones pequeñas necesitan asistentes que respondan con sus propios documentos, o que actúen sobre sus propios sistemas, de forma segura."
+      },
+      "solution": {
+        "en": "Two agent systems. A RAG platform of six Dockerized FastAPI microservices (gateway, orchestrator, Redis memory, ChromaDB retrieval, MiniLM embeddings, OpenRouter LLM) reused for legal and real-estate advisors, with an admin ingestion panel and a Telegram bot. And a Flutter + Supabase assistant for school evaluations with a ReAct loop, tool registry, per-tool permission guard and audit log.",
+        "es": "Dos sistemas de agentes. Una plataforma RAG de seis microservicios FastAPI en Docker (gateway, orquestador, memoria Redis, recuperación ChromaDB, embeddings MiniLM, LLM vía OpenRouter) reutilizada para asesores legal e inmobiliario, con panel de ingesta y bot de Telegram. Y un asistente Flutter + Supabase para evaluaciones escolares con loop ReAct, registro de herramientas, guardia de permisos por herramienta y log de auditoría."
+      },
+      "results": [
+        {
+          "text": {
+            "en": "One codebase, two vertical assistants (legal, real estate)",
+            "es": "Un mismo código, dos asistentes verticales (legal, inmobiliario)"
+          },
+          "source": "repos AsesorLegalChatBot / InmobiliariaChatBot"
+        }
+      ],
+      "stack": [
+        "FastAPI",
+        "Docker Compose",
+        "Redis",
+        "ChromaDB",
+        "sentence-transformers",
+        "OpenRouter",
+        "Flutter",
+        "Supabase"
+      ]
+    },
+    {
+      "id": "pos-accounting-integration",
+      "featured": false,
+      "title": {
+        "en": "POS → Accounting Integration Service",
+        "es": "Servicio de integración POS → contabilidad"
+      },
+      "org": "Freelance · restaurant",
+      "period": {
+        "en": "2025 – 2026",
+        "es": "2025 – 2026"
+      },
+      "category": {
+        "en": "Data integration",
+        "es": "Integración de datos"
+      },
+      "status": {
+        "en": "Delivered",
+        "es": "Entregado"
+      },
+      "problem": {
+        "en": "A restaurant re-typed sales, purchases and collections from its point-of-sale database into its accounting software.",
+        "es": "Un restaurante volvía a digitar ventas, compras y cobranzas de su base del punto de venta en su software contable."
+      },
+      "solution": {
+        "en": "A Windows service in Python that transforms the POS SQL data into the accounting system's JSON format on a daily schedule, with a Flutter desktop configurator and a one-click installer.",
+        "es": "Un servicio de Windows en Python que transforma los datos SQL del punto de venta al formato JSON del sistema contable con una programación diaria, con un configurador de escritorio en Flutter y un instalador de un clic."
+      },
+      "results": [],
+      "stack": [
+        "Python",
+        "SQL",
+        "Windows service",
+        "Flutter",
+        "PowerShell"
+      ]
+    },
+    {
+      "id": "cvat-agents",
+      "featured": false,
+      "title": {
+        "en": "Auto-Annotation Agents for CVAT",
+        "es": "Agentes de auto-anotación para CVAT"
+      },
+      "org": "Personal R&D",
+      "period": {
+        "en": "2026",
+        "es": "2026"
+      },
+      "category": {
+        "en": "MLOps · Computer vision",
+        "es": "MLOps · Visión"
+      },
+      "status": {
+        "en": "Experiment",
+        "es": "Experimento"
+      },
+      "problem": {
+        "en": "Labelling vision datasets by hand is the slowest part of a computer-vision project.",
+        "es": "Etiquetar datasets de visión a mano es la parte más lenta de un proyecto de visión por computadora."
+      },
+      "solution": {
+        "en": "A self-hosted CVAT deployment extended with containerized auto-annotation agents (YOLO, Hugging Face transformers, SAM2 tracking), packaged with Docker Compose and a Helm chart.",
+        "es": "Un despliegue propio de CVAT extendido con agentes de auto-anotación en contenedores (YOLO, transformers de Hugging Face, tracking con SAM2), empaquetados con Docker Compose y un chart de Helm."
+      },
+      "results": [],
+      "stack": [
+        "CVAT",
+        "Docker",
+        "Helm",
+        "YOLO",
+        "SAM2",
+        "Transformers"
+      ]
+    },
+    {
+      "id": "trading-research",
+      "featured": false,
+      "title": {
+        "en": "Crypto Trading Research Bot",
+        "es": "Bot de investigación de trading cripto"
+      },
+      "org": "Personal project",
+      "period": {
+        "en": "2025",
+        "es": "2025"
+      },
+      "category": {
+        "en": "ML · Time series",
+        "es": "ML · Series de tiempo"
+      },
+      "status": {
+        "en": "Experiment",
+        "es": "Experimento"
+      },
+      "problem": {
+        "en": "Testing trading ideas needs clean market data, labelled examples and honest backtests.",
+        "es": "Probar ideas de trading requiere datos de mercado limpios, ejemplos etiquetados y backtests honestos."
+      },
+      "solution": {
+        "en": "An exchange data pipeline (ccxt) with SMA backtesting, a Dash candlestick annotator to label strategies, and supervised and reinforcement-learning models including a multi-output transformer.",
+        "es": "Un pipeline de datos de exchange (ccxt) con backtesting de medias móviles, un anotador de velas en Dash para etiquetar estrategias, y modelos supervisados y de aprendizaje por refuerzo, incluido un transformer multi-salida."
+      },
+      "results": [],
+      "stack": [
+        "Python",
+        "ccxt",
+        "Dash",
+        "PyTorch",
+        "SQL Server"
+      ]
+    }
   ]
 }
