@@ -178,6 +178,38 @@ await run("desktop", { viewport: { width: 1440, height: 900 } }, async (page) =>
   await page.locator("#projects").scrollIntoViewIfNeeded();
   await page.screenshot({ path: `${OUT}/11-projects.png` });
 
+  // --- Sprint 5: chat (en CI corre con CHAT_MOCK=1: modelo simulado, sin cuota) ---
+  const orb = page.locator(".chat-orb");
+  check("[chat] botón flotante visible", await orb.isVisible());
+  await orb.click();
+  await page.locator("#chat-input").waitFor();
+  check("[chat] al abrir, el foco va al campo de texto", await page.evaluate(() => document.activeElement?.id === "chat-input"));
+  const chatRes = page.waitForResponse((r) => r.url().endsWith("/api/chat"));
+  await page.locator(".chat-suggestions button").first().click();
+  check("[chat] sugerencia servida desde la caché (sin cuota)", (await (await chatRes).headerValue("x-chat-cache")) === "hit");
+  await page.locator(".chat-msg-ai").nth(1).waitFor();
+  await page.waitForFunction(() => !document.querySelector(".chat-send")?.textContent?.match(/Stop|Detener/));
+  check("[chat] respuesta en caché con datos del perfil", ((await page.locator(".chat-msg-ai").nth(1).textContent()) ?? "").includes("Mechatronics engineer"));
+  if (process.env.CHAT_MOCK === "1" || process.argv.includes("--mock")) {
+    await page.locator("#chat-input").fill("Did he use TensorRT for textile inspection?");
+    await page.keyboard.press("Enter");
+    await page.locator(".chat-msg-ai").nth(2).waitFor({ timeout: 10000 });
+    await page.waitForFunction(() => document.querySelectorAll(".chat-msg-ai")[2]?.textContent?.includes("."));
+    check("[chat] recuperación BM25 trae el proyecto correcto", ((await page.locator(".chat-msg-ai").nth(2).textContent()) ?? "").includes("Textile Defect Inspection"));
+  }
+  await page.screenshot({ path: `${OUT}/14-chat.png` });
+  await page.addScriptTag({ path: AXE_PATH });
+  const axeChat = await page.evaluate(async () => {
+    const r = await window.axe.run(document.querySelector("#chat-panel"), { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa"] } });
+    return r.violations.map((v) => `${v.id}(${v.nodes.length})`);
+  });
+  check("[a11y] axe WCAG AA en el chat", axeChat.length === 0, axeChat.join(" | "));
+  await page.keyboard.press("Escape");
+  check("[chat] Escape cierra y el foco vuelve al botón", (await page.locator("#chat-panel").isHidden()) && (await page.evaluate(() => document.activeElement?.classList.contains("chat-orb"))));
+  const api = (text, headers = {}) => page.request.post(`${URL}/api/chat`, { headers, data: { messages: [{ id: "1", role: "user", parts: [{ type: "text", text }] }] } });
+  check("[chat] API rechaza mensajes > 500 caracteres", (await api("a".repeat(600))).status() === 400);
+  check("[chat] API rechaza otros orígenes", (await api("hi", { origin: "https://evil.example" })).status() === 403);
+
   // --- Accesibilidad: axe-core, reglas WCAG 2.x A/AA ---
   await page.addScriptTag({ path: AXE_PATH });
   const axe = await page.evaluate(async () => {
