@@ -30,9 +30,10 @@ jobs:
           npx next start -p 3000 &
           npx --yes wait-on@8 -t 60000 http://localhost:3000
           npm run smoke -- http://localhost:3000 smoke-out
-      - name: Presupuesto de JS (< 150 KB) y Lighthouse móvil (/ y /es)
+      - name: Presupuesto de JS (< 150 KB) y Lighthouse móvil ≥ 90 (/ y /es)
         env:
           CHAT_MOCK: "1"
+          LH_MIN: "90" # primera corrida en CI: 96 · 100 · 100 · 100
         run: |
           npx next start -p 3001 &
           npx --yes wait-on@8 -t 60000 http://localhost:3001
