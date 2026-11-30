@@ -23,6 +23,9 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - name: Browser smoke test (Chrome del runner)
+        env:
+          CHAT_MOCK: "1" # el chat usa un modelo simulado: sin API key ni cuota en CI
+          SMOKE_MIN_FPS: "40" # runners sin GPU: el mismo código midió 46–60 fps según la máquina
         run: |
           npx next start -p 3000 &
           npx --yes wait-on@8 -t 60000 http://localhost:3000
@@ -36,4 +39,9 @@ jobs:
         run: |
           if git ls-files | grep -iP '(^|/)(private/|\.env(?!\.example$)|credenciales|credentials|token\.pickle)|\.zip$'; then
             echo "::error::Archivos privados o secretos en el repo"; exit 1
+          fi
+      - name: Guard — no API keys in the client bundle
+        run: |
+          if grep -rlE "sk-or-v1-|OPENROUTER_API_KEY|UPSTASH_REDIS_REST_TOKEN" .next/static; then
+            echo "::error::Secreto o nombre de variable privada en el bundle del cliente"; exit 1
           fi

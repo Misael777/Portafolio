@@ -1,3 +1,4 @@
+import { Chat } from "@/components/agent/Chat";
 import { Contact, Footer } from "@/components/sections/Contact";
 import { Cover } from "@/components/sections/Cover";
 import { Education } from "@/components/sections/Education";
@@ -30,6 +31,7 @@ export default function Home() {
           <Contact />
         </main>
         <Footer />
+        <Chat />
       </SiteShell>
       <Cursor />
       <Effects />
