@@ -1,9 +1,10 @@
 import { Icon } from "@/components/ui/Icon";
-import { COPY, t } from "@/lib/copy";
-import { locale, profile } from "@/lib/profile";
+import { COPY, translator } from "@/lib/copy";
+import { profile, type Locale } from "@/lib/profile";
 import { SectionHeader } from "./SectionHeader";
 
-export function Skills() {
+export function Skills({ locale }: { locale: Locale }) {
+  const t = translator(locale);
   return (
     <section id="skills" aria-labelledby="skills-title" className="section">
       <div className="container-x">

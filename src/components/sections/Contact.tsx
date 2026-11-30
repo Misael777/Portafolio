@@ -1,8 +1,9 @@
 import { CopyButton } from "@/components/ui/CopyButton";
-import { COPY, t } from "@/lib/copy";
-import { locale, profile } from "@/lib/profile";
+import { COPY, translator } from "@/lib/copy";
+import { profile, type Locale } from "@/lib/profile";
 
-export function Contact() {
+export function Contact({ locale }: { locale: Locale }) {
+  const t = translator(locale);
   const { email, github, linkedin, location } = profile.contact;
   const githubHandle = github.replace(/^https?:\/\//, "");
 
@@ -27,14 +28,14 @@ export function Contact() {
             <li>
               <p className="contact-k">GitHub</p>
               <a href={github} target="_blank" rel="noopener noreferrer" className="contact-v link-arrow">
-                {githubHandle} ↗<span className="sr-only"> (opens in a new tab)</span>
+                {githubHandle} ↗<span className="sr-only">{t(COPY.newTab)}</span>
               </a>
             </li>
             {linkedin && (
               <li>
                 <p className="contact-k">LinkedIn</p>
                 <a href={linkedin} target="_blank" rel="noopener noreferrer" className="contact-v link-arrow">
-                  LinkedIn ↗<span className="sr-only"> (opens in a new tab)</span>
+                  LinkedIn ↗<span className="sr-only">{t(COPY.newTab)}</span>
                 </a>
               </li>
             )}
@@ -56,7 +57,8 @@ async function CopyrightYear() {
   return <>{new Date().getFullYear()}</>;
 }
 
-export function Footer() {
+export function Footer({ locale }: { locale: Locale }) {
+  const t = translator(locale);
   return (
     <footer className="border-t border-line py-8">
       <div className="container-x flex flex-col gap-2 font-mono text-xs text-muted sm:flex-row sm:justify-between">

@@ -1,12 +1,13 @@
 import { FAQS } from "@/lib/agent/faq";
 import { toolTargets } from "@/lib/agent/tools";
-import { COPY, t } from "@/lib/copy";
-import { locale, profile } from "@/lib/profile";
+import { COPY, translator } from "@/lib/copy";
+import { profile, type Locale } from "@/lib/profile";
 import { ChatLauncher } from "./ChatLauncher";
 import type { TourStop } from "./GuideBar";
 
 /** Servidor: textos, sugerencias (preguntas en caché), IDs válidos para las acciones y el guion del tour. */
-export function Chat() {
+export function Chat({ locale }: { locale: Locale }) {
+  const t = translator(locale);
   const p = profile;
   const sectionLabels = { hero: t(COPY.homeLabel), ...Object.fromEntries(p.sections.map((s) => [s.id, s.label[locale]])) };
   const kyndryl = p.experience.find((e) => e.id === "kyndryl")!;
@@ -77,6 +78,7 @@ export function Chat() {
         showing: t(COPY.chatShowing),
         tour: t(COPY.chatTour),
         again: t(COPY.chatAgain),
+        suggestions: t(COPY.suggestions),
         mailto: `mailto:${profile.contact.email}`,
       }}
     />

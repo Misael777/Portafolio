@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 /**
  * Escribe y borra `text` en bucle. El texto completo siempre está disponible
@@ -35,12 +35,16 @@ export function Typewriter({ text, className }: { text: string; className?: stri
   }, [text, reduce]);
 
   return (
-    <span className={className}>
+    <span className={`tw ${className ?? ""}`}>
       <span className="sr-only">{text}</span>
-      <span ref={ref} aria-hidden="true">
+      <span className="tw-ghost" aria-hidden="true">
         {text}
+        <span className="caret" />
       </span>
-      <span className="caret" aria-hidden="true" />
+      <span className="tw-live" aria-hidden="true">
+        <span ref={ref}>{text}</span>
+        <span className="caret" />
+      </span>
     </span>
   );
 }

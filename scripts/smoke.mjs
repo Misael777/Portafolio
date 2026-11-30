@@ -373,6 +373,70 @@ await run("reduced", { viewport: { width: 1280, height: 800 }, reducedMotion: "r
   await ctx.close();
 }
 
+// 7) Sprint 7: español, selector de idioma, SEO y 404
+{
+  const base = URL.replace(/\/$/, "");
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  // sin portada: así se prueba directo el sitio
+  await ctx.addInitScript(() => sessionStorage.setItem("cover_entered", "1"));
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+
+  await page.goto(`${base}/es`, { waitUntil: "networkidle" });
+  check("[i18n] /es con <html lang=\"es\">", (await page.getAttribute("html", "lang")) === "es");
+  check("[i18n] /es con la interfaz en español", (await page.locator("#skills-title").textContent()) === "Stack técnico" && (await page.locator(".skip-link").textContent()) === "Saltar al contenido");
+  check("[i18n] /es con el contenido del perfil en español", ((await page.locator("#top").textContent()) ?? "").includes("Ingeniero mecatrónico"));
+  check("[i18n] selector marca el idioma actual", (await page.locator('.lang-switch a[aria-current]').getAttribute("hreflang")) === "es");
+  await page.addScriptTag({ path: AXE_PATH });
+  const axeEs = await page.evaluate(async () => {
+    const r = await window.axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa"] } });
+    return r.violations.map((v) => `${v.id}(${v.nodes.length})`);
+  });
+  check("[a11y] axe WCAG AA en /es", axeEs.length === 0, axeEs.join(" | "));
+
+  // cambiar de idioma conserva la sección (#hash)
+  await page.goto(`${base}/es#projects`, { waitUntil: "networkidle" });
+  await page.locator('.lang-switch a[hreflang="en"]').click();
+  await page.waitForURL(/\/#projects$/);
+  check("[i18n] ES → EN conserva la sección", (await page.getAttribute("html", "lang")) === "en" && page.url().endsWith("/#projects"));
+
+  // SEO
+  const head = await page.evaluate(() => ({
+    canonical: document.querySelector('link[rel="canonical"]')?.getAttribute("href"),
+    hreflang: [...document.querySelectorAll('link[rel="alternate"][hreflang]')].map((l) => l.getAttribute("hreflang")).sort().join(","),
+    ogImage: document.querySelector('meta[property="og:image"]')?.getAttribute("content"),
+    ogW: document.querySelector('meta[property="og:image:width"]')?.getAttribute("content"),
+    card: document.querySelector('meta[name="twitter:card"]')?.getAttribute("content"),
+    desc: document.querySelector('meta[name="description"]')?.getAttribute("content") ?? "",
+    ld: (() => {
+      try {
+        return JSON.parse(document.querySelector('script[type="application/ld+json"]')?.textContent ?? "")["@type"];
+      } catch {
+        return null;
+      }
+    })(),
+  }));
+  check("[seo] canonical + hreflang en/es/x-default", !!head.canonical && head.hreflang === "en,es,x-default", `${head.canonical} · ${head.hreflang}`);
+  check("[seo] description (50–160 caracteres)", head.desc.length >= 50 && head.desc.length <= 160, `${head.desc.length}`);
+  check("[seo] JSON-LD Person válido", head.ld === "Person");
+  const og = head.ogImage ? await page.request.get(head.ogImage.replace(/^https?:\/\/[^/]+/, base)) : null;
+  check("[seo] imagen OG 1200×630 (PNG)", !!og && og.ok() && og.headers()["content-type"] === "image/png" && head.ogW === "1200" && head.card === "summary_large_image");
+  const robots = await page.request.get(`${base}/robots.txt`);
+  const sitemap = await page.request.get(`${base}/sitemap.xml`);
+  check("[seo] robots.txt y sitemap.xml con las dos URLs", robots.ok() && (await robots.text()).includes("Sitemap:") && sitemap.ok() && (await sitemap.text()).includes("/es</loc>"));
+  check("[i18n] sin errores de consola", errors.length === 0, errors.join(" | "));
+
+  // 404
+  const res = await page.goto(`${base}/no-existe-esta-pagina`);
+  check("[404] estado 404 con la página propia", res?.status() === 404 && (await page.locator(".not-found h1").isVisible()));
+  await page.locator('.not-found a[hreflang="es"]').click();
+  await page.waitForURL(/\/es$/);
+  check("[404] el enlace lleva al portafolio", (await page.getAttribute("html", "lang")) === "es");
+  await ctx.close();
+}
+
 await browser.close();
 console.log(results.join("\n"));
 process.exit(results.some((r) => r.startsWith("FAIL")) ? 1 : 0);

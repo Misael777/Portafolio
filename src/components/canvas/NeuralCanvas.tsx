@@ -1,22 +1,25 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useEntry } from "@/components/ui/EntryProvider";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 type Node = { x: number; y: number; vx: number; vy: number; r: number };
 
 /**
  * Red de nodos del fondo del hero (portada del prototipo).
  * Solo anima mientras el hero está en pantalla y la pestaña visible; estático con reduced-motion.
+ * No arranca hasta pasar la portada: detrás de ella no se ve y competiría con la niebla por la CPU.
  */
 export function NeuralCanvas({ className }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const reduce = useReducedMotion();
+  const { entered } = useEntry();
 
   useEffect(() => {
     const canvas = ref.current;
     const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx) return;
+    if (!canvas || !ctx || !entered) return;
 
     let W = 0, H = 0, raf = 0, visible = true;
     let nodes: Node[] = [];
@@ -129,7 +132,7 @@ export function NeuralCanvas({ className }: { className?: string }) {
       window.removeEventListener("pointermove", onMove);
       document.documentElement.removeEventListener("pointerleave", onLeave);
     };
-  }, [reduce]);
+  }, [reduce, entered]);
 
   return <canvas ref={ref} aria-hidden="true" className={className} />;
 }

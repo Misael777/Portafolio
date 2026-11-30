@@ -124,5 +124,7 @@ export type Locale = keyof Localized;
 
 export const profile: Profile = ProfileSchema.parse(raw);
 
-/** Idioma de la UI. El selector ES/EN llega en el Sprint 7; por ahora inglés (público internacional). */
-export const locale: Locale = "en";
+/** Idiomas del sitio: "/" en inglés (público internacional) y "/es" en español. */
+export const LOCALES = ["en", "es"] as const satisfies readonly Locale[];
+export const DEFAULT_LOCALE: Locale = "en";
+export const localePath = (l: Locale) => (l === DEFAULT_LOCALE ? "/" : `/${l}`);

@@ -1,11 +1,14 @@
 import { ProjectCover } from "@/components/media/ProjectCover";
 import { ProjectDialog, type DialogProject } from "@/components/media/ProjectDialog";
-import { COPY, t } from "@/lib/copy";
+import { COPY, translator } from "@/lib/copy";
 import { mediaFor } from "@/lib/media";
-import { locale, profile, type Project } from "@/lib/profile";
+import { profile, type Locale, type Project } from "@/lib/profile";
 import { SectionHeader } from "./SectionHeader";
 
-function Badges({ project }: { project: Project }) {
+type Props = { project: Project; locale: Locale };
+
+function Badges({ project, locale }: Props) {
+  const t = translator(locale);
   return (
     <div className="flex flex-wrap items-center gap-2">
       <span className="chip chip-accent">{project.category[locale]}</span>
@@ -15,7 +18,7 @@ function Badges({ project }: { project: Project }) {
   );
 }
 
-function OpenButton({ project, label, className }: { project: Project; label: string; className: string }) {
+function OpenButton({ project, locale, label, className }: Props & { label: string; className: string }) {
   return (
     <button type="button" data-open-project={project.id} aria-haspopup="dialog" className={className}>
       {label}
@@ -27,13 +30,14 @@ function OpenButton({ project, label, className }: { project: Project; label: st
   );
 }
 
-function FeaturedCard({ project, index }: { project: Project; index: number }) {
+function FeaturedCard({ project, locale, index }: Props & { index: number }) {
+  const t = translator(locale);
   const media = mediaFor(project);
   const model = media.find((m) => m.type === "model");
   return (
     <article id={`project-${project.id}`} data-project={project.id} aria-labelledby={`project-${project.id}-title`} className="card spotlight reveal project-card !p-0">
       <div className="project-cover">
-        <ProjectCover project={project} media={media} index={index} sizes="(min-width: 1024px) 560px, 100vw" />
+        <ProjectCover project={project} locale={locale} media={media} index={index} sizes="(min-width: 1024px) 560px, 100vw" />
         {media.length > 1 && (
           <span className="media-count">
             {media.length} · {t(COPY.gallery)}
@@ -41,7 +45,7 @@ function FeaturedCard({ project, index }: { project: Project; index: number }) {
         )}
       </div>
       <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <Badges project={project} />
+        <Badges project={project} locale={locale} />
         <h3 id={`project-${project.id}-title`} className="mt-4 text-xl font-semibold leading-snug text-fg sm:text-2xl">
           {project.title[locale]}
         </h3>
@@ -72,7 +76,7 @@ function FeaturedCard({ project, index }: { project: Project; index: number }) {
         {project.note && <p className="mt-5 text-sm italic text-muted">{project.note[locale]}</p>}
 
         <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
-          <OpenButton project={project} label={t(COPY.openCase)} className="btn btn-primary !px-5 !py-2.5 text-sm" />
+          <OpenButton project={project} locale={locale} label={t(COPY.openCase)} className="btn btn-primary !px-5 !py-2.5 text-sm" />
           {model && (
             <button type="button" data-open-project={project.id} data-media={model.id} aria-haspopup="dialog" className="btn btn-ghost !px-5 !py-2.5 text-sm">
               {t(COPY.explore3d)}
@@ -81,7 +85,7 @@ function FeaturedCard({ project, index }: { project: Project; index: number }) {
           )}
           {project.repo && (
             <a href={project.repo} target="_blank" rel="noopener noreferrer" className="link-arrow text-sm">
-              GitHub ↗<span className="sr-only"> (opens in a new tab)</span>
+              GitHub ↗<span className="sr-only">{t(COPY.newTab)}</span>
             </a>
           )}
         </div>
@@ -90,10 +94,11 @@ function FeaturedCard({ project, index }: { project: Project; index: number }) {
   );
 }
 
-function CompactCard({ project }: { project: Project }) {
+function CompactCard({ project, locale }: Props) {
+  const t = translator(locale);
   return (
     <article id={`project-${project.id}`} data-project={project.id} aria-labelledby={`project-${project.id}-title`} className="card spotlight reveal flex flex-col">
-      <Badges project={project} />
+      <Badges project={project} locale={locale} />
       <h3 id={`project-${project.id}-title`} className="mt-3 text-lg font-semibold leading-snug text-fg">
         {project.title[locale]}
       </h3>
@@ -109,13 +114,14 @@ function CompactCard({ project }: { project: Project }) {
         ))}
       </ul>
       <div className="mt-auto pt-5">
-        <OpenButton project={project} label={t(COPY.details)} className="link-arrow inline-flex items-center gap-2 text-sm" />
+        <OpenButton project={project} locale={locale} label={t(COPY.details)} className="link-arrow inline-flex items-center gap-2 text-sm" />
       </div>
     </article>
   );
 }
 
-export function Projects() {
+export function Projects({ locale }: { locale: Locale }) {
+  const t = translator(locale);
   const featured = profile.projects.filter((p) => p.featured);
   const more = profile.projects.filter((p) => !p.featured);
   const dialogData: DialogProject[] = profile.projects.map((p) => ({ project: p, media: mediaFor(p) }));
@@ -126,14 +132,14 @@ export function Projects() {
         <SectionHeader id="projects" label={t(COPY.projectsLabel)} title={t(COPY.projectsTitle)} intro={t(COPY.projectsIntro)} />
         <div className="grid gap-6 lg:grid-cols-2">
           {featured.map((p, i) => (
-            <FeaturedCard key={p.id} project={p} index={i} />
+            <FeaturedCard key={p.id} project={p} locale={locale} index={i} />
           ))}
         </div>
 
         <h3 className="reveal mt-20 mb-6 font-mono text-xs tracking-[0.2em] text-muted uppercase">{t(COPY.moreProjects)}</h3>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {more.map((p) => (
-            <CompactCard key={p.id} project={p} />
+            <CompactCard key={p.id} project={p} locale={locale} />
           ))}
         </div>
       </div>
@@ -162,6 +168,7 @@ export function Projects() {
           },
           nda: t(COPY.nda),
           confidential: t(COPY.confidential),
+          newTab: t(COPY.newTab),
         }}
       />
     </section>
