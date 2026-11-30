@@ -1,6 +1,6 @@
 # Acciones del agente sobre la página (Sprint 6)
 
-El agente puede mover la página con 5 acciones. No tienen `execute` en el servidor: la llamada llega al navegador, que valida los IDs contra una lista blanca generada desde `profile.json` y la ejecuta (`src/components/agent/toolbus.ts`). Las tools solo se ofrecen cuando la pregunta pide ver, abrir o ir a algo. En ese caso el servidor devuelve un resultado trivial ("mostrado") y el modelo escribe su respuesta en un segundo paso: sin eso, los modelos gratuitos llamaban a la tool y terminaban sin texto. Las preguntas informativas van sin tools: una petición y siempre con texto.
+El agente puede mover la página con 5 acciones. La acción siempre la ejecuta el navegador, que valida los IDs contra una lista blanca generada desde `profile.json` y la ejecuta (`src/components/agent/toolbus.ts`). Las tools solo se ofrecen cuando la pregunta pide ver, abrir o ir a algo. En ese caso el servidor devuelve un resultado trivial ("mostrado") y el modelo escribe su respuesta en un segundo paso: sin eso, los modelos gratuitos llamaban a la tool y terminaban sin texto. Las preguntas informativas van sin tools: una petición y siempre con texto.
 
 | Acción | Qué hace |
 |---|---|
