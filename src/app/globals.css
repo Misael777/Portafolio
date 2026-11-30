@@ -1384,6 +1384,71 @@ html.custom-cursor * {
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   cursor: pointer;
 }
+/* --- voz (Sprint 8) --- */
+.chat-mic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  color: var(--accent);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+.chat-mic:hover {
+  background: rgba(56, 189, 248, 0.08);
+}
+.chat-mic:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.chat-mic.is-listening {
+  color: #05070d;
+  background: var(--pink);
+  border-color: var(--pink);
+  animation: micPulse 1.4s ease-out infinite;
+}
+@keyframes micPulse {
+  from {
+    box-shadow: 0 0 0 0 rgba(244, 114, 182, 0.55);
+  }
+  to {
+    box-shadow: 0 0 0 12px rgba(244, 114, 182, 0);
+  }
+}
+.chat-icon-btn[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--border-hi);
+  background: rgba(56, 189, 248, 0.1);
+}
+.chat-voice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.chat-voice select {
+  flex: 1;
+  min-width: 0;
+  padding: 0.3rem 0.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 0.78rem;
+}
+.chat-voice-error {
+  margin: 0 0.9rem;
+  font-size: 0.78rem;
+  color: var(--amber);
+}
 .chat-send:disabled {
   opacity: 0.45;
   cursor: default;

@@ -437,6 +437,97 @@ await run("reduced", { viewport: { width: 1280, height: 800 }, reducedMotion: "r
   await ctx.close();
 }
 
+// 8) Sprint 8: modo voz. Chrome headless no tiene micrófono: se simulan SpeechRecognition y speechSynthesis.
+{
+  const base = URL.replace(/\/$/, "");
+  const fakeVoice = (phrase) => {
+    sessionStorage.setItem("cover_entered", "1");
+    window.__spoken = [];
+    class FakeRecognition {
+      start() {
+        setTimeout(() => {
+          this.onresult?.({ resultIndex: 0, results: [{ isFinal: false, 0: { transcript: phrase.slice(0, 8) } }] });
+          setTimeout(() => {
+            this.onresult?.({ resultIndex: 0, results: [{ isFinal: true, 0: { transcript: phrase } }] });
+            this.onend?.();
+          }, 300);
+        }, 100);
+      }
+      stop() {}
+      abort() {}
+    }
+    window.webkitSpeechRecognition = FakeRecognition;
+    window.SpeechRecognition = FakeRecognition;
+    const voices = [
+      { name: "Voz A", lang: "es-PE", voiceURI: "a", default: true },
+      { name: "Voz B", lang: "es-ES", voiceURI: "b", default: false },
+    ];
+    const synth = {
+      getVoices: () => voices,
+      addEventListener() {},
+      removeEventListener() {},
+      cancel() {},
+      speak(u) {
+        if (u.text.trim()) window.__spoken.push(u.text);
+        setTimeout(() => u.onend?.(), 10);
+      },
+    };
+    Object.defineProperty(window, "speechSynthesis", { value: synth, configurable: true });
+  };
+
+  if (process.env.CHAT_MOCK === "1" || process.argv.includes("--mock")) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    await ctx.addInitScript(fakeVoice, "muéstrame la prótesis en 3D");
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+    await page.goto(`${base}/es`, { waitUntil: "networkidle" });
+    await page.locator(".chat-orb").click();
+    const mic = page.locator("[data-mic]");
+    await mic.waitFor();
+    check("[voz] botón de micrófono con nombre accesible", (await mic.getAttribute("aria-pressed")) === "false" && ((await mic.textContent()) ?? "").includes("Preguntar por voz"));
+    await mic.click();
+    check("[voz] escuchando: aria-pressed y texto parcial en el campo", (await mic.getAttribute("aria-pressed")) === "true" || (await page.locator("#chat-input").inputValue()) !== "");
+    await page.locator(".chat-msg-me").first().waitFor({ timeout: 5000 });
+    check("[voz] el dictado se envía como pregunta", ((await page.locator(".chat-msg-me").first().textContent()) ?? "").includes("prótesis en 3D"));
+    const opened = await page.locator("dialog[open] .model-host").waitFor({ timeout: 10000 }).then(() => true).catch(() => false);
+    check("[voz] la acción funciona por voz (abre el visor 3D)", opened);
+    await page.waitForFunction(() => window.__spoken.length > 0, null, { timeout: 5000 }).catch(() => {});
+    const spoken = await page.evaluate(() => window.__spoken);
+    check("[voz] la respuesta se lee en voz alta por frases", spoken.length >= 1 && spoken.join(" ").includes("[mock]") && !spoken.join(" ").includes("<tool"), `${spoken.length} frases`);
+    await page.keyboard.press("Escape");
+    check("[voz] lectura activada y selector de voz visible", (await page.locator("[data-voice-toggle]").getAttribute("aria-pressed")) === "true" && (await page.locator("#chat-voice-select option").count()) === 2);
+    await page.addScriptTag({ path: AXE_PATH });
+    const axeVoice = await page.evaluate(async () => {
+      const r = await window.axe.run(document.querySelector("#chat-panel"), { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa"] } });
+      return r.violations.map((v) => `${v.id}(${v.nodes.length})`);
+    });
+    check("[a11y] axe WCAG AA en el chat con voz", axeVoice.length === 0, axeVoice.join(" | "));
+    check("[voz] sin errores de consola", errors.length === 0, errors.join(" | "));
+    await ctx.close();
+  }
+
+  // Navegador sin Web Speech API (Firefox): sin botones de voz y sin errores
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  await ctx.addInitScript(() => {
+    sessionStorage.setItem("cover_entered", "1");
+    delete window.webkitSpeechRecognition;
+    delete window.SpeechRecognition;
+    delete window.speechSynthesis;
+    delete window.SpeechSynthesisUtterance;
+  });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto(base, { waitUntil: "networkidle" });
+  await page.locator(".chat-orb").click();
+  await page.locator("#chat-input").waitFor();
+  check("[voz] sin la API: no hay botones de voz", (await page.locator("[data-mic], [data-voice-toggle]").count()) === 0);
+  check("[voz] sin la API: sin errores", errors.length === 0, errors.join(" | "));
+  await ctx.close();
+}
+
 await browser.close();
 console.log(results.join("\n"));
 process.exit(results.some((r) => r.startsWith("FAIL")) ? 1 : 0);
