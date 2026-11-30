@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 const INTERACTIVE = "a, button, [role='button'], input, textarea, select, summary, [data-cursor]";
 

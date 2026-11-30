@@ -2,7 +2,8 @@
 /* eslint-disable @next/next/no-img-element -- media pre-optimizada (ver ProjectCover.tsx) */
 
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
-import { srcSetOf, type MediaItem, type ModelItem } from "@/lib/media";
+import type { MediaItem, ModelItem } from "@/lib/media";
+import { srcSetOf } from "@/lib/srcset";
 import type { Locale, Project } from "@/lib/profile";
 import type { ModelLabels } from "./ModelViewer";
 
@@ -10,7 +11,7 @@ import type { ModelLabels } from "./ModelViewer";
 const ModelViewer = lazy(() => import("./ModelViewer"));
 
 export type DialogProject = { project: Project; media: MediaItem[] };
-type Labels = Record<"close" | "problem" | "solution" | "results" | "stack" | "gallery" | "previous" | "next" | "video" | "model" | "nda" | "confidential", string> & {
+type Labels = Record<"close" | "problem" | "solution" | "results" | "stack" | "gallery" | "previous" | "next" | "video" | "model" | "nda" | "confidential" | "newTab", string> & {
   viewer: ModelLabels;
 };
 
@@ -182,7 +183,7 @@ export function ProjectDialog({ items, locale, labels }: { items: DialogProject[
 
           {p.repo && (
             <a href={p.repo} target="_blank" rel="noopener noreferrer" className="btn btn-ghost mt-8 text-sm">
-              GitHub ↗<span className="sr-only"> (opens in a new tab)</span>
+              GitHub ↗<span className="sr-only">{labels.newTab}</span>
             </a>
           )}
         </div>

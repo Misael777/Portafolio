@@ -49,6 +49,4 @@ export function mediaFor(project: Project): MediaItem[] {
   return [...(models[project.id] ?? []), ...(manifest[project.id] ?? [])];
 }
 
-export function srcSetOf(item: { srcSet: { src: string; width: number }[] }) {
-  return item.srcSet.map((s) => `${s.src} ${s.width}w`).join(", ");
-}
+export { srcSetOf } from "./srcset";

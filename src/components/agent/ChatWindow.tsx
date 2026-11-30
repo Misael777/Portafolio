@@ -30,7 +30,8 @@ export type ChatLabels = Record<
   | "email"
   | "showing"
   | "tour"
-  | "again",
+  | "again"
+  | "suggestions",
   string
 > & { mailto: string };
 
@@ -169,10 +170,18 @@ export default function ChatWindow({ open, onClose, onTour, suggestions, labels,
           </button>
         )}
         {messages.length === 0 && (
-          <ul className="chat-suggestions" aria-label="Suggestions">
+          <ul className="chat-suggestions" aria-label={labels.suggestions}>
             {suggestions.map((s) => (
               <li key={s}>
-                <button type="button" className="chip model-chip text-left" onClick={() => send(s)}>
+                <button
+                  type="button"
+                  className="chip model-chip text-left"
+                  onClick={() => {
+                    // la lista desaparece al enviar: el foco pasa al campo de texto (si no, se pierde y Escape no cierra)
+                    inputRef.current?.focus();
+                    send(s);
+                  }}
+                >
                   {s}
                 </button>
               </li>

@@ -3,7 +3,7 @@
     "id": "portfolio-site-1",
     "title": "About this portfolio and its AI assistant",
     "target": "hero",
-    "text": "This portfolio is a single-page site built by Misael with Next.js 16 (App Router), React 19, Tailwind CSS 4, framer-motion and three.js, deployed on Vercel's free tier. Everything runs on free tiers."
+    "text": "This portfolio is a single-page site built by Misael with Next.js 16 (App Router), React 19, Tailwind CSS 4 and three.js, deployed on Vercel's free tier. Everything runs on free tiers."
   },
   {
     "id": "portfolio-site-2",
@@ -21,7 +21,7 @@
     "id": "portfolio-site-4",
     "title": "About this portfolio and its AI assistant",
     "target": "hero",
-    "text": "Este portafolio es una página única hecha por Misael con Next.js 16, React 19, Tailwind CSS 4, framer-motion y three.js, desplegada en el plan gratuito de Vercel. El asistente responde solo con el contenido del portafolio (recuperación BM25) usando un modelo gratuito vía OpenRouter."
+    "text": "Este portafolio es una página única hecha por Misael con Next.js 16, React 19, Tailwind CSS 4 y three.js, desplegada en el plan gratuito de Vercel. El asistente responde solo con el contenido del portafolio (recuperación BM25) usando un modelo gratuito vía OpenRouter."
   },
   {
     "id": "prosthesis-thesis-1",

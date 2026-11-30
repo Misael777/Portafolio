@@ -1,7 +1,21 @@
-import { locale } from "@/lib/profile";
+import type { Locale } from "@/lib/profile";
 
-/** Textos fijos de la interfaz (no son datos del perfil). El selector ES/EN llega en el Sprint 7. */
+/** Textos fijos de la interfaz (no son datos del perfil), en los dos idiomas del sitio. */
 const COPY = {
+  skipLink: { en: "Skip to content", es: "Saltar al contenido" },
+  navMain: { en: "Main", es: "Principal" },
+  menuOpen: { en: "Open menu", es: "Abrir menú" },
+  menuClose: { en: "Close menu", es: "Cerrar menú" },
+  langSwitch: { en: "Language", es: "Idioma" },
+  newTab: { en: " (opens in a new tab)", es: " (se abre en una pestaña nueva)" },
+  enter: { en: "Enter portfolio", es: "Entrar al portafolio" },
+  coverHintMove: { en: "move", es: "mueve" },
+  coverHintMoveText: { en: "to disturb the fog", es: "para agitar la niebla" },
+  coverHintEnterText: { en: "to begin", es: "para empezar" },
+  exploreProjects: { en: "Explore projects", es: "Ver proyectos" },
+  getInTouch: { en: "Get in touch", es: "Contactar" },
+  technologies: { en: "Technologies", es: "Tecnologías" },
+  suggestions: { en: "Suggestions", es: "Sugerencias" },
   skillsLabel: { en: "Expertise", es: "Especialidad" },
   skillsTitle: { en: "Core technical stack", es: "Stack técnico" },
   skillsIntro: {
@@ -113,7 +127,6 @@ const COPY = {
 } as const;
 
 type Leaf = { en: string; es: string };
-export function t(entry: Leaf) {
-  return entry[locale];
-}
+/** `const t = translator(locale)` → `t(COPY.x)` devuelve el texto en ese idioma. */
+export const translator = (locale: Locale) => (entry: Leaf) => entry[locale];
 export { COPY };

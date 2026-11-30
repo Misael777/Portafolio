@@ -1,12 +1,12 @@
 /* eslint-disable @next/next/no-img-element -- la media ya viene optimizada (WebP + srcset) por scripts/optimize-media.mjs;
    usar next/image consumiría la cuota de Image Optimization del plan gratuito de Vercel sin ganancia. */
 import { srcSetOf, type MediaItem } from "@/lib/media";
-import { locale, type Project } from "@/lib/profile";
+import type { Locale, Project } from "@/lib/profile";
 
 const ACCENTS = ["56,189,248", "129,140,248", "244,114,182", "52,211,153", "251,191,36"];
 
 /** Portada de la tarjeta: primera imagen o póster (video / modelo 3D) del proyecto, o una portada generada si aún no hay media. */
-export function ProjectCover({ project, media, index, sizes }: { project: Project; media: MediaItem[]; index: number; sizes: string }) {
+export function ProjectCover({ project, locale, media, index, sizes }: { project: Project; locale: Locale; media: MediaItem[]; index: number; sizes: string }) {
   const first = media[0];
 
   if (first?.type === "image" || first?.type === "model") {
