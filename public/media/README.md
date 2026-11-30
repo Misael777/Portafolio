@@ -9,6 +9,13 @@
      "02-demo.mp4":      { "en": "Approval flow demo", "es": "Demo del flujo de aprobaciones" }
    }
    ```
+   **Subtítulos** (obligatorios si el video tiene narración, WCAG 1.2.2): junto al video pon `02-demo.en.vtt` y/o `02-demo.es.vtt` en formato WebVTT:
+   ```
+   WEBVTT
+
+   00:00.000 --> 00:04.000
+   Here the robot lifts the arm to 90°.
+   ```
 3. Ejecuta `npm run media`. El script:
    - convierte las imágenes a WebP (1600 y 800 px) y los videos a MP4 H.264 ≤ 1280 px con póster;
    - escribe las versiones web en `public/media/<id>/` (estas sí se publican);

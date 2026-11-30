@@ -8,7 +8,14 @@ const Localized = z.object({ es: z.string(), en: z.string() });
 const SrcSet = z.array(z.object({ src: z.string(), width: z.number() })).min(1);
 const Base = { id: z.string(), src: z.string().startsWith("/media/"), width: z.number(), height: z.number(), alt: Localized };
 const Image = z.object({ ...Base, type: z.literal("image"), srcSet: SrcSet });
-const Video = z.object({ ...Base, type: z.literal("video"), poster: z.string(), duration: z.number() });
+const Video = z.object({
+  ...Base,
+  type: z.literal("video"),
+  poster: z.string(),
+  duration: z.number(),
+  /** Subtítulos WebVTT por idioma (los copia `npm run media` desde <video>.en.vtt / <video>.es.vtt). */
+  tracks: z.object({ en: z.string().endsWith(".vtt"), es: z.string().endsWith(".vtt") }).partial().optional(),
+});
 
 /** Modelos 3D (generados por `npm run cad`). `srcSet` es el póster: portada, miniatura y respaldo sin WebGL. */
 const ModelPart = z.object({ category: z.string(), label: Localized, detail: Localized });

@@ -229,6 +229,9 @@ function MediaView({ item, locale, labels }: { item: MediaItem; locale: Locale; 
     return (
       <video controls playsInline preload="metadata" poster={item.poster} width={item.width} height={item.height} className="h-full w-full bg-black object-contain" aria-label={item.alt[locale]}>
         <source src={item.src} type="video/mp4" />
+        {(["en", "es"] as const).map((l) =>
+          item.tracks?.[l] ? <track key={l} kind="captions" src={item.tracks[l]} srcLang={l} label={l === "en" ? "English" : "Español"} default={l === locale} /> : null,
+        )}
       </video>
     );
   }

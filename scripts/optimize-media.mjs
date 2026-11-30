@@ -87,7 +87,7 @@ for (const project of readdirSync(RAW).filter((d) => statSync(join(RAW, d)).isDi
   const items = [];
 
   for (const file of readdirSync(srcDir).sort()) {
-    if (file === "captions.json") continue;
+    if (file === "captions.json" || file.toLowerCase().endsWith(".vtt")) continue; // los .vtt se toman junto a su video
     const src = join(srcDir, file);
     const ext = extname(file).toLowerCase();
     const slug = slugify(basename(file, ext));
@@ -142,8 +142,23 @@ for (const project of readdirSync(RAW).filter((d) => statSync(join(RAW, d)).isDi
       const { width, height } = outProbe.streams[0];
       const size = statSync(out).size;
       totalBytes += size + statSync(posterOut).size;
+      // Subtítulos (WCAG 1.2.2): <video>.en.vtt / <video>.es.vtt junto al original → se copian tal cual.
+      const tracks = {};
+      for (const lang of ["en", "es"]) {
+        const vtt = join(srcDir, `${basename(file, extname(file))}.${lang}.vtt`);
+        if (!existsSync(vtt)) continue;
+        if (!readFileSync(vtt, "utf8").startsWith("WEBVTT")) {
+          warnings.push(`${project}/${basename(vtt)}: no empieza con "WEBVTT", ignorado.`);
+          continue;
+        }
+        const vttName = `${slug}.${lang}.vtt`;
+        writeFileSync(join(outDir, vttName), readFileSync(vtt));
+        produced.add(vttName);
+        tracks[lang] = `/media/${project}/${vttName}`;
+      }
+      if (!Object.keys(tracks).length) warnings.push(`${project}/${file}: sin subtítulos (.en.vtt / .es.vtt). Si tiene narración, agrégalos.`);
       if (size > 8 * 1048576) warnings.push(`${project}/${file}: ${mb(size)} MB tras optimizar. Considera recortarlo o usar YouTube.`);
-      items.push({ id: slug, type: "video", src: `/media/${project}/${name}`, poster: `/media/${project}/${poster}`, width, height, duration: Math.round(duration), alt });
+      items.push({ id: slug, type: "video", src: `/media/${project}/${name}`, poster: `/media/${project}/${poster}`, width, height, duration: Math.round(duration), alt, ...(Object.keys(tracks).length ? { tracks } : {}) });
       console.log(`vid  ${project}/${file}  (${Math.round(duration)} s, ${mb(size)} MB)`);
     } else {
       warnings.push(`${project}/${file}: tipo no soportado, ignorado.`);
