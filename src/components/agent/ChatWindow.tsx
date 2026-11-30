@@ -5,6 +5,7 @@ import { APICallError, DefaultChatTransport, type UIMessage } from "ai";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import type { ToolTargets } from "@/lib/agent/tools";
 import { parseToolTags, runTool, stripToolTags, type ToolCall } from "./toolbus";
+import { useSpeechRecognition, useSpeechSynthesis, useVoiceSupport } from "./voice";
 
 export type ChatLabels = Record<
   | "open"
@@ -31,7 +32,16 @@ export type ChatLabels = Record<
   | "showing"
   | "tour"
   | "again"
-  | "suggestions",
+  | "suggestions"
+  | "speechLang"
+  | "micStart"
+  | "micStop"
+  | "listening"
+  | "readAloud"
+  | "voice"
+  | "micDenied"
+  | "micFailed"
+  | "voicePrivacy",
   string
 > & { mailto: string };
 
@@ -105,6 +115,28 @@ export default function ChatWindow({ open, onClose, onTour, suggestions, labels,
   const busy = status === "submitted" || status === "streaming";
   const err = classify(error);
 
+  // --- voz (Sprint 8): dictado → se envía como un mensaje más (las acciones funcionan igual) ---
+  const support = useVoiceSupport();
+  const [readAloud, setReadAloud] = useState(false);
+  const tts = useSpeechSynthesis(labels.speechLang);
+  const toggleReadAloud = () => {
+    if (readAloud) tts.cancel();
+    else {
+      tts.unlock();
+      // no leer lo que ya estaba en pantalla: solo las respuestas nuevas
+      const last = messages.at(-1);
+      if (last?.role === "assistant") tts.skip(last.id, textOf(last).length);
+    }
+    setReadAloud(!readAloud);
+  };
+  useEffect(() => {
+    if (!readAloud) return;
+    const m = messages.at(-1);
+    if (!m || m.role !== "assistant") return;
+    tts.feed(m.id, textOf(m), status === "ready");
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- feed es estable mientras no cambie la voz
+  }, [messages, status, readAloud]);
+
   useEffect(() => {
     if (open) inputRef.current?.focus();
   }, [open]);
@@ -117,9 +149,31 @@ export default function ChatWindow({ open, onClose, onTour, suggestions, labels,
     const t = text.trim();
     if (!t || busy || t.length > MAX_CHARS) return;
     clearError();
+    tts.cancel(); // una pregunta nueva corta la lectura anterior
     void sendMessage({ text: t });
     setInput("");
   };
+
+  const stt = useSpeechRecognition(labels.speechLang, (text) => send(text));
+  const toggleMic = () => {
+    if (stt.listening) return stt.stop();
+    tts.cancel();
+    if (support.tts && !readAloud) {
+      // quien habla espera oír la respuesta: se activa la lectura (desactivable con el botón del parlante)
+      tts.unlock();
+      const last = messages.at(-1);
+      if (last?.role === "assistant") tts.skip(last.id, textOf(last).length);
+      setReadAloud(true);
+    }
+    stt.start();
+  };
+  useEffect(() => {
+    if (!open) {
+      tts.cancel();
+      stt.stop();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- solo al cerrar el panel
+  }, [open]);
 
   const errorText: Record<ErrKind, string> = {
     rate: labels.errRate,
@@ -152,6 +206,15 @@ export default function ChatWindow({ open, onClose, onTour, suggestions, labels,
           </h2>
           <p className="text-xs text-muted">{labels.subtitle}</p>
         </div>
+        {support.tts && (
+          <button type="button" className="chat-icon-btn ml-auto" aria-pressed={readAloud} onClick={toggleReadAloud} data-voice-toggle>
+            <span className="sr-only">{labels.readAloud}</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4z" />
+              {readAloud ? <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /> : <path d="m16 9 5 6M21 9l-5 6" />}
+            </svg>
+          </button>
+        )}
         <button type="button" className="chat-icon-btn" onClick={onClose}>
           <span className="sr-only">{labels.close}</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -159,6 +222,18 @@ export default function ChatWindow({ open, onClose, onTour, suggestions, labels,
           </svg>
         </button>
       </header>
+      {readAloud && tts.voices.length > 1 && (
+        <div className="chat-voice">
+          <label htmlFor="chat-voice-select">{labels.voice}</label>
+          <select id="chat-voice-select" value={tts.voiceURI} onChange={(e) => tts.chooseVoice(e.target.value)}>
+            {tts.voices.map((v) => (
+              <option key={v.voiceURI} value={v.voiceURI}>
+                {v.name} ({v.lang})
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
 
       <div ref={logRef} className="chat-log" role="log" aria-live="polite" aria-relevant="additions" tabIndex={0} aria-label={labels.title}>
         <div className="chat-msg chat-msg-ai">
@@ -232,9 +307,10 @@ export default function ChatWindow({ open, onClose, onTour, suggestions, labels,
           id="chat-input"
           ref={inputRef}
           rows={1}
-          value={input}
+          value={stt.listening ? stt.interim : input}
+          readOnly={stt.listening}
           maxLength={MAX_CHARS}
-          placeholder={labels.placeholder}
+          placeholder={stt.listening ? labels.listening : labels.placeholder}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey) {
@@ -244,6 +320,22 @@ export default function ChatWindow({ open, onClose, onTour, suggestions, labels,
           }}
           className="chat-input"
         />
+        {support.stt && (
+          <button
+            type="button"
+            className={`chat-mic ${stt.listening ? "is-listening" : ""}`}
+            aria-pressed={stt.listening}
+            disabled={busy}
+            onClick={toggleMic}
+            data-mic
+          >
+            <span className="sr-only">{stt.listening ? labels.micStop : labels.micStart}</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <rect x="9" y="3" width="6" height="11" rx="3" />
+              <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+            </svg>
+          </button>
+        )}
         {busy ? (
           <button type="button" className="chat-send" onClick={() => void stop()}>
             {labels.stop}
@@ -254,8 +346,19 @@ export default function ChatWindow({ open, onClose, onTour, suggestions, labels,
           </button>
         )}
       </form>
+      {stt.listening && (
+        <p className="sr-only" role="status">
+          {labels.listening}
+        </p>
+      )}
+      {stt.error && (
+        <p className="chat-voice-error" role="alert">
+          {stt.error === "denied" ? labels.micDenied : labels.micFailed}
+        </p>
+      )}
       <p className="chat-foot">
         {labels.disclaimer}
+        {support.stt && <> {labels.voicePrivacy}</>}
         {input.length > MAX_CHARS * 0.8 && (
           <span className="font-mono">
             {" "}
@@ -382,4 +485,9 @@ function A({ href, label }: { href: string; label: string }) {
       {label}
     </a>
   );
+}
+
+/** Texto de un mensaje (sin las partes de herramientas). */
+function textOf(m: UIMessage): string {
+  return m.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
 }

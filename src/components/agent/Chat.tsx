@@ -79,6 +79,15 @@ export function Chat({ locale }: { locale: Locale }) {
         tour: t(COPY.chatTour),
         again: t(COPY.chatAgain),
         suggestions: t(COPY.suggestions),
+        speechLang: t(COPY.speechLang),
+        micStart: t(COPY.micStart),
+        micStop: t(COPY.micStop),
+        listening: t(COPY.listening),
+        readAloud: t(COPY.readAloud),
+        voice: t(COPY.voice),
+        micDenied: t(COPY.micDenied),
+        micFailed: t(COPY.micFailed),
+        voicePrivacy: t(COPY.voicePrivacy),
         mailto: `mailto:${profile.contact.email}`,
       }}
     />
