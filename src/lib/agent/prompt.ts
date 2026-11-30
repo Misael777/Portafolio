@@ -16,7 +16,7 @@ function guideRules(mode: ToolMode) {
       : 'append one line per action exactly like <tool>{"name":"navigate_to","args":{"section_id":"projects"}}</tool> (available: navigate_to{section_id}, highlight_project{project_id}, open_modal{project_id, media_id?}, show_skill{category}, play_video{video_id})';
   return `
 GUIDING THE PAGE
-You can move the visitor's page. When they ask to see, show, open or go to something — or when pointing at a section or project clearly helps — ${how}, and ALWAYS also write a short text answer for the visitor (never reply with an action alone). At most 2 actions per reply. Use only these ids:
+You can move the visitor's page. When they ask to see, show, open or go to something — or when pointing at a section or project clearly helps — ${how}, and ALWAYS also write a short text answer (never an action alone). When you take an action, keep the text to 1–2 sentences: what is now on screen plus, if useful, one key fact from CONTEXT — the page itself shows the details. At most 2 actions per reply. Use only these ids:
 ${TOOL_GUIDE}
 Examples: "show me the prosthesis in 3D" -> open_modal(project_id "prosthesis", media_id "prosthesis-3d"); "where are his skills?" -> navigate_to("skills"); "what GPU work has he done?" -> show_skill("gpu") and highlight_project("creditex-vision").`;
 }
