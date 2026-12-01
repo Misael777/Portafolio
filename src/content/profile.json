@@ -488,6 +488,7 @@
       "id": "nova",
       "featured": true,
       "nda": true,
+      "mediaCleared": true,
       "title": {
         "en": "NOVA — Enterprise AI-Agent Platform",
         "es": "NOVA — Plataforma empresarial de agentes de IA"
@@ -515,8 +516,8 @@
       },
       "results": [],
       "note": {
-        "en": "Architecture, metrics and visuals are under NDA.",
-        "es": "La arquitectura, las métricas y las capturas están bajo NDA."
+        "en": "Internal architecture, client data and metrics are under NDA. The screens shown come from the portal's demo mode with sample data.",
+        "es": "La arquitectura interna, los datos del cliente y las métricas están bajo NDA. Las pantallas que se muestran son del modo demostración del portal, con datos de ejemplo."
       },
       "stack": [
         "RAG",

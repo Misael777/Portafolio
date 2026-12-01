@@ -1,1 +1,341 @@
-{}
+{
+  "construction-erp": [
+    {
+      "id": "01-preventa-embudo",
+      "type": "image",
+      "src": "/media/construction-erp/01-preventa-embudo-1600.webp",
+      "width": 1600,
+      "height": 1000,
+      "srcSet": [
+        {
+          "src": "/media/construction-erp/01-preventa-embudo-1600.webp",
+          "width": 1600
+        },
+        {
+          "src": "/media/construction-erp/01-preventa-embudo-800.webp",
+          "width": 800
+        }
+      ],
+      "alt": {
+        "en": "Pre-sales module of the construction ERP: KPI cards for the sales pipeline, a list of opportunities by stage with probability bars, and side panels for upcoming activities and top opportunities, filled with fictitious demo data.",
+        "es": "Módulo de Pre-Venta del ERP de construcción: tarjetas de indicadores del embudo, lista de oportunidades por etapa con barras de probabilidad y paneles laterales de actividades próximas y mejores oportunidades, con datos ficticios de demostración."
+      }
+    },
+    {
+      "id": "02-obra-cronograma-avance",
+      "type": "image",
+      "src": "/media/construction-erp/02-obra-cronograma-avance-1600.webp",
+      "width": 1600,
+      "height": 1000,
+      "srcSet": [
+        {
+          "src": "/media/construction-erp/02-obra-cronograma-avance-1600.webp",
+          "width": 1600
+        },
+        {
+          "src": "/media/construction-erp/02-obra-cronograma-avance-800.webp",
+          "width": 800
+        }
+      ],
+      "alt": {
+        "en": "Construction schedule of a demo building project: a Gantt chart grouped by work phase, showing actual progress over the plan, a today marker and a summary of delayed, on-time and completed activities.",
+        "es": "Cronograma de una obra de demostración: diagrama de Gantt agrupado por fases que muestra el avance real sobre lo planificado, la línea de hoy y el resumen de actividades atrasadas, en tiempo y completadas."
+      }
+    },
+    {
+      "id": "03-solicitudes-aprobacion",
+      "type": "image",
+      "src": "/media/construction-erp/03-solicitudes-aprobacion-1600.webp",
+      "width": 1600,
+      "height": 1000,
+      "srcSet": [
+        {
+          "src": "/media/construction-erp/03-solicitudes-aprobacion-1600.webp",
+          "width": 1600
+        },
+        {
+          "src": "/media/construction-erp/03-solicitudes-aprobacion-800.webp",
+          "width": 800
+        }
+      ],
+      "alt": {
+        "en": "Transactions list with the approval requests panel open: changes requested by non-admin users, such as a sale price edit shown as old and new value, waiting for an administrator to approve or reject them.",
+        "es": "Lista de transacciones con el panel de solicitudes de aprobación abierto: cambios pedidos por usuarios sin rango de administrador, como la edición de un precio de venta con su valor anterior y nuevo, a la espera de que un administrador los apruebe o rechace."
+      }
+    },
+    {
+      "id": "04-flujo-gasto-aprobacion",
+      "type": "video",
+      "src": "/media/construction-erp/04-flujo-gasto-aprobacion.mp4",
+      "poster": "/media/construction-erp/04-flujo-gasto-aprobacion-poster.webp",
+      "width": 1280,
+      "height": 720,
+      "duration": 40,
+      "alt": {
+        "en": "Screen recording: an expense from a demo project to a supplier is registered with an attached receipt whose amount is read automatically, the receipt is approved, and the new balance appears in the bank account balance chart.",
+        "es": "Grabación de pantalla: se registra un egreso de una obra de demostración a un proveedor con su comprobante adjunto, cuyo monto se lee automáticamente; luego se aprueba el comprobante y el nuevo saldo aparece en la gráfica de saldo de la cuenta bancaria."
+      }
+    },
+    {
+      "id": "05-arquitectura",
+      "type": "image",
+      "src": "/media/construction-erp/05-arquitectura-1600.webp",
+      "width": 1600,
+      "height": 900,
+      "srcSet": [
+        {
+          "src": "/media/construction-erp/05-arquitectura-1600.webp",
+          "width": 1600
+        },
+        {
+          "src": "/media/construction-erp/05-arquitectura-800.webp",
+          "width": 800
+        }
+      ],
+      "alt": {
+        "en": "Architecture diagram: web, Windows and Android clients (SvelteKit + Tauri 2) talk to Supabase with row-level security, while a local MCP server for AI agents, a Cloudflare Worker for fingerprint time clocks and Firebase push notifications connect around it.",
+        "es": "Diagrama de arquitectura: los clientes web, Windows y Android (SvelteKit + Tauri 2) se conectan a Supabase con seguridad por filas, y a su alrededor un servidor MCP local para agentes de IA, un Cloudflare Worker para los huelleros de asistencia y las notificaciones push de Firebase."
+      }
+    },
+    {
+      "id": "06-grafica-saldo-cuenta",
+      "type": "image",
+      "src": "/media/construction-erp/06-grafica-saldo-cuenta-1600.webp",
+      "width": 1600,
+      "height": 900,
+      "srcSet": [
+        {
+          "src": "/media/construction-erp/06-grafica-saldo-cuenta-1600.webp",
+          "width": 1600
+        },
+        {
+          "src": "/media/construction-erp/06-grafica-saldo-cuenta-800.webp",
+          "width": 800
+        }
+      ],
+      "alt": {
+        "en": "Chart.js line chart of a demo bank account's balance over time, from its initial balance through each income and expense, with account and date-range filters.",
+        "es": "Gráfica de líneas (Chart.js) del saldo de una cuenta bancaria de demostración en el tiempo, desde su saldo inicial y con cada ingreso y egreso, con filtros de cuenta y rango de fechas."
+      }
+    }
+  ],
+  "nova": [
+    {
+      "id": "01-nova-kyndryl-agentic-os",
+      "type": "image",
+      "src": "/media/nova/01-nova-kyndryl-agentic-os-1600.webp",
+      "width": 1600,
+      "height": 900,
+      "srcSet": [
+        {
+          "src": "/media/nova/01-nova-kyndryl-agentic-os-1600.webp",
+          "width": 1600
+        },
+        {
+          "src": "/media/nova/01-nova-kyndryl-agentic-os-800.webp",
+          "width": 800
+        }
+      ],
+      "alt": {
+        "en": "Title slide: NOVA, Kyndryl Agentic OS — AI agents that are ready, governed and running",
+        "es": "Portada: NOVA, Kyndryl Agentic OS — agentes de IA listos, gobernados y en marcha"
+      }
+    },
+    {
+      "id": "02-portal-composicion-agente",
+      "type": "image",
+      "src": "/media/nova/02-portal-composicion-agente-1600.webp",
+      "width": 1600,
+      "height": 805,
+      "srcSet": [
+        {
+          "src": "/media/nova/02-portal-composicion-agente-1600.webp",
+          "width": 1600
+        },
+        {
+          "src": "/media/nova/02-portal-composicion-agente-800.webp",
+          "width": 800
+        }
+      ],
+      "alt": {
+        "en": "NOVA portal in demo mode: an agent composed from reviewed building blocks — policies, model, instructions and knowledge — with its monthly cost cap",
+        "es": "Portal NOVA en modo demostración: un agente armado con bloques revisados — políticas, modelo, instrucciones y conocimiento — con su tope de costo mensual"
+      }
+    },
+    {
+      "id": "03-portal-flujo-gobernado",
+      "type": "image",
+      "src": "/media/nova/03-portal-flujo-gobernado-1600.webp",
+      "width": 1600,
+      "height": 805,
+      "srcSet": [
+        {
+          "src": "/media/nova/03-portal-flujo-gobernado-1600.webp",
+          "width": 1600
+        },
+        {
+          "src": "/media/nova/03-portal-flujo-gobernado-800.webp",
+          "width": 800
+        }
+      ],
+      "alt": {
+        "en": "NOVA portal in demo mode: a scheduled workflow on the canvas that checks platform health, summarizes it with an agent and notifies operations",
+        "es": "Portal NOVA en modo demostración: un flujo programado en el lienzo que revisa la salud de la plataforma, la resume con un agente y avisa a operaciones"
+      }
+    },
+    {
+      "id": "04-portal-recorrido-demo",
+      "type": "video",
+      "src": "/media/nova/04-portal-recorrido-demo.mp4",
+      "poster": "/media/nova/04-portal-recorrido-demo-poster.webp",
+      "width": 1280,
+      "height": 644,
+      "duration": 27,
+      "alt": {
+        "en": "Silent walkthrough of the NOVA portal with sample data: agent composition, per-conversation tokens and cost, and a governed workflow",
+        "es": "Recorrido sin audio del portal NOVA con datos de ejemplo: composición de un agente, tokens y costo por conversación, y un flujo gobernado"
+      }
+    }
+  ],
+  "teleios": [
+    {
+      "id": "01-portada",
+      "type": "image",
+      "src": "/media/teleios/01-portada-1600.webp",
+      "width": 1600,
+      "height": 900,
+      "srcSet": [
+        {
+          "src": "/media/teleios/01-portada-1600.webp",
+          "width": 1600
+        },
+        {
+          "src": "/media/teleios/01-portada-800.webp",
+          "width": 800
+        }
+      ],
+      "alt": {
+        "en": "TELEIOS logo next to the app's 'Mind of Christ' screen, a graph linking journal reactions to scripture-based statements on the theme of love.",
+        "es": "Logo de TELEIOS junto a la pantalla «Mente de Cristo» de la app, un grafo que vincula reacciones de la bitácora con afirmaciones de la Escritura sobre el amor."
+      }
+    },
+    {
+      "id": "02-recorrido-demo",
+      "type": "video",
+      "src": "/media/teleios/02-recorrido-demo.mp4",
+      "poster": "/media/teleios/02-recorrido-demo-poster.webp",
+      "width": 1280,
+      "height": 690,
+      "duration": 45,
+      "alt": {
+        "en": "Walkthrough of the Windows app with fictitious demo data: loading the demo, the Mind of Christ graph, beliefs, a guided devotional, the emotion-filter-peace flow and the anonymous group statistics.",
+        "es": "Recorrido de la app en Windows con datos de demostración ficticios: carga de la demo, grafo Mente de Cristo, creencias, devocional guiado, flujo emoción-filtro-paz y estadísticas anónimas por grupo."
+      }
+    },
+    {
+      "id": "03-mente-de-cristo",
+      "type": "image",
+      "src": "/media/teleios/03-mente-de-cristo-1582.webp",
+      "width": 1582,
+      "height": 852,
+      "srcSet": [
+        {
+          "src": "/media/teleios/03-mente-de-cristo-1582.webp",
+          "width": 1582
+        },
+        {
+          "src": "/media/teleios/03-mente-de-cristo-800.webp",
+          "width": 800
+        }
+      ],
+      "alt": {
+        "en": "Mind of Christ screen: journal reactions (blue) and scripture-based statements (gold) on the theme of love, with lines where the on-device judge found confirmation or contradiction.",
+        "es": "Pantalla Mente de Cristo: reacciones de la bitácora (azul) y afirmaciones de la Escritura (dorado) sobre el amor, con líneas donde el juez local encontró confirmación o contradicción."
+      }
+    },
+    {
+      "id": "04-eklesias-por-grupos",
+      "type": "image",
+      "src": "/media/teleios/04-eklesias-por-grupos-1582.webp",
+      "width": 1582,
+      "height": 852,
+      "srcSet": [
+        {
+          "src": "/media/teleios/04-eklesias-por-grupos-1582.webp",
+          "width": 1582
+        },
+        {
+          "src": "/media/teleios/04-eklesias-por-grupos-800.webp",
+          "width": 800
+        }
+      ],
+      "alt": {
+        "en": "Group study screen with fictitious data: average stance per small group and area, with groups under five participants hidden to protect anonymity.",
+        "es": "Pantalla de estudio por grupos con datos ficticios: postura media por grupo y área, ocultando los grupos con menos de cinco participantes para proteger el anonimato."
+      }
+    },
+    {
+      "id": "05-aluvion-de-la-praxis",
+      "type": "image",
+      "src": "/media/teleios/05-aluvion-de-la-praxis-1582.webp",
+      "width": 1582,
+      "height": 852,
+      "srcSet": [
+        {
+          "src": "/media/teleios/05-aluvion-de-la-praxis-1582.webp",
+          "width": 1582
+        },
+        {
+          "src": "/media/teleios/05-aluvion-de-la-praxis-800.webp",
+          "width": 800
+        }
+      ],
+      "alt": {
+        "en": "Alluvial chart of the demo journal: from emotion, to the filter used to react, to the peace felt afterwards; band width is the number of entries.",
+        "es": "Diagrama aluvial de la bitácora de demo: de la emoción al filtro con que se reaccionó y a la paz posterior; el grosor es la cantidad de registros."
+      }
+    },
+    {
+      "id": "06-ml-linea-base-pares-minimos",
+      "type": "image",
+      "src": "/media/teleios/06-ml-linea-base-pares-minimos-1600.webp",
+      "width": 1600,
+      "height": 900,
+      "srcSet": [
+        {
+          "src": "/media/teleios/06-ml-linea-base-pares-minimos-1600.webp",
+          "width": 1600
+        },
+        {
+          "src": "/media/teleios/06-ml-linea-base-pares-minimos-800.webp",
+          "width": 800
+        }
+      ],
+      "alt": {
+        "en": "Baseline on a Spanish minimal-pairs test: an NLI cross-encoder (mDeBERTa) versus two sentence-embedding models at joining paraphrases and separating opposite statements.",
+        "es": "Línea base en un test de pares mínimos en español: un cross-encoder NLI (mDeBERTa) frente a dos modelos de embeddings al juntar paráfrasis y separar afirmaciones opuestas."
+      }
+    },
+    {
+      "id": "07-ml-espacio-contrastivo",
+      "type": "image",
+      "src": "/media/teleios/07-ml-espacio-contrastivo-1600.webp",
+      "width": 1600,
+      "height": 900,
+      "srcSet": [
+        {
+          "src": "/media/teleios/07-ml-espacio-contrastivo-1600.webp",
+          "width": 1600
+        },
+        {
+          "src": "/media/teleios/07-ml-espacio-contrastivo-800.webp",
+          "width": 800
+        }
+      ],
+      "alt": {
+        "en": "PCA of a contrastive embedding space for synthetic reasoning chains: true chain labels on the left, clusters from a signed graph on the right.",
+        "es": "PCA de un espacio de embeddings contrastivo con cadenas de razonamiento sintéticas: a la izquierda la cadena verdadera, a la derecha los grupos de un grafo con signo."
+      }
+    }
+  ]
+}

@@ -49,10 +49,10 @@ for (const id of Object.values(models).flat().map((m) => m.id)) {
 
 /**
  * Media de un proyecto: primero los modelos 3D, luego imágenes y videos.
- * Los proyectos bajo NDA nunca muestran media, aunque exista.
+ * Los proyectos bajo NDA no muestran media, salvo la revisada y aprobada (`mediaCleared`).
  */
 export function mediaFor(project: Project): MediaItem[] {
-  if (project.nda) return [];
+  if (project.nda && !project.mediaCleared) return [];
   return [...(models[project.id] ?? []), ...(manifest[project.id] ?? [])];
 }
 

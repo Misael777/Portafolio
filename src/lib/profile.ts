@@ -72,6 +72,8 @@ const Project = z.object({
   repo: z.url().optional(),
   /** Bajo NDA: nunca se muestra media aunque exista en la carpeta. */
   nda: z.boolean().optional(),
+  /** NDA con material revisado a mano y aprobado para publicar (solo modo demo / datos de ejemplo). */
+  mediaCleared: z.boolean().optional(),
   /** Invención sin patente / reservado: muestra la nota y no enlaza repos. */
   confidential: z.boolean().optional(),
   note: Localized.optional(),

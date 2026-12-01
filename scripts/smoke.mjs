@@ -139,9 +139,10 @@ await run("desktop", { viewport: { width: 1440, height: 900 } }, async (page) =>
 
   await page.locator('[data-open-project="nova"]').click();
   await dialog.waitFor({ state: "visible" });
-  check("[projects] NOVA (NDA) sin galería y con aviso", (await dialog.locator(".gallery-stage").count()) === 0 && (await dialog.getByText("Under NDA").count()) > 0);
+  // NOVA sigue bajo NDA (aviso visible), pero publica solo el material revisado del modo demostración
+  check("[projects] NOVA (NDA) con aviso y galería aprobada", (await dialog.locator(".gallery-stage").count()) > 0 && (await dialog.getByText("Under NDA").count()) > 0);
   await page.keyboard.press("Escape");
-  check("[projects] ninguna petición a /media/nova/", !mediaRequests.some((u) => u.includes("/media/nova/")));
+  check("[projects] nunca se pide media sin procesar (/media/raw/)", !mediaRequests.some((u) => u.includes("/media/raw/")));
 
   // --- Sprint 4: visor 3D ---
   const explore = page.locator('[data-media="prosthesis-3d"]');
