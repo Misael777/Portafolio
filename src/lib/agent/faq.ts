@@ -21,20 +21,20 @@ export const FAQS: Faq[] = [
     id: "what-does-he-do",
     q: { en: "What does Misael do?", es: "¿A qué se dedica Misael?" },
     a: {
-      en: `${p.heroSummary.en}\n\nToday he is ${kyndryl.role.en} at ${kyndryl.org}. Before that he spent over two years in industrial AI at Creditex (computer vision on NVIDIA GPUs, production scheduling).`,
-      es: `${p.heroSummary.es}\n\nHoy es ${kyndryl.role.es} en ${kyndryl.org}. Antes pasó más de dos años en IA industrial en Creditex (visión por computadora en GPUs NVIDIA, planificación de producción).`,
+      en: `${p.heroSummary.en}\n\nToday he is ${kyndryl.role.en} at ${kyndryl.org.en}. Before that he spent over two years in industrial AI at Creditex (computer vision on NVIDIA GPUs, production scheduling).`,
+      es: `${p.heroSummary.es}\n\nHoy es ${kyndryl.role.es} en ${kyndryl.org.es}. Antes pasó más de dos años en IA industrial en Creditex (visión por computadora en GPUs NVIDIA, planificación de producción).`,
     },
   },
   {
     id: "nova",
     q: { en: "What is NOVA?", es: "¿Qué es NOVA?" },
     a: {
-      en: `NOVA (Next-gen Operation Visibility & AI-driven Automation) is the platform Misael works on at ${kyndryl.org}. ${nova.problem.en}
+      en: `NOVA (Next-gen Operation Visibility & AI-driven Automation) is the platform Misael works on at ${kyndryl.org.en}. ${nova.problem.en}
 
 ${nova.solution.en}
 
 ${nova.note?.en ?? ""}`,
-      es: `NOVA (Next-gen Operation Visibility & AI-driven Automation) es la plataforma en la que Misael trabaja en ${kyndryl.org}. ${nova.problem.es}
+      es: `NOVA (Next-gen Operation Visibility & AI-driven Automation) es la plataforma en la que Misael trabaja en ${kyndryl.org.es}. ${nova.problem.es}
 
 ${nova.solution.es}
 

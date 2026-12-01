@@ -61,7 +61,7 @@ export function personJsonLd(locale: Locale) {
     sameAs: [p.contact.github, p.contact.linkedin].filter(Boolean),
     address: { "@type": "PostalAddress", addressLocality: "Lima", addressCountry: "PE" },
     // solo la empresa, sin la cuenta/cliente (regla de confidencialidad)
-    worksFor: { "@type": "Organization", name: current.org.split(" — ")[0] },
+    worksFor: { "@type": "Organization", name: current.org.en.split(" — ")[0] },
     alumniOf: { "@type": "CollegeOrUniversity", name: "Pontificia Universidad Católica del Perú" },
     knowsAbout: p.skills.map((s) => s.title.en),
   };

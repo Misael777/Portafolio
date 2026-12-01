@@ -84,7 +84,7 @@ export function ProjectDialog({ items, locale, labels }: { items: DialogProject[
                 {p.title[locale]}
               </h2>
               <p className="mt-1 text-sm text-accent">
-                {p.org} · <span className="text-muted">{p.period[locale]}</span> · <span className="text-muted">{p.status[locale]}</span>
+                {p.org[locale]} · <span className="text-muted">{p.period[locale]}</span> · <span className="text-muted">{p.status[locale]}</span>
               </p>
             </div>
             <button type="button" onClick={close} className="dialog-close" autoFocus>

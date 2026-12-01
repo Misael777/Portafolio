@@ -16,10 +16,10 @@ export function Experience({ locale }: { locale: Locale }) {
                 <header className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
                   <div>
                     <h3 className="text-xl font-semibold text-fg">{job.role[locale]}</h3>
-                    <p className="mt-1 font-medium text-accent">{job.org}</p>
+                    <p className="mt-1 font-medium text-accent">{job.org[locale]}</p>
                   </div>
                   <p className="shrink-0 font-mono text-xs tracking-wider text-muted uppercase sm:pt-1.5">
-                    <time dateTime={job.start}>{job.period[locale]}</time> · {job.location}
+                    <time dateTime={job.start}>{job.period[locale]}</time> · {job.location[locale]}
                   </p>
                 </header>
                 <ul className="mt-5 space-y-2.5">

@@ -50,7 +50,7 @@ function FeaturedCard({ project, locale, index }: Props & { index: number }) {
           {project.title[locale]}
         </h3>
         <p className="mt-1 text-sm text-accent">
-          {project.org} · <span className="text-muted">{project.period[locale]}</span>
+          {project.org[locale]} · <span className="text-muted">{project.period[locale]}</span>
         </p>
 
         <dl className="mt-5 space-y-3 text-[0.95rem] leading-relaxed">
@@ -103,7 +103,7 @@ function CompactCard({ project, locale }: Props) {
         {project.title[locale]}
       </h3>
       <p className="mt-1 text-xs text-muted">
-        {project.org} · {project.period[locale]}
+        {project.org[locale]} · {project.period[locale]}
       </p>
       <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[#b7c3d4]">{project.problem[locale]}</p>
       <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={t(COPY.stack)}>
