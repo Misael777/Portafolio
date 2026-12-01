@@ -22,8 +22,8 @@ export function Chat({ locale }: { locale: Locale }) {
       title: t(COPY.tourExperienceTitle),
       text:
         locale === "es"
-          ? `${kyndryl.role.es} en ${kyndryl.org} (${kyndryl.period.es}), donde trabaja en NOVA. Antes: ${creditex.role.es} en ${creditex.org} (${creditex.period.es}).`
-          : `${kyndryl.role.en} at ${kyndryl.org} (${kyndryl.period.en}), working on NOVA. Before: ${creditex.role.en} at ${creditex.org} (${creditex.period.en}).`,
+          ? `${kyndryl.role.es} en ${kyndryl.org.es} (${kyndryl.period.es}), donde trabaja en NOVA. Antes: ${creditex.role.es} en ${creditex.org.es} (${creditex.period.es}).`
+          : `${kyndryl.role.en} at ${kyndryl.org.en} (${kyndryl.period.en}), working on NOVA. Before: ${creditex.role.en} at ${creditex.org.en} (${creditex.period.en}).`,
       action: { name: "navigate_to", args: { section_id: "experience" } },
     },
     {

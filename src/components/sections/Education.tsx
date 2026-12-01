@@ -18,7 +18,7 @@ export function Education({ locale }: { locale: Locale }) {
             >
               <p className="font-mono text-[0.7rem] tracking-[0.2em] text-accent-3 uppercase">{t(COPY.kind[e.kind])}</p>
               <h3 className="mt-2 text-lg font-semibold leading-snug text-fg">{e.title[locale]}</h3>
-              <p className="mt-1 text-sm text-accent">{e.org}</p>
+              <p className="mt-1 text-sm text-accent">{e.org[locale]}</p>
               <p className="mt-1 font-mono text-xs text-muted">{e.period[locale]}</p>
               {e.highlights.length > 0 && (
                 <ul className="mt-4 space-y-2">

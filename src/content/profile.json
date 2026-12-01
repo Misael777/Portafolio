@@ -234,13 +234,19 @@
         "en": "Innovation & Automation Specialist",
         "es": "Especialista en Innovación y Automatización"
       },
-      "org": "Kyndryl — Interbank Account (via CINTE)",
+      "org": {
+        "en": "Kyndryl — Interbank Account (via CINTE)",
+        "es": "Kyndryl — cuenta Interbank (vía CINTE)"
+      },
       "period": {
         "en": "Jan 2026 – Present",
         "es": "ene 2026 – actualidad"
       },
       "start": "2026-01",
-      "location": "Peru",
+      "location": {
+        "en": "Peru",
+        "es": "Perú"
+      },
       "highlights": [
         {
           "en": "Contribute to NOVA (Next-gen Operation Visibility & AI-driven Automation), an enterprise AI-agent ecosystem for banking operations focused on intelligent automation, knowledge retrieval and operational visibility.",
@@ -292,13 +298,19 @@
         "en": "Data Analyst — Industrial AI & Automation",
         "es": "Analista de Datos — IA Industrial y Automatización"
       },
-      "org": "Creditex S.A.A.",
+      "org": {
+        "en": "Creditex S.A.A.",
+        "es": "Creditex S.A.A."
+      },
       "period": {
         "en": "Aug 2023 – Dec 2025",
         "es": "ago 2023 – dic 2025"
       },
       "start": "2023-08",
-      "location": "Peru",
+      "location": {
+        "en": "Peru",
+        "es": "Perú"
+      },
       "highlights": [
         {
           "en": "Developed data-driven and AI-powered solutions for textile manufacturing, combining computer vision, GPU programming, industrial optimization and production analytics.",
@@ -345,7 +357,10 @@
         "en": "B.Sc. Mechatronics Engineering",
         "es": "Ingeniería Mecatrónica"
       },
-      "org": "Pontificia Universidad Católica del Perú (PUCP)",
+      "org": {
+        "en": "Pontificia Universidad Católica del Perú (PUCP)",
+        "es": "Pontificia Universidad Católica del Perú (PUCP)"
+      },
       "period": {
         "en": "Mar 2017 – Mar 2024",
         "es": "mar 2017 – mar 2024"
@@ -369,7 +384,10 @@
         "en": "Thesis — Prosthetic shoulder joint based on parallel robotics",
         "es": "Tesis — Articulación protésica de hombro basada en robótica paralela"
       },
-      "org": "PUCP · advisor: Dante Elías Giordano",
+      "org": {
+        "en": "PUCP · advisor: Dante Elías Giordano",
+        "es": "PUCP · asesor: Dante Elías Giordano"
+      },
       "period": {
         "en": "Oct 2024",
         "es": "oct 2024"
@@ -402,7 +420,10 @@
         "en": "Research / Engineering Contributor",
         "es": "Investigador / Contribuidor de ingeniería"
       },
-      "org": "GIRAB — Applied Robotics & Biomechanics Research Group",
+      "org": {
+        "en": "GIRAB — Applied Robotics & Biomechanics Research Group",
+        "es": "GIRAB — Grupo de Investigación en Robótica Aplicada y Biomecánica"
+      },
       "period": {
         "en": "Jan 2022 – Jan 2024",
         "es": "ene 2022 – ene 2024"
@@ -428,7 +449,10 @@
         "en": "Robotic Shoulder Prosthesis — Parallel Mechanism",
         "es": "Prótesis robótica de hombro — mecanismo paralelo"
       },
-      "org": "PUCP · GIRAB",
+      "org": {
+        "en": "PUCP · GIRAB",
+        "es": "PUCP · GIRAB"
+      },
       "period": {
         "en": "2022 – 2024",
         "es": "2022 – 2024"
@@ -493,7 +517,10 @@
         "en": "NOVA — Enterprise AI-Agent Platform",
         "es": "NOVA — Plataforma empresarial de agentes de IA"
       },
-      "org": "Kyndryl — Interbank Account (via CINTE)",
+      "org": {
+        "en": "Kyndryl — Interbank Account (via CINTE)",
+        "es": "Kyndryl — cuenta Interbank (vía CINTE)"
+      },
       "period": {
         "en": "2026 – present",
         "es": "2026 – actualidad"
@@ -538,7 +565,10 @@
         "en": "Industrial Vision — Textile Defect Inspection",
         "es": "Visión industrial — inspección de defectos textiles"
       },
-      "org": "Creditex S.A.A.",
+      "org": {
+        "en": "Creditex S.A.A.",
+        "es": "Creditex S.A.A."
+      },
       "period": {
         "en": "2023 – 2025",
         "es": "2023 – 2025"
@@ -584,7 +614,10 @@
         "en": "Construction ERP — Desktop & Web, in Production",
         "es": "ERP para constructora — escritorio y web, en producción"
       },
-      "org": "Freelance · construction company",
+      "org": {
+        "en": "Freelance · construction company",
+        "es": "Freelance · empresa constructora"
+      },
       "period": {
         "en": "2026",
         "es": "2026"
@@ -647,7 +680,10 @@
         "en": "TELEIOS — Private, On-Device AI App",
         "es": "TELEIOS — App con IA privada en el dispositivo"
       },
-      "org": "Personal project",
+      "org": {
+        "en": "Personal project",
+        "es": "Proyecto personal"
+      },
       "period": {
         "en": "2026",
         "es": "2026"
@@ -711,7 +747,10 @@
         "en": "Smart Garment — Posture-Sensing Shirt",
         "es": "Prenda inteligente — polo que sensa la postura"
       },
-      "org": "Personal R&D · own invention",
+      "org": {
+        "en": "Personal R&D · own invention",
+        "es": "I+D personal · invención propia"
+      },
       "period": {
         "en": "2026",
         "es": "2026"
@@ -759,7 +798,10 @@
         "en": "Genetic-Algorithm Production Scheduling",
         "es": "Planificación de producción con algoritmos genéticos"
       },
-      "org": "Creditex S.A.A.",
+      "org": {
+        "en": "Creditex S.A.A.",
+        "es": "Creditex S.A.A."
+      },
       "period": {
         "en": "2024 – 2025",
         "es": "2024 – 2025"
@@ -805,7 +847,10 @@
         "en": "Applied LLM Agents — RAG Platform & School Assistant",
         "es": "Agentes LLM aplicados — plataforma RAG y asistente escolar"
       },
-      "org": "Freelance & personal",
+      "org": {
+        "en": "Freelance & personal",
+        "es": "Freelance y proyectos personales"
+      },
       "period": {
         "en": "2025 – 2026",
         "es": "2025 – 2026"
@@ -853,7 +898,10 @@
         "en": "POS → Accounting Integration Service",
         "es": "Servicio de integración POS → contabilidad"
       },
-      "org": "Freelance · restaurant",
+      "org": {
+        "en": "Freelance · restaurant",
+        "es": "Freelance · restaurante"
+      },
       "period": {
         "en": "2025 – 2026",
         "es": "2025 – 2026"
@@ -890,7 +938,10 @@
         "en": "Auto-Annotation Agents for CVAT",
         "es": "Agentes de auto-anotación para CVAT"
       },
-      "org": "Personal R&D",
+      "org": {
+        "en": "Personal R&D",
+        "es": "I+D personal"
+      },
       "period": {
         "en": "2026",
         "es": "2026"
@@ -928,7 +979,10 @@
         "en": "Crypto Trading Research Bot",
         "es": "Bot de investigación de trading cripto"
       },
-      "org": "Personal project",
+      "org": {
+        "en": "Personal project",
+        "es": "Proyecto personal"
+      },
       "period": {
         "en": "2025",
         "es": "2025"

@@ -38,9 +38,9 @@ function profileChunks(): Chunk[] {
   for (const e of p.experience) {
     out.push({
       id: `experience-${e.id}`,
-      title: `Experience — ${e.role.en} at ${e.org}`,
+      title: `Experience — ${e.role.en} at ${e.org.en}`,
       target: "experience",
-      text: [`${both(e.role)} — ${e.org} (${both(e.period)}, ${e.location}).`, ...e.highlights.map((h) => h.en), `Tags: ${list(e.tags)}.`].join(" "),
+      text: [`${both(e.role)} — ${both(e.org)} (${both(e.period)}, ${both(e.location)}).`, ...e.highlights.map((h) => h.en), `Tags: ${list(e.tags)}.`].join(" "),
     });
   }
   for (const ed of p.education) {
@@ -48,7 +48,7 @@ function profileChunks(): Chunk[] {
       id: `education-${ed.id}`,
       title: `Education — ${ed.title.en}`,
       target: "education",
-      text: [`${both(ed.title)} — ${ed.org} (${both(ed.period)}).`, ...ed.highlights.map((h) => h.en)].join(" "),
+      text: [`${both(ed.title)} — ${both(ed.org)} (${both(ed.period)}).`, ...ed.highlights.map((h) => h.en)].join(" "),
     });
   }
   for (const pr of p.projects) {
@@ -61,7 +61,7 @@ function profileChunks(): Chunk[] {
       title: `Project — ${pr.title.en}`,
       target: pr.id,
       text: [
-        `${both(pr.title)}. ${pr.org} · ${both(pr.period)} · ${both(pr.category)} · ${both(pr.status)}.`,
+        `${both(pr.title)}. ${both(pr.org)} · ${both(pr.period)} · ${both(pr.category)} · ${both(pr.status)}.`,
         ...flags,
         `Problem: ${pr.problem.en}`,
         `Solution: ${pr.solution.en}`,
@@ -84,8 +84,8 @@ export const DIGEST = (() => {
   const p = profile;
   return [
     `${p.name} — ${p.role}. ${p.summary.en} ${both(p.availability)}. Contact: ${p.contact.email} · ${p.contact.github}.`,
-    `Experience: ${p.experience.map((e) => `${e.role.en} at ${e.org} (${e.period.en})`).join("; ")}.`,
-    `Education: ${p.education.map((e) => `${e.title.en} — ${e.org} (${e.period.en})`).join("; ")}.`,
+    `Experience: ${p.experience.map((e) => `${e.role.en} at ${e.org.en} (${e.period.en})`).join("; ")}.`,
+    `Education: ${p.education.map((e) => `${e.title.en} — ${e.org.en} (${e.period.en})`).join("; ")}.`,
     `Projects (${p.projects.length}): ${p.projects
       .map((pr) => `${pr.title.en} [${pr.category.en}${pr.nda ? ", under NDA" : ""}${pr.confidential ? ", confidential" : ""}]`)
       .join("; ")}.`,

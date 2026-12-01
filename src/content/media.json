@@ -119,6 +119,21 @@
       }
     }
   ],
+  "creditex-vision": [
+    {
+      "id": "01-deteccion-y-mapa-de-corte",
+      "type": "video",
+      "src": "/media/creditex-vision/01-deteccion-y-mapa-de-corte.mp4",
+      "poster": "/media/creditex-vision/01-deteccion-y-mapa-de-corte-poster.webp",
+      "width": 1280,
+      "height": 594,
+      "duration": 49,
+      "alt": {
+        "en": "Silent screen recording: the model marks defects with boxes on fabric images in real time, then a cutting-map dashboard plots every detected defect along the roll by width and length, with the crop, confidence score and defect code of each one. Lot and article codes are blurred.",
+        "es": "Grabación de pantalla sin audio: el modelo marca con cajas los defectos sobre imágenes de la tela en tiempo real y luego un panel de mapa de corte ubica cada defecto detectado a lo largo del rollo por ancho y largo, con el recorte, la confianza y el código de falla de cada uno. Los códigos de lote y artículo están difuminados."
+      }
+    }
+  ],
   "nova": [
     {
       "id": "01-nova-kyndryl-agentic-os",
