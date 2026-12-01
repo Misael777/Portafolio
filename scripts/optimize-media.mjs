@@ -58,10 +58,10 @@ const manifest = {};
 const warnings = [];
 let totalBytes = 0;
 
-// Proyectos bajo NDA: NUNCA se procesan. Todo lo que está en public/ se puede descargar por URL,
+// Proyectos bajo NDA: no se procesan, salvo los marcados con mediaCleared (material revisado a mano). Todo lo que está en public/ se puede descargar por URL,
 // así que ocultarlo en la interfaz no basta: no debe existir en public/media/.
 const profile = JSON.parse(readFileSync(join(ROOT, "src/content/profile.json"), "utf8"));
-const NDA = new Set(profile.projects.filter((p) => p.nda).map((p) => p.id));
+const NDA = new Set(profile.projects.filter((p) => p.nda && !p.mediaCleared).map((p) => p.id));
 const KNOWN = new Set(profile.projects.map((p) => p.id));
 for (const id of NDA) rmSync(join(OUT, id), { recursive: true, force: true });
 

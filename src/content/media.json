@@ -1,1 +1,80 @@
-{}
+{
+  "nova": [
+    {
+      "id": "01-nova-kyndryl-agentic-os",
+      "type": "image",
+      "src": "/media/nova/01-nova-kyndryl-agentic-os-1600.webp",
+      "width": 1600,
+      "height": 900,
+      "srcSet": [
+        {
+          "src": "/media/nova/01-nova-kyndryl-agentic-os-1600.webp",
+          "width": 1600
+        },
+        {
+          "src": "/media/nova/01-nova-kyndryl-agentic-os-800.webp",
+          "width": 800
+        }
+      ],
+      "alt": {
+        "en": "Title slide: NOVA, Kyndryl Agentic OS — AI agents that are ready, governed and running",
+        "es": "Portada: NOVA, Kyndryl Agentic OS — agentes de IA listos, gobernados y en marcha"
+      }
+    },
+    {
+      "id": "02-portal-composicion-agente",
+      "type": "image",
+      "src": "/media/nova/02-portal-composicion-agente-1600.webp",
+      "width": 1600,
+      "height": 805,
+      "srcSet": [
+        {
+          "src": "/media/nova/02-portal-composicion-agente-1600.webp",
+          "width": 1600
+        },
+        {
+          "src": "/media/nova/02-portal-composicion-agente-800.webp",
+          "width": 800
+        }
+      ],
+      "alt": {
+        "en": "NOVA portal in demo mode: an agent composed from reviewed building blocks — policies, model, instructions and knowledge — with its monthly cost cap",
+        "es": "Portal NOVA en modo demostración: un agente armado con bloques revisados — políticas, modelo, instrucciones y conocimiento — con su tope de costo mensual"
+      }
+    },
+    {
+      "id": "03-portal-flujo-gobernado",
+      "type": "image",
+      "src": "/media/nova/03-portal-flujo-gobernado-1600.webp",
+      "width": 1600,
+      "height": 805,
+      "srcSet": [
+        {
+          "src": "/media/nova/03-portal-flujo-gobernado-1600.webp",
+          "width": 1600
+        },
+        {
+          "src": "/media/nova/03-portal-flujo-gobernado-800.webp",
+          "width": 800
+        }
+      ],
+      "alt": {
+        "en": "NOVA portal in demo mode: a scheduled workflow on the canvas that checks platform health, summarizes it with an agent and notifies operations",
+        "es": "Portal NOVA en modo demostración: un flujo programado en el lienzo que revisa la salud de la plataforma, la resume con un agente y avisa a operaciones"
+      }
+    },
+    {
+      "id": "04-portal-recorrido-demo",
+      "type": "video",
+      "src": "/media/nova/04-portal-recorrido-demo.mp4",
+      "poster": "/media/nova/04-portal-recorrido-demo-poster.webp",
+      "width": 1280,
+      "height": 644,
+      "duration": 27,
+      "alt": {
+        "en": "Silent walkthrough of the NOVA portal with sample data: agent composition, per-conversation tokens and cost, and a governed workflow",
+        "es": "Recorrido sin audio del portal NOVA con datos de ejemplo: composición de un agente, tokens y costo por conversación, y un flujo gobernado"
+      }
+    }
+  ]
+}
