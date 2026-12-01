@@ -149,7 +149,7 @@ export async function POST(req: Request) {
   const modelMessages = await convertToModelMessages(messages);
   const attempts = mock ? [{ id: "mock", model: await mockModel(chunks.map((c) => c.title), question) }] : chain!;
 
-  const run = (model: LanguageModel) =>
+  const run = (model: LanguageModel, signal: AbortSignal) =>
     toUIMessageStream({
       stream: streamText({
         model,
@@ -160,7 +160,7 @@ export async function POST(req: Request) {
         temperature: 0.2,
         maxOutputTokens: 600,
         maxRetries: 0, // los reintentos son con OTRO modelo gratuito (abajo), no con el mismo
-        abortSignal: req.signal,
+        abortSignal: signal,
       }).stream,
       sendReasoning: false, // el razonamiento interno del modelo no se muestra
       onError: (error) => {
@@ -172,35 +172,72 @@ export async function POST(req: Request) {
   return createUIMessageStreamResponse({ stream: await firstWorkingStream(attempts, run, req.signal) });
 }
 
+/** Tiempo máximo de un modelo para empezar a responder; después se corta y se prueba el siguiente. */
+const FIRST_CONTENT_MS = 12_000;
+/** Tope total de la búsqueda de un modelo que responda (el visitante no espera más que esto). */
+const TOTAL_BUDGET_MS = 40_000;
+
+/** Stream que solo informa un error: el cliente muestra "modelo ocupado, intenta de nuevo". */
+const errorStream = () =>
+  new ReadableStream<UIMessageChunk>({
+    start(controller) {
+      controller.enqueue({ type: "start" });
+      controller.enqueue({ type: "error", errorText: "upstream_error" });
+      controller.close();
+    },
+  });
+
 /**
  * Reintentos con distintos modelos gratuitos: lee cada stream hasta su primer contenido útil.
- * Si antes de eso llega un error (429 del modelo, proveedor caído…), lo descarta y prueba el
- * siguiente. Una vez que empezó a responder, el stream se entrega tal cual al visitante.
+ * Si antes de eso llega un error (429, proveedor caído…) o pasan FIRST_CONTENT_MS sin texto
+ * (proveedor colgado), corta esa petición y prueba el siguiente. Una vez que empezó a
+ * responder, el stream se entrega tal cual al visitante.
  */
 async function firstWorkingStream(
   attempts: { id: string; model: LanguageModel }[],
-  run: (m: LanguageModel) => ReadableStream<UIMessageChunk>,
+  run: (m: LanguageModel, signal: AbortSignal) => ReadableStream<UIMessageChunk>,
   signal: AbortSignal,
 ): Promise<ReadableStream<UIMessageChunk>> {
+  const started = Date.now();
   for (const [i, { id, model }] of attempts.entries()) {
-    const reader = run(model).getReader();
+    const left = TOTAL_BUDGET_MS - (Date.now() - started);
+    if (left <= 0 || signal.aborted) break;
+    const attempt = new AbortController();
+    const reader = run(model, AbortSignal.any([signal, attempt.signal])).getReader();
     const buffered: UIMessageChunk[] = [];
     let failed = false;
+    let answered = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const timeout = new Promise<"timeout">((r) => (timer = setTimeout(() => r("timeout"), Math.min(FIRST_CONTENT_MS, left))));
     for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      buffered.push(value);
-      if (value.type === "error") {
+      const next = await Promise.race([reader.read(), timeout]);
+      if (next === "timeout") {
+        console.warn(`[chat] ${id} no respondió en ${Math.round(Math.min(FIRST_CONTENT_MS, left) / 1000)} s`);
+        attempt.abort();
         failed = true;
         break;
       }
-      if (value.type === "text-delta" || value.type === "tool-input-available") break;
+      if (next.done) {
+        // terminó sin texto ni acción (p. ej. gastó todos los tokens razonando): cuenta como fallo
+        if (!answered) failed = true;
+        break;
+      }
+      buffered.push(next.value);
+      if (next.value.type === "error") {
+        failed = true;
+        break;
+      }
+      if (next.value.type === "text-delta" || next.value.type === "tool-input-available") {
+        answered = true;
+        break;
+      }
     }
-    const last = i === attempts.length - 1;
-    if (failed && !last && !signal.aborted) {
-      console.warn(`[chat] ${id} falló; pruebo el siguiente modelo gratuito`);
+    clearTimeout(timer);
+    if (failed) {
       void reader.cancel().catch(() => {});
-      await new Promise((r) => setTimeout(r, 600 * (i + 1)));
+      if (i === attempts.length - 1 || signal.aborted) break;
+      console.warn(`[chat] ${id} falló; pruebo el siguiente modelo gratuito`);
+      await new Promise((r) => setTimeout(r, 300));
       continue;
     }
     return new ReadableStream<UIMessageChunk>({
@@ -216,5 +253,5 @@ async function firstWorkingStream(
       cancel: () => reader.cancel(),
     });
   }
-  throw new Error("sin modelos");
+  return errorStream();
 }
