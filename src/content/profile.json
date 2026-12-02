@@ -153,6 +153,7 @@
         "Deep Q-Learning / Reinforcement Learning",
         "Genetic algorithms",
         "Predictive modeling",
+        "Clustering",
         "On-device ONNX models"
       ],
       "source": "CV · Machine Learning + repo teleios/ml"
@@ -184,13 +185,14 @@
       "items": [
         "SQL Server",
         "PostgreSQL & Supabase",
+        "PySpark · ETL/ELT pipelines",
         "IBM AS/400 / iSeries",
         "Control-M",
         "CA Service Desk Manager",
         "Mainframe environments",
         "ODBC / industrial databases"
       ],
-      "source": "CV · Data & Enterprise + repo ConstruniERP"
+      "source": "CV · Data & Enterprise + repo ConstruniERP + confirmado por Misael (PySpark/ETL en Creditex)"
     },
     {
       "id": "software",
@@ -329,12 +331,12 @@
           "es": "Diseñé la planificación de producción con algoritmos genéticos para 28 máquinas de hilatura continua, modelando etapas interconectadas y restricciones operativas."
         },
         {
-          "en": "Built industrial data processing and visualization with Python, Dash, SQL Server, PostgreSQL, Grafana and an AWS Lambda ETL.",
-          "es": "Construí procesamiento y visualización de datos industriales con Python, Dash, SQL Server, PostgreSQL, Grafana y un ETL en AWS Lambda."
+          "en": "Built ETL pipelines and industrial data processing with Python, PySpark and SQL (SQL Server, PostgreSQL), plus an AWS Lambda ETL, feeding Dash and Grafana dashboards for production monitoring.",
+          "es": "Construí pipelines ETL y procesamiento de datos industriales con Python, PySpark y SQL (SQL Server, PostgreSQL), además de un ETL en AWS Lambda, alimentando dashboards en Dash y Grafana para el monitoreo de producción."
         },
         {
-          "en": "Explored Deep Q-Learning for dyeing-process simulation and built predictive models for yarn quality.",
-          "es": "Exploré Deep Q-Learning para simular el proceso de teñido y construí modelos predictivos de calidad de hilo."
+          "en": "Built predictive models for yarn quality in the spinning plants and clustering models for production analytics, and applied reinforcement learning (Deep Q-Learning) to dyeing-process simulation and optimization.",
+          "es": "Construí modelos predictivos de calidad de hilo para las plantas hilanderas y modelos de clusterización para analítica de producción, y apliqué reinforcement learning (Deep Q-Learning) a la simulación y optimización del proceso de teñido."
         }
       ],
       "tags": [
@@ -344,9 +346,14 @@
         "CUDA",
         "Genetic algorithms",
         "Dash",
-        "AWS"
+        "AWS",
+        "PySpark",
+        "ETL",
+        "Predictive models",
+        "Clustering",
+        "Reinforcement learning"
       ],
-      "source": "CV · Professional Experience + repo CREDITEX"
+      "source": "CV · Professional Experience + repo CREDITEX + confirmado por Misael el 2026-12-02 (PySpark, ETL, clusterización, RL, modelos de calidad de hilo)"
     }
   ],
   "education": [
