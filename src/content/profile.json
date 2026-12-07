@@ -187,12 +187,13 @@
         "PostgreSQL & Supabase",
         "PySpark · ETL/ELT pipelines",
         "IBM AS/400 / iSeries",
+        "IBM DB2",
         "Control-M",
         "CA Service Desk Manager",
-        "Mainframe environments",
+        "Mainframe environments · COBOL",
         "ODBC / industrial databases"
       ],
-      "source": "CV · Data & Enterprise + repo ConstruniERP + confirmado por Misael (PySpark/ETL en Creditex)"
+      "source": "CV · Data & Enterprise + repo ConstruniERP + confirmado por Misael (PySpark/ETL en Creditex) + confirmado por Misael el 2026-12-07 (DB2 en Kyndryl y Creditex, agentes para documentar COBOL)"
     },
     {
       "id": "software",
@@ -271,8 +272,8 @@
           "es": "Apoyo la arquitectura de despliegue en Azure e Infraestructura como Código con Terraform, con controles de seguridad, gobierno, escalabilidad y costo."
         },
         {
-          "en": "Integrate with enterprise operational platforms including Control-M, CA Service Desk Manager and Mainframe-related processes.",
-          "es": "Integro con plataformas operativas empresariales como Control-M, CA Service Desk Manager y procesos de Mainframe."
+          "en": "Build AI agents integrated with Mainframe processes and IBM DB2 data, Control-M and CA Service Desk Manager, including agents that analyze and document legacy COBOL programs.",
+          "es": "Construyo agentes de IA integrados con procesos de Mainframe y datos en IBM DB2, Control-M y CA Service Desk Manager, incluidos agentes que analizan y documentan programas COBOL legados."
         },
         {
           "en": "Contribute to MOCA, an operations management and visibility application for monitoring, standardization and Batch tower processes.",
@@ -290,9 +291,12 @@
         "llama.cpp",
         "Azure",
         "Terraform",
-        "Control-M"
+        "Control-M",
+        "Mainframe",
+        "IBM DB2",
+        "COBOL"
       ],
-      "source": "CV · Professional Experience"
+      "source": "CV · Professional Experience + confirmado por Misael el 2026-12-07 (Mainframe, DB2, agentes de documentación COBOL)"
     },
     {
       "id": "creditex",
@@ -351,7 +355,8 @@
         "ETL",
         "Predictive models",
         "Clustering",
-        "Reinforcement learning"
+        "Reinforcement learning",
+        "IBM DB2"
       ],
       "source": "CV · Professional Experience + repo CREDITEX + confirmado por Misael el 2026-12-02 (PySpark, ETL, clusterización, RL, modelos de calidad de hilo)"
     }
@@ -545,8 +550,8 @@
         "es": "Los equipos de operaciones de un banco necesitan agentes de IA para análisis de incidentes, operaciones batch y conocimiento técnico, sin que cada equipo arme su propio stack de IA sin gobierno."
       },
       "solution": {
-        "en": "An enterprise AI-agent ecosystem: knowledge-driven agents with end-to-end RAG (embeddings, vector DB, semantic retrieval, contextual generation), local LLM inference experiments with Phi-3 Mini + llama.cpp on RHEL/Podman, and Azure + Terraform deployment with security, governance and cost controls — integrated with Control-M, CA Service Desk Manager and Mainframe processes.",
-        "es": "Un ecosistema empresarial de agentes de IA: agentes basados en conocimiento con RAG de punta a punta (embeddings, base vectorial, recuperación semántica, generación contextual), experimentos de inferencia local con Phi-3 Mini + llama.cpp sobre RHEL/Podman, y despliegue en Azure + Terraform con controles de seguridad, gobierno y costo, integrado con Control-M, CA Service Desk Manager y procesos de Mainframe."
+        "en": "An enterprise AI-agent ecosystem: knowledge-driven agents with end-to-end RAG (embeddings, vector DB, semantic retrieval, contextual generation), local LLM inference experiments with Phi-3 Mini + llama.cpp on RHEL/Podman, and Azure + Terraform deployment with security, governance and cost controls — integrated with Control-M, CA Service Desk Manager, Mainframe processes and IBM DB2 data, including agents that document legacy COBOL programs.",
+        "es": "Un ecosistema empresarial de agentes de IA: agentes basados en conocimiento con RAG de punta a punta (embeddings, base vectorial, recuperación semántica, generación contextual), experimentos de inferencia local con Phi-3 Mini + llama.cpp sobre RHEL/Podman, y despliegue en Azure + Terraform con controles de seguridad, gobierno y costo, integrado con Control-M, CA Service Desk Manager, procesos de Mainframe y datos en IBM DB2, incluidos agentes que documentan programas COBOL legados."
       },
       "results": [],
       "note": {
@@ -562,7 +567,10 @@
         "RHEL",
         "Azure",
         "Terraform",
-        "Control-M"
+        "Control-M",
+        "Mainframe",
+        "IBM DB2",
+        "COBOL"
       ]
     },
     {
